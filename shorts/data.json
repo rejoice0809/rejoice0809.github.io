@@ -1,0 +1,196 @@
+{
+  "title": "징아픽 쇼츠 트래커",
+  "updated_at": "2026-12-23T01:40:00+09:00",
+  "updated_label": "2026-12-23 01:40 기준",
+  "views_observed": "2026-12-22 11:28",
+  "views_observed_label": "2026-12-22 11:28 (KST)",
+  "views_source": "YouTube Studio 쇼츠 목록 조회수 기준. 베스티(12/22 게시)는 게시 직후라 영상 페이지의 2회를 사용했습니다.",
+  "views_note": "조회수는 실시간 수치가 아니라 2026-12-22 11:28에 확인한 관측값입니다. 다음 확인 때 shorts/data.json의 views 값만 바꾸면 됩니다.",
+  "channel": {
+    "name": "징아픽",
+    "handle": "@징아픽",
+    "url": "https://www.youtube.com/@징아픽/shorts"
+  },
+  "styles": [
+    {
+      "id": "real",
+      "label": "실사 배경",
+      "desc": "Pixabay 무료 실사 영상 배경 · 30fps · 한국어 TTS"
+    },
+    {
+      "id": "fps60",
+      "label": "60fps 일러스트",
+      "desc": "AI 일러스트 · 60fps · 해외반응 스토리텔링 (12/16~17 시험)"
+    },
+    {
+      "id": "early",
+      "label": "초기 (12/06~07)",
+      "desc": "15초 AI 영상 2편 + 텍스트 카드 1편"
+    }
+  ],
+  "style_compare": {
+    "exclude_ids": [
+      "Pkm3ryao73I"
+    ],
+    "exclude_note": "2026-12-22 게시 직후인 베스티(2회)는 평균 비교에서 제외했습니다.",
+    "history_note": "12/16~17에는 60fps AI 일러스트·해외반응 스토리텔링으로 바꿨다가 조회수 하락으로 12/18 '천천히 강렬하게'부터 실사 배경으로 복귀했습니다."
+  },
+  "videos": [
+    {
+      "id": "Pkm3ryao73I",
+      "label": "베스티 '연애의 조건' 역주행",
+      "title": "베스티 '연애의 조건' 13년 만의 역주행…44개국 차트·뮤직뱅크 첫 1위",
+      "published": "2026-12-22",
+      "style": "real",
+      "views": 2,
+      "views_note": "게시 직후(11:28) · 스튜디오 목록 1회 → 영상 페이지 2회",
+      "duration": "45.7초",
+      "fps": 30,
+      "format": "Pixabay 실사 배경 · 30fps",
+      "url": "https://www.youtube.com/shorts/Pkm3ryao73I"
+    },
+    {
+      "id": "gvW_xczPbx8",
+      "label": "로이킴 '놀면 뭐하니' 95 서울가요제 대상",
+      "title": "로이킴 '놀면 뭐하니' 95 서울가요제 대상…도훈×유노윤호 7.8%",
+      "published": "2026-12-21",
+      "style": "real",
+      "views": 1152,
+      "views_note": null,
+      "duration": "44.5초",
+      "fps": 30,
+      "format": "Pixabay 실사 배경 · 30fps",
+      "url": "https://www.youtube.com/shorts/gvW_xczPbx8"
+    },
+    {
+      "id": "xVt-mKhLBg8",
+      "label": "'천천히 강렬하게' 파트2 TOP10",
+      "title": "송혜교×공유 '천천히 강렬하게'…오늘 파트2, 10개국 TOP10",
+      "published": "2026-12-18",
+      "style": "real",
+      "views": 1151,
+      "views_note": null,
+      "duration": "43.6초",
+      "fps": 30,
+      "format": "Pixabay 실사 배경 · 30fps",
+      "url": "https://www.youtube.com/shorts/xVt-mKhLBg8"
+    },
+    {
+      "id": "k9krDqrMo9E",
+      "label": "한강 야식 배달 520% 폭증",
+      "title": "한강에서 치킨 시키는 외국인들…야식 주문 520% 폭증한 이유",
+      "published": "2026-12-17",
+      "style": "fps60",
+      "views": 2,
+      "views_note": null,
+      "duration": "52.3초",
+      "fps": 60,
+      "format": "60fps AI 일러스트 · 해외반응",
+      "url": "https://www.youtube.com/shorts/k9krDqrMo9E"
+    },
+    {
+      "id": "29PZFl3HQrs",
+      "label": "순천 옷가게·3,000달러 지갑",
+      "title": "주인 없는 옷가게 문틈에 쌓인 지폐…\"이게 바로 한국\" 쏟아진 이유",
+      "published": "2026-12-16",
+      "style": "fps60",
+      "views": 17,
+      "views_note": null,
+      "duration": "49.8초",
+      "fps": 60,
+      "format": "60fps AI 일러스트 · 해외반응",
+      "url": "https://www.youtube.com/shorts/29PZFl3HQrs"
+    },
+    {
+      "id": "8tC2oMoctXs",
+      "label": "정국 'Love is Blind' 93개국 1위",
+      "title": "정국 피처링 곡, 아이튠즈 93개국 1위…코드 쿤스트 'Love is Blind'",
+      "published": "2026-12-15",
+      "style": "real",
+      "views": 1508,
+      "views_note": null,
+      "duration": "41.5초",
+      "fps": 30,
+      "format": "Pixabay 실사 배경 · 30fps",
+      "url": "https://www.youtube.com/shorts/8tC2oMoctXs"
+    },
+    {
+      "id": "Qh2PwdEoLhU",
+      "label": "코르티스 틱톡 2026 글로벌 1위",
+      "title": "테일러 스위프트도 제친 K팝 신인…틱톡 2026 글로벌 1위 코르티스",
+      "published": "2026-12-14",
+      "style": "real",
+      "views": 1157,
+      "views_note": null,
+      "duration": null,
+      "fps": 30,
+      "format": "Pixabay 실사 배경 · 30fps",
+      "url": "https://www.youtube.com/shorts/Qh2PwdEoLhU"
+    },
+    {
+      "id": "zxUdEaTjPHE",
+      "label": "한전 에너지캐시백 1% 절감",
+      "title": "12월 검침분이 마지막! 한전 에너지캐시백 1%만 줄여도 최대 120원 (400kWh 경계 주의)",
+      "published": "2026-12-11",
+      "style": "real",
+      "views": 143,
+      "views_note": null,
+      "duration": "42.1초",
+      "fps": 30,
+      "format": "Pixabay 실사 배경 · 30fps",
+      "url": "https://www.youtube.com/shorts/zxUdEaTjPHE"
+    },
+    {
+      "id": "DtgMQ6hu-pY",
+      "label": "청소년 모두의카드 교통비 환급",
+      "title": "12월부터 청소년도 교통비 환급! 만 13~18세 '모두의카드' 꿀팁 3가지",
+      "published": "2026-12-10",
+      "style": "real",
+      "views": 450,
+      "views_note": null,
+      "duration": "41.8초",
+      "fps": 30,
+      "format": "Pixabay 실사 배경 · 30fps",
+      "url": "https://www.youtube.com/shorts/DtgMQ6hu-pY"
+    },
+    {
+      "id": "pE4qWRn5SsY",
+      "label": "2026 유튜브 결산",
+      "title": "2026 유튜브 결산 반전…신규 구독자 1위는 리센느 원이, 충주맨 김선태는 2위",
+      "published": "2026-12-07",
+      "style": "early",
+      "views": 1009,
+      "views_note": null,
+      "duration": "44.2초",
+      "fps": 30,
+      "format": "텍스트 카드 (초기 V1) · 30fps",
+      "url": "https://www.youtube.com/shorts/pE4qWRn5SsY"
+    },
+    {
+      "id": "EqVY39hDj-0",
+      "label": "고향사랑기부 20만 원",
+      "title": "아직도 고향사랑기부 10만 원만 하세요? 2026년엔 20만 원이 이득입니다",
+      "published": "2026-12-06",
+      "style": "early",
+      "views": 114,
+      "views_note": null,
+      "duration": "15초",
+      "fps": null,
+      "format": "15초 AI 영상 (초기)",
+      "url": "https://www.youtube.com/shorts/EqVY39hDj-0"
+    },
+    {
+      "id": "Q51OtYFf4nE",
+      "label": "2026 MAMA & 둘리 역주행",
+      "title": "전 세계 검색량 5,000% 폭발! 한국 만화까지 역주행한 이유 🇰🇷🔥",
+      "published": "2026-12-06",
+      "style": "early",
+      "views": 536,
+      "views_note": null,
+      "duration": "15초",
+      "fps": null,
+      "format": "15초 AI 영상 (초기)",
+      "url": "https://www.youtube.com/shorts/Q51OtYFf4nE"
+    }
+  ]
+}

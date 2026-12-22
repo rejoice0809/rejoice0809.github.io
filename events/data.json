@@ -1,0 +1,331 @@
+{
+  "title": "경품·이벤트 발표 현황판",
+  "updated_at": "2026-12-23T01:40:00+09:00",
+  "updated_label": "2026-12-23 01:40 기준",
+  "source_note": "퀘이사존·쿨엔조이·리뷰노트·국립경국대 이벤트 공지와 2026-12-22~23 기록을 정리했습니다. 발표일은 각 사이트 공지에 따라 달라질 수 있으며, 실제 사이트 화면과 다를 수 있습니다.",
+  "upcoming": [
+    {
+      "date": "2026-12-23",
+      "time": "14:00",
+      "label": "쿨엔조이 · 마이크로닉스 WIZMAX 만화 댓글 발표 확인 (12/23 이후 공지)"
+    },
+    {
+      "date": "2026-12-24",
+      "label": "퀘이사존 · 네이버페이 5건 발표 (12/24 이후)"
+    },
+    {
+      "date": "2026-12-25",
+      "label": "쿨엔조이 · NZXT S5 RGB DELUXE WHITE 발표 (12/25 이후)"
+    },
+    {
+      "date": "2026-12-28",
+      "label": "쿨엔조이 · 공식리뷰·벤치마크 4건 발표 (12/28 이후)"
+    },
+    {
+      "date": "2026-12-29",
+      "label": "쿨엔조이 · 공식리뷰·벤치마크 3건 발표 (12/29 이후)"
+    },
+    {
+      "date": "2026-12-30",
+      "label": "쿨엔조이 · 마이크로닉스 히트브랜드 응원 댓글 마감 (매일 참여 가능)"
+    },
+    {
+      "date": "2026-12-31",
+      "label": "쿨엔조이 · 공식리뷰·벤치마크 2건 발표 (12/31 이후)"
+    },
+    {
+      "date": "2027-01-04",
+      "label": "쿨엔조이 · PNY 1TB · 마이크로닉스 응원 댓글 발표 (1/4 이후)"
+    }
+  ],
+  "entries": [
+    {
+      "id": "coolenjoy-microcnics-manhwa",
+      "site": "쿨엔조이",
+      "title": "마이크로닉스 WIZMAX 만화 댓글 이벤트",
+      "summary": "만화 내용에 맞춘 일반 댓글 응모 · 2026-12-11",
+      "status": "pending",
+      "status_label": "발표 대기",
+      "count": 1,
+      "applied": "2026-12-11",
+      "deadline": null,
+      "announce": "2026-12-23 이후",
+      "announce_date": "2026-12-23",
+      "next_check": "2026-12-23 14:00",
+      "result_checked": "2026-12-22",
+      "prize": "메카 ZK2 RGB 기계식 키보드(적축) 1명 · UV-M100 살균 모니터 스탠드 2명",
+      "note": "발표일이 '12/23 이후'로 안내돼 12/23 14:00에 당첨 확인이 예약돼 있습니다. 아직 발표 전이면 하루 이틀 뒤 다시 확인합니다.",
+      "link": "https://coolenjoy.net/bbs/daybook/6741019",
+      "items": []
+    },
+    {
+      "id": "quasarzone-1222-npay",
+      "site": "퀘이사존",
+      "title": "네이버페이 이벤트 5건",
+      "summary": "리뷰 댓글 · 리포트 · OX 퀴즈 5건 응모",
+      "status": "pending",
+      "status_label": "발표 대기",
+      "count": 5,
+      "applied": "2026-12-22",
+      "deadline": "2026-12-22 23:59",
+      "announce": "2026-12-24 이후",
+      "announce_date": "2026-12-24",
+      "next_check": null,
+      "result_checked": "2026-12-22",
+      "prize": "네이버페이 5,000~10,000원",
+      "note": "응모 직후 '당첨확인' 목록에서 5건 모두 진행중으로 확인했습니다. 결과는 퀘이사존 당첨확인 목록과 문자·쪽지 안내로 알 수 있습니다.",
+      "link": "https://quasarzone.com/bbs/qe_event",
+      "items": [
+        {
+          "name": "크로스오버 A27QR924 게이밍 모니터",
+          "type": "리뷰 댓글",
+          "prize": "네이버페이 5,000원 · 3명",
+          "announce": "12/24 이후"
+        },
+        {
+          "name": "SuperFlower SF-1000F14XG V2 파워",
+          "type": "리포트 댓글",
+          "prize": "네이버페이 5,000원 · 3명",
+          "announce": "12/24 이후"
+        },
+        {
+          "name": "ASUS RTX 5070 OC D7 12GB T1 Edition 코잇",
+          "type": "비밀 댓글",
+          "prize": "네이버페이 10,000원 · 5명",
+          "announce": "12/24 이후"
+        },
+        {
+          "name": "Biwin Black Opal NV7400 M.2 NVMe 코잇",
+          "type": "OX 퀴즈 댓글",
+          "prize": "네이버페이 10,000원 · 5명",
+          "announce": "12/24 이후"
+        },
+        {
+          "name": "ASUS ROG STRIX B860-G GAMING WIFI 코잇",
+          "type": "비밀 댓글",
+          "prize": "네이버페이 10,000원 · 5명",
+          "announce": "12/24 이후"
+        }
+      ]
+    },
+    {
+      "id": "coolenjoy-1222-review-11",
+      "site": "쿨엔조이",
+      "title": "공식리뷰·벤치마크 댓글 이벤트 11건",
+      "summary": "공식리뷰·벤치마크 글에 댓글 응모 · 포인트 차감 없음",
+      "status": "pending",
+      "status_label": "발표 대기",
+      "count": 11,
+      "applied": "2026-12-22",
+      "deadline": "2026-12-24 ~ 2027-01-03",
+      "announce": "2026-12-25 ~ 2027-01-04 이후",
+      "announce_date": "2026-12-25",
+      "next_check": null,
+      "result_checked": "2026-12-22",
+      "prize": "모바일 문화상품권 5,000원 · 각 2명",
+      "note": "항목마다 발표일이 다릅니다. 가장 빠른 NZXT S5가 12/25 이후이고, 나머지는 12/28~2027-01-04 이후입니다. 당첨 시 쪽지로 안내됩니다.",
+      "link": "https://coolenjoy.net/",
+      "items": [
+        {
+          "name": "NZXT S5 RGB DELUXE WHITE",
+          "type": "공식리뷰 댓글",
+          "prize": "모바일 문화상품권 5,000원 · 2명",
+          "announce": "12/25 이후"
+        },
+        {
+          "name": "MSI MAG 341CQP QD-OLED X24",
+          "type": "공식리뷰 댓글",
+          "prize": "모바일 문화상품권 5,000원 · 2명",
+          "announce": "12/28 이후"
+        },
+        {
+          "name": "마이크로닉스 ICEROCK SL-360 폴드 IPS LCD",
+          "type": "공식리뷰 댓글",
+          "prize": "모바일 문화상품권 5,000원 · 2명",
+          "announce": "12/28 이후"
+        },
+        {
+          "name": "ESSENCORE KLEVV DDR5-6000 CL32 CRAS V RGB PRIME 128GB",
+          "type": "공식리뷰 댓글",
+          "prize": "모바일 문화상품권 5,000원 · 2명",
+          "announce": "12/28 이후"
+        },
+        {
+          "name": "AMD Ryzen 5 5600X3D 벤치마크",
+          "type": "벤치마크 댓글",
+          "prize": "모바일 문화상품권 5,000원 · 2명",
+          "announce": "12/28 이후"
+        },
+        {
+          "name": "쿨러마스터 MasterLiquid Atmos II Pro ARGB 360",
+          "type": "공식리뷰 댓글",
+          "prize": "모바일 문화상품권 5,000원 · 2명",
+          "announce": "12/29 이후"
+        },
+        {
+          "name": "FSP VITA PM 750W 80PLUS플래티넘 ATX3.1",
+          "type": "공식리뷰 댓글",
+          "prize": "모바일 문화상품권 5,000원 · 2명",
+          "announce": "12/29 이후"
+        },
+        {
+          "name": "마이크로닉스 WIZMAX 우드리안 MAX VS 릿지 MAX",
+          "type": "공식리뷰 댓글",
+          "prize": "모바일 문화상품권 5,000원 · 2명",
+          "announce": "12/29 이후"
+        },
+        {
+          "name": "잘만 CUBIX-G KR BLACK",
+          "type": "공식리뷰 댓글",
+          "prize": "모바일 문화상품권 5,000원 · 2명",
+          "announce": "12/31 이후"
+        },
+        {
+          "name": "2026 하반기 다나와 히트브랜드 탐방기",
+          "type": "리뷰 댓글",
+          "prize": "모바일 문화상품권 5,000원 · 2명",
+          "announce": "12/31 이후"
+        },
+        {
+          "name": "PNY CS2243 Gen4 M.2 NVMe 제이씨현 1TB",
+          "type": "공식리뷰 댓글",
+          "prize": "모바일 문화상품권 5,000원 · 2명",
+          "announce": "2027-01-04 이후"
+        }
+      ]
+    },
+    {
+      "id": "coolenjoy-microcnics-cheer",
+      "site": "쿨엔조이",
+      "title": "마이크로닉스 2026 다나와 히트브랜드 응원 댓글",
+      "summary": "매일 1회 참여 가능한 응원 댓글 · 12/22 첫 참여",
+      "status": "pending",
+      "status_label": "발표 대기",
+      "count": 1,
+      "applied": "2026-12-22",
+      "deadline": "2026-12-30",
+      "announce": "2027-01-04 이후",
+      "announce_date": "2027-01-04",
+      "next_check": null,
+      "result_checked": "2026-12-22",
+      "prize": "키보드 · 스탠드 · 스피커",
+      "note": "12/30까지 매일 1회 참여할 수 있어 12/22에 첫 댓글을 남겼습니다. 매일 자동 참여 여부는 아직 정해지지 않았습니다.",
+      "link": "https://coolenjoy.net/bbs/daybook/6742793",
+      "items": []
+    },
+    {
+      "id": "quasarzone-sudokoo",
+      "site": "퀘이사존",
+      "title": "SUDOKOO MACH120 쿨링팬 리뷰 이벤트",
+      "summary": "네이버페이 5,000원 · 10명",
+      "status": "won",
+      "status_label": "당첨",
+      "count": 1,
+      "applied": "2026-11-29",
+      "deadline": "2026-11-30",
+      "announce": "2026-12-03 당첨 안내 확인",
+      "announce_date": "2026-12-03",
+      "next_check": null,
+      "result_checked": "2026-12-22",
+      "prize": "네이버페이 5,000원 · 10명",
+      "note": "경품은 문자로 발송 안내가 오는 방식입니다. 2026-12-22 아침 '당첨확인'에서도 당첨 상태가 유지되고 있습니다.",
+      "link": "https://quasarzone.com/bbs/qe_event",
+      "items": []
+    },
+    {
+      "id": "gknu-med-quiz",
+      "site": "국립경국대학교",
+      "title": "국립경국대학교 의대 신설 기념 퀴즈",
+      "summary": "로그인 없이 응모한 추첨형 실물 경품 퀴즈",
+      "status": "lost",
+      "status_label": "미당첨",
+      "count": 1,
+      "applied": "2026-12-11",
+      "deadline": "2026-12-14",
+      "announce": "2026-12-22",
+      "announce_date": "2026-12-22",
+      "next_check": null,
+      "result_checked": "2026-12-22",
+      "prize": "아이패드 에어11 · 닌텐도 스위치2 등 240명",
+      "note": "2026-12-22 발표 — 미당첨.",
+      "link": null,
+      "items": []
+    },
+    {
+      "id": "reviewnote-2",
+      "site": "리뷰노트",
+      "title": "배송형 체험단 2건",
+      "summary": "김부각 · 한우 사골곰탕 체험단 신청",
+      "status": "lost",
+      "status_label": "미선정",
+      "count": 2,
+      "applied": "2026-12-11",
+      "deadline": null,
+      "announce": "2026-12-21 (김부각) · 2026-12-17 (사골곰탕)",
+      "announce_date": "2026-12-21",
+      "next_check": null,
+      "result_checked": "2026-12-21",
+      "prize": "체험단 — 김부각 15명 모집 · 사골곰탕 20명 모집",
+      "note": "발표 확인 결과 2건 모두 미선정입니다. 사골곰탕은 공고보다 발표가 앞당겨져 12/17에 미선정 안내가 왔습니다.",
+      "link": null,
+      "items": [
+        {
+          "name": "니지모리 고메 김딱 김부각",
+          "type": "배송형 체험단",
+          "prize": "15명 모집 · 670명 지원",
+          "announce": "2026-12-21 · 미선정"
+        },
+        {
+          "name": "착한한우정육점 한우 사골곰탕 2팩+고기곰탕 1팩",
+          "type": "배송형 체험단",
+          "prize": "20명 모집 · 1,142명 지원",
+          "announce": "2026-12-17 (앞당김) · 미선정"
+        }
+      ]
+    },
+    {
+      "id": "quasarzone-1221-npay",
+      "site": "퀘이사존",
+      "title": "네이버페이 이벤트 4건",
+      "summary": "포뮬라 브이라인 · Maxtor · COLORFUL · WLMouse 4건 응모",
+      "status": "lost",
+      "status_label": "미당첨",
+      "count": 4,
+      "applied": "2026-12-21",
+      "deadline": "2026-12-21",
+      "announce": "2026-12-23 이후 예정 → 2026-12-22 미당첨 처리",
+      "announce_date": "2026-12-22",
+      "next_check": null,
+      "result_checked": "2026-12-22",
+      "prize": "네이버페이 5,000~10,000원",
+      "note": "2026-12-22 아침 '당첨확인'에서 4건 모두 미당첨 처리된 것을 확인했습니다.",
+      "link": "https://quasarzone.com/bbs/qe_event",
+      "items": [
+        {
+          "name": "포뮬라 브이라인 Crystal Z3 PLUS",
+          "type": "리뷰 댓글",
+          "prize": "네이버페이 10,000원 · 5명",
+          "announce": "미당첨"
+        },
+        {
+          "name": "Maxtor CTG12 써멀구리스",
+          "type": "리뷰 댓글",
+          "prize": "네이버페이 5,000원 · 3명",
+          "announce": "미당첨"
+        },
+        {
+          "name": "COLORFUL iGame B850I MINI W OC V14",
+          "type": "리뷰 댓글",
+          "prize": "네이버페이 5,000원 · 4명",
+          "announce": "미당첨"
+        },
+        {
+          "name": "WLMouse Beast X V2",
+          "type": "리뷰 댓글",
+          "prize": "네이버페이 10,000원 · 2명",
+          "announce": "미당첨"
+        }
+      ]
+    }
+  ]
+}

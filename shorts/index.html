@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>🎬 징아픽 쇼츠 트래커 | rejoice.kr</title>
+<meta name="description" content="유튜브 채널 징아픽(@징아픽)에 공개한 쇼츠의 제작 스타일·공개일·조회수를 한눈에 보는 공개 트래커. 조회수는 2026-12-22 11:28 관측값." />
+<link rel="canonical" href="https://rejoice.kr/shorts/" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#1B2A4A" />
+<meta name="google-adsense-account" content="ca-pub-5082181949198274" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5082181949198274" crossorigin="anonymous"></script>
+<meta property="og:type" content="website" />
+<meta property="og:title" content="🎬 징아픽 쇼츠 트래커 | rejoice.kr" />
+<meta property="og:description" content="징아픽 쇼츠의 제작 스타일별 성과와 최신 조회수를 한 곳에서." />
+<meta property="og:url" content="https://rejoice.kr/shorts/" />
+<meta property="og:locale" content="ko_KR" />
+<style>
+  :root {
+    --navy: #1b2a4a;
+    --navy-2: #2c3e66;
+    --green: #0e9f6e;
+    --green-d: #046c4e;
+    --violet: #6d28d9;
+    --text: #1a1f2b;
+    --muted: #545d6e;
+    --line: #dde2ea;
+    --bg: #f4f6f9;
+    --card: #fff;
+    --slate-bg: #eef1f6;
+    --radius: 14px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 16px/1.65 var(--font);
+    color: var(--text);
+    background: var(--bg);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  a { color: var(--navy-2); }
+  a:hover { color: var(--green-d); }
+  :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .85em; background: #eef2f7; border-radius: 5px; padding: 1px 5px;
+  }
+
+  /* Hero */
+  header.hero {
+    background: linear-gradient(160deg, #16223c 0%, var(--navy) 55%, var(--navy-2) 100%);
+    color: #fff;
+    padding: 26px 0 34px;
+  }
+  .back {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: #dbe4f5; text-decoration: none; font-size: .86rem; font-weight: 600;
+    padding: 6px 12px; margin: 0 0 18px -8px; border-radius: 999px;
+    transition: background .15s ease, color .15s ease;
+  }
+  .back:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+  .eyebrow {
+    display: inline-block; font-size: .78rem; letter-spacing: .02em;
+    padding: 4px 10px; border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 999px; color: #dbe4f5; margin-bottom: 14px;
+  }
+  h1 { margin: 0 0 10px; font-size: 1.8rem; line-height: 1.3; letter-spacing: -.01em; }
+  .hero p.lead { margin: 0 0 16px; color: #d8e0f0; font-size: .98rem; max-width: 46em; }
+  .stamp { margin: 0; font-size: .82rem; color: #b9c5dd; }
+  .stamp strong { color: #fff; font-weight: 700; }
+
+  main { padding: 4px 0 8px; }
+
+  /* KPI */
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 14px; }
+  .kpi-label { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .kpi-num { font-size: 1.9rem; font-weight: 800; color: var(--navy); letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .kpi-num small { font-size: .9rem; font-weight: 600; margin-left: 2px; }
+  .kpi-sub { display: block; font-size: .78rem; color: var(--muted); margin-top: 2px; }
+  .kpi--green .kpi-num { color: var(--green-d); }
+  .kpi--ratio .kpi-num { color: #b45309; }
+  @media (min-width: 720px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  /* Sections */
+  .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 32px 0 12px; }
+  .section-head h2 { font-size: 1.15rem; color: var(--navy); margin: 0; }
+  .section-sub { font-size: .82rem; color: var(--muted); margin: 0; }
+
+  /* Compare */
+  .compare-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .cmp-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin-bottom: 16px; }
+  .cmp-row:last-of-type { margin-bottom: 10px; }
+  .cmp-head { font-size: .92rem; font-weight: 700; color: var(--navy); }
+  .cmp-head .cnt { font-weight: 600; color: var(--muted); font-size: .8rem; margin-left: 6px; }
+  .cmp-num { font-size: 1.05rem; font-weight: 800; color: var(--navy); text-align: right; font-variant-numeric: tabular-nums; }
+  .cmp-bar-wrap { grid-column: 1 / -1; height: 14px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
+  .cmp-bar { height: 100%; border-radius: 999px; min-width: 6px; }
+  .cmp-bar--real { background: var(--green); }
+  .cmp-bar--fps60 { background: var(--violet); }
+  .cmp-sub { grid-column: 1 / -1; font-size: .78rem; color: var(--muted); }
+  .cmp-callout {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+    background: #fff7e6; border: 1px solid #fde3b0; color: #92400e;
+    border-radius: 12px; padding: 11px 14px; font-size: .9rem; font-weight: 600;
+  }
+  .cmp-callout strong { font-size: 1.35rem; font-weight: 800; color: #b45309; }
+  .cmp-extra { margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
+  .cmp-note { margin: 8px 0 0; font-size: .78rem; color: var(--muted); }
+
+  /* Toolbar */
+  .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--navy);
+    border-radius: 999px; padding: 7px 13px; font: inherit; font-size: .86rem; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .chip:hover { border-color: #b8c3d6; }
+  .chip .cnt { font-size: .74rem; font-weight: 700; color: var(--muted); background: var(--slate-bg); border-radius: 999px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
+  .chip.is-active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .chip.is-active .cnt { background: rgba(255, 255, 255, .22); color: #fff; }
+  .field-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .search { flex: 1 1 200px; display: flex; }
+  .search input, select {
+    font: inherit; font-size: .92rem; padding: 10px 13px; border: 1px solid var(--line);
+    border-radius: 11px; background: var(--card); color: var(--text);
+  }
+  .search input { width: 100%; }
+  select { flex: 0 1 160px; }
+  .result-count { font-size: .82rem; color: var(--muted); margin: 10px 0 12px; }
+
+  /* Video cards */
+  .list { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .list { grid-template-columns: 1fr 1fr; } }
+  .vid {
+    display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 14px;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px; align-items: start;
+  }
+  .thumb { display: block; width: 88px; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #dfe5ee; }
+  .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .vid-body { min-width: 0; }
+  .vid-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 4px; }
+  .style-badge { font-size: .72rem; font-weight: 700; border-radius: 999px; padding: 2px 9px; }
+  .style--real { background: #e7f6ef; color: var(--green-d); }
+  .style--fps60 { background: #ede9fe; color: var(--violet); }
+  .style--early { background: #eef1f6; color: #475569; }
+  .vid-date { font-size: .76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .vid h3 { margin: 0 0 2px; font-size: 1rem; line-height: 1.4; }
+  .vid h3 a { color: var(--navy); text-decoration: none; }
+  .vid h3 a:hover { text-decoration: underline; }
+  .vid-title { margin: 0 0 8px; font-size: .8rem; color: var(--muted); }
+  .vid-stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-bottom: 4px; }
+  .vid-views { font-size: 1.3rem; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .vid-views small { font-size: .8rem; font-weight: 600; margin-left: 2px; }
+  .vid-asof { font-size: .74rem; color: var(--muted); }
+  .view-bar-wrap { height: 5px; background: #eef2f7; border-radius: 999px; overflow: hidden; margin: 0 0 8px; }
+  .view-bar { height: 100%; min-width: 2px; border-radius: 999px; background: var(--green); }
+  .vid[data-style="fps60"] .view-bar { background: var(--violet); }
+  .vid[data-style="early"] .view-bar { background: #94a3b8; }
+  .vid-meta { margin: 0 0 2px; font-size: .78rem; color: var(--muted); }
+  .vid-note { margin: 0 0 4px; font-size: .76rem; color: #b45309; font-weight: 600; }
+  .vid-link { display: inline-block; margin-top: 4px; font-size: .80rem; font-weight: 700; text-decoration: none; color: var(--navy-2); }
+  .vid-link:hover { text-decoration: underline; }
+
+  .empty { background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px 18px; text-align: center; color: var(--muted); font-size: .92rem; }
+  .load-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; padding: 14px 16px; border-radius: 12px; margin: 16px 0; font-size: .9rem; }
+
+  details.howto { margin-top: 26px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 16px; }
+  details.howto summary { cursor: pointer; padding: 13px 0; font-size: .88rem; font-weight: 700; color: var(--navy); }
+  details.howto .howto-body { padding: 0 0 14px; font-size: .84rem; color: var(--muted); }
+  details.howto ul { margin: 0; padding-left: 1.2em; }
+  details.howto li { margin-bottom: 4px; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 36px; padding: 22px 0 40px; font-size: .82rem; color: var(--muted); }
+  footer .foot-nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 8px; }
+  footer .foot-nav a { font-weight: 700; text-decoration: none; }
+  footer p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← rejoice.kr 홈</a>
+    <span class="eyebrow">공개 트래커 · 개인정보 없음</span>
+    <h1>🎬 징아픽 쇼츠 트래커</h1>
+    <p class="lead">
+      유튜브 채널 <a href="https://www.youtube.com/@징아픽/shorts" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:700">징아픽(@징아픽)</a>에
+      공개한 쇼츠의 제작 스타일·공개일·조회수를 한눈에 보는 화면입니다.
+      조회수는 실시간이 아니라 관측한 시점의 값입니다.
+    </p>
+    <p class="stamp">
+      조회수 관측 <strong id="views-observed">불러오는 중…</strong> · 업데이트 <strong id="updated-label"></strong> · 데이터 <code>shorts/data.json</code>
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="load-error" class="load-error" hidden>
+    데이터를 불러오지 못했습니다. 잠시 뒤 새로고침하거나 <a href="./data.json">shorts/data.json</a>을 확인해 주세요.
+  </div>
+
+  <section aria-label="요약">
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section aria-labelledby="compare-title">
+    <div class="section-head">
+      <h2 id="compare-title">스타일별 성과 비교</h2>
+      <p class="section-sub" id="compare-sub"></p>
+    </div>
+    <div class="compare-card" id="compare"></div>
+  </section>
+
+  <section aria-labelledby="list-title">
+    <div class="section-head">
+      <h2 id="list-title">공개 쇼츠</h2>
+      <p class="section-sub" id="views-note"></p>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" id="chips" role="group" aria-label="스타일 필터"></div>
+      <div class="field-row">
+        <label class="search">
+          <span class="sr-only">검색</span>
+          <input id="q" type="search" placeholder="제목·키워드 검색" autocomplete="off" />
+        </label>
+        <select id="sort" aria-label="정렬">
+          <option value="latest">최신순</option>
+          <option value="views">조회수 높은순</option>
+        </select>
+      </div>
+    </div>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+
+    <div class="list" id="list"></div>
+    <p class="empty" id="empty" hidden>조건에 맞는 쇼츠가 없습니다.</p>
+  </section>
+
+  <details class="howto">
+    <summary>이 트래커는 어떻게 업데이트하나요?</summary>
+    <div class="howto-body">
+      <ul>
+        <li>모든 내용은 <code>shorts/data.json</code> 한 파일에 있습니다. 새 쇼츠는 <code>videos</code> 맨 위에 추가하고, 조회수를 새로 확인하면 각 항목의 <code>views</code>와 <code>views_observed</code>만 바꾸면 됩니다.</li>
+        <li>조회수는 YouTube Studio에서 확인한 값과 관측 시각을 함께 적습니다. 스타일 평균 비교에서는 게시 직후 항목을 <code>style_compare.exclude_ids</code>로 뺄 수 있습니다.</li>
+        <li>공개 저장소이므로 계정 이메일·이름·전화번호 같은 개인정보는 넣지 않습니다.</li>
+      </ul>
+    </div>
+  </details>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="다른 대시보드">
+      <a href="../">← rejoice.kr 홈</a>
+      <a href="../events/">🎉 경품·이벤트 발표 현황판 →</a>
+    </nav>
+    <p>징아픽 쇼츠 트래커 · rejoice.kr/shorts/</p>
+    <p>조회수는 YouTube Studio에서 확인한 관측값이며 실시간 수치가 아닙니다. 영상 제목·링크·썸네일은 유튜브 공개 페이지 기준입니다.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var state = { style: 'all', query: '', sort: 'latest' };
+  var DATA = null;
+  var styleMap = {};
+
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined) return;
+        if (k === 'class') el.className = v;
+        else if (k === 'text') el.textContent = v;
+        else el.setAttribute(k, v);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c === null || c === undefined) continue;
+      el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+    return el;
+  }
+
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  function byId(id) { return document.getElementById(id); }
+  function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
+  function fmt1(n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR'); }
+  function fmtMd(iso) {
+    if (!iso) return '';
+    var p = iso.split('-');
+    return p.length === 3 ? p[1] + '/' + p[2] : iso;
+  }
+
+  function getCompare() {
+    var cfg = DATA.style_compare || {};
+    var exclude = cfg.exclude_ids || [];
+    var out = {};
+    (DATA.styles || []).forEach(function (s) { out[s.id] = { count: 0, sum: 0, max: null }; });
+    DATA.videos.forEach(function (v) {
+      if (exclude.indexOf(v.id) !== -1) return;
+      var o = out[v.style];
+      if (!o) return;
+      o.count += 1;
+      o.sum += Number(v.views) || 0;
+      if (!o.max || Number(v.views) > Number(o.max.views)) o.max = v;
+    });
+    Object.keys(out).forEach(function (k) {
+      out[k].avg = out[k].count ? out[k].sum / out[k].count : 0;
+    });
+    return out;
+  }
+
+  function renderKpis() {
+    var videos = DATA.videos;
+    var totalViews = videos.reduce(function (s, v) { return s + (Number(v.views) || 0); }, 0);
+    var top = videos.reduce(function (a, v) { return (!a || Number(v.views) > Number(a.views)) ? v : a; }, null);
+    var cmp = getCompare();
+    var real = cmp.real, fps = cmp.fps60;
+    var ratio = (fps && fps.avg) ? (real.avg / fps.avg) : null;
+    var firstDate = videos.reduce(function (m, v) { return (!m || v.published < m) ? v.published : m; }, null);
+    var lastDate = videos.reduce(function (m, v) { return (!m || v.published > m) ? v.published : m; }, null);
+
+    var cards = [
+      {
+        cls: '', label: '공개 쇼츠', num: fmt(videos.length), unit: '편',
+        sub: fmtMd(firstDate) + ' ~ ' + fmtMd(lastDate)
+      },
+      {
+        cls: 'kpi--green', label: '총 조회수', num: fmt(totalViews), unit: '회',
+        sub: DATA.views_observed_label + ' 관측'
+      },
+      {
+        cls: '', label: '최고 조회수', num: top ? fmt(top.views) : '0', unit: '회',
+        sub: top ? top.label + ' · ' + fmtMd(top.published) : ''
+      },
+      {
+        cls: 'kpi--ratio', label: '스타일 평균 차이',
+        num: ratio ? '×' + fmt(Math.round(ratio)) : '—', unit: ratio ? '배' : '',
+        sub: (real && fps)
+          ? '실사 ' + fmt(Math.round(real.avg)) + '회 vs 60fps ' + fmt1(fps.avg) + '회 (베스티 제외)'
+          : ''
+      }
+    ];
+
+    var box = byId('kpis');
+    clear(box);
+    cards.forEach(function (c) {
+      box.append(
+        h('div', { class: 'kpi ' + c.cls },
+          h('span', { class: 'kpi-label', text: c.label }),
+          h('strong', { class: 'kpi-num' }, c.num, c.unit ? h('small', { text: c.unit }) : null),
+          h('span', { class: 'kpi-sub', text: c.sub })
+        )
+      );
+    });
+  }
+
+  function renderCompare() {
+    var cmp = getCompare();
+    var box = byId('compare');
+    clear(box);
+    var real = cmp.real, fps = cmp.fps60, early = cmp.early;
+    var maxAvg = Math.max(real ? real.avg : 0, fps ? fps.avg : 0, 1);
+
+    function row(styleKey, cls) {
+      var s = cmp[styleKey];
+      var def = styleMap[styleKey] || { label: styleKey };
+      var pct = maxAvg ? Math.max(0.4, (s.avg / maxAvg) * 100) : 0;
+      var range = s.max ? ('최저 ' + fmt(Math.min.apply(null, DATA.videos.filter(function (v) {
+        return v.style === styleKey && (DATA.style_compare.exclude_ids || []).indexOf(v.id) === -1;
+      }).map(function (v) { return Number(v.views) || 0; }))) + ' ~ 최고 ' + fmt(s.max.views) + '회 · 최고 ' + s.max.label + ' (' + fmtMd(s.max.published) + ')') : '';
+      return h('div', { class: 'cmp-row' },
+        h('div', { class: 'cmp-head' }, def.label, h('span', { class: 'cnt', text: s.count + '편 평균' })),
+        h('div', { class: 'cmp-num', text: (styleKey === 'fps60' ? fmt1(s.avg) : fmt(Math.round(s.avg))) + '회' }),
+        h('div', { class: 'cmp-bar-wrap' },
+          h('div', { class: 'cmp-bar ' + cls, style: 'width:' + pct.toFixed(2) + '%' })
+        ),
+        h('div', { class: 'cmp-sub', text: range })
+      );
+    }
+
+    if (real) box.append(row('real', 'cmp-bar--real'));
+    if (fps) box.append(row('fps60', 'cmp-bar--fps60'));
+
+    if (real && fps && fps.avg) {
+      var ratio = Math.round(real.avg / fps.avg);
+      box.append(
+        h('div', { class: 'cmp-callout' },
+          '실사 배경 평균이 60fps 일러스트보다 약 ',
+          h('strong', { text: '×' + fmt(ratio) }),
+          ' 높습니다. (실사 ' + fmt(Math.round(real.avg)) + '회 vs 60fps ' + fmt1(fps.avg) + '회)'
+        )
+      );
+    }
+    if (early) {
+      box.append(
+        h('p', { class: 'cmp-extra',
+          text: '참고 · 초기 3편(12/06~07) 평균 ' + fmt(Math.round(early.avg)) + '회 (최저 ' +
+            fmt(Math.min.apply(null, DATA.videos.filter(function (v) { return v.style === 'early'; }).map(function (v) { return Number(v.views) || 0; }))) +
+            ' ~ 최고 ' + fmt(early.max ? early.max.views : 0) + '회)'
+        })
+      );
+    }
+    var cfg = DATA.style_compare || {};
+    box.append(
+      h('p', { class: 'cmp-note', text: (cfg.exclude_note || '') + ' ' + (cfg.history_note || '') })
+    );
+    byId('compare-sub').textContent = DATA.views_observed_label + ' YouTube Studio 기준';
+  }
+
+  function renderChips() {
+    var box = byId('chips');
+    clear(box);
+    var chips = [{ id: 'all', label: '전체' }].concat(DATA.styles || []);
+    chips.forEach(function (c) {
+      var count = c.id === 'all'
+        ? DATA.videos.length
+        : DATA.videos.filter(function (v) { return v.style === c.id; }).length;
+      var btn = h('button', {
+        type: 'button',
+        class: 'chip' + (state.style === c.id ? ' is-active' : ''),
+        'data-style': c.id,
+        'aria-pressed': state.style === c.id ? 'true' : 'false'
+      }, c.label, h('span', { class: 'cnt', text: String(count) }));
+      btn.addEventListener('click', function () {
+        state.style = c.id;
+        renderChips();
+        renderList();
+      });
+      box.append(btn);
+    });
+  }
+
+  function matches(v) {
+    if (state.style !== 'all' && v.style !== state.style) return false;
+    if (state.query) {
+      var hay = [v.label, v.title, v.format, v.published, (styleMap[v.style] || {}).label].join(' ').toLowerCase();
+      if (hay.indexOf(state.query) === -1) return false;
+    }
+    return true;
+  }
+
+  function sorted(list) {
+    var arr = list.slice();
+    if (state.sort === 'views') {
+      arr.sort(function (a, b) { return (Number(b.views) || 0) - (Number(a.views) || 0); });
+    } else {
+      arr.sort(function (a, b) {
+        if (a.published !== b.published) return a.published < b.published ? 1 : -1;
+        return (Number(b.views) || 0) - (Number(a.views) || 0);
+      });
+    }
+    return arr;
+  }
+
+  function buildVideo(v, maxViews) {
+    var def = styleMap[v.style] || { label: v.style };
+    var pct = maxViews ? Math.max(0.2, ((Number(v.views) || 0) / maxViews) * 100) : 0;
+
+    var thumb = h('a', { class: 'thumb', href: v.url, target: '_blank', rel: 'noopener noreferrer', tabindex: '-1', 'aria-hidden': 'true' },
+      h('img', {
+        src: 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg',
+        alt: '', loading: 'lazy', width: '480', height: '360'
+      })
+    );
+
+    var metaParts = [];
+    if (v.duration) metaParts.push(v.duration);
+    if (v.format) metaParts.push(v.format);
+
+    var body = h('div', { class: 'vid-body' },
+      h('div', { class: 'vid-top' },
+        h('span', { class: 'style-badge style--' + v.style, text: def.label }),
+        h('span', { class: 'vid-date', text: v.published })
+      ),
+      h('h3', null,
+        h('a', { href: v.url, target: '_blank', rel: 'noopener noreferrer', text: v.label })
+      ),
+      h('p', { class: 'vid-title', text: v.title }),
+      h('div', { class: 'vid-stats' },
+        h('span', { class: 'vid-views' }, fmt(v.views), h('small', { text: '회' })),
+        h('span', { class: 'vid-asof', text: fmtMd(DATA.views_observed.split(' ')[0]) + ' ' + (DATA.views_observed.split(' ')[1] || '') + ' 기준' })
+      ),
+      h('div', { class: 'view-bar-wrap', 'aria-hidden': 'true' },
+        h('div', { class: 'view-bar', style: 'width:' + pct.toFixed(2) + '%' })
+      ),
+      h('p', { class: 'vid-meta', text: metaParts.join(' · ') }),
+      v.views_note ? h('p', { class: 'vid-note', text: '※ ' + v.views_note }) : null,
+      h('a', { class: 'vid-link', href: v.url, target: '_blank', rel: 'noopener noreferrer', text: 'YouTube에서 보기 ↗' })
+    );
+
+    return h('article', { class: 'vid', 'data-style': v.style, 'data-id': v.id }, thumb, body);
+  }
+
+  function renderList() {
+    if (!DATA) return;
+    var list = byId('list');
+    clear(list);
+    var visible = sorted(DATA.videos.filter(matches));
+    var maxViews = DATA.videos.reduce(function (m, v) { return Math.max(m, Number(v.views) || 0); }, 0);
+    visible.forEach(function (v) { list.append(buildVideo(v, maxViews)); });
+    byId('empty').hidden = visible.length !== 0;
+    byId('result-count').textContent =
+      visible.length === 0
+        ? '표시할 쇼츠가 없습니다.'
+        : visible.length + '편 표시 (전체 ' + DATA.videos.length + '편)';
+  }
+
+  function load() {
+    return fetch('./data.json', { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        DATA = data;
+        styleMap = {};
+        (data.styles || []).forEach(function (s) { styleMap[s.id] = s; });
+        byId('views-observed').textContent = data.views_observed_label || '';
+        byId('updated-label').textContent = data.updated_label || '';
+        byId('views-note').textContent = data.views_source || '';
+        byId('views-note').title = data.views_source || '';
+        renderKpis();
+        renderCompare();
+        renderChips();
+        renderList();
+      })
+      .catch(function (err) {
+        byId('load-error').hidden = false;
+        byId('views-observed').textContent = '불러오기 실패';
+        // eslint-disable-next-line no-console
+        console.error(err);
+      });
+  }
+
+  byId('q').addEventListener('input', function (ev) {
+    state.query = ev.target.value.trim().toLowerCase();
+    renderList();
+  });
+  byId('sort').addEventListener('change', function (ev) {
+    state.sort = ev.target.value;
+    renderList();
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

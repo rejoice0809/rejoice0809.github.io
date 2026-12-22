@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>🎉 경품·이벤트 발표 현황판 | rejoice.kr</title>
+<meta name="description" content="퀘이사존·쿨엔조이·리뷰노트·국립경국대 경품·이벤트 응모 내역과 발표 일정을 한눈에 보는 공개 현황판입니다. 2026-12-23 기준." />
+<link rel="canonical" href="https://rejoice.kr/events/" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#1B2A4A" />
+<meta name="google-adsense-account" content="ca-pub-5082181949198274" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5082181949198274" crossorigin="anonymous"></script>
+<meta property="og:type" content="website" />
+<meta property="og:title" content="🎉 경품·이벤트 발표 현황판 | rejoice.kr" />
+<meta property="og:description" content="응모 중인 이벤트의 발표 일정과 당첨·미당첨 결과를 한 곳에서." />
+<meta property="og:url" content="https://rejoice.kr/events/" />
+<meta property="og:locale" content="ko_KR" />
+<style>
+  :root {
+    --navy: #1b2a4a;
+    --navy-2: #2c3e66;
+    --green: #0e9f6e;
+    --green-d: #046c4e;
+    --text: #1a1f2b;
+    --muted: #545d6e;
+    --line: #dde2ea;
+    --bg: #f4f6f9;
+    --card: #fff;
+    --slate-bg: #eef1f6;
+    --radius: 14px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 16px/1.65 var(--font);
+    color: var(--text);
+    background: var(--bg);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  a { color: var(--navy-2); }
+  a:hover { color: var(--green-d); }
+  :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .85em; background: #eef2f7; border-radius: 5px; padding: 1px 5px;
+  }
+
+  /* Hero */
+  header.hero {
+    background: linear-gradient(160deg, #16223c 0%, var(--navy) 55%, var(--navy-2) 100%);
+    color: #fff;
+    padding: 26px 0 34px;
+  }
+  .back {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: #dbe4f5; text-decoration: none; font-size: .86rem; font-weight: 600;
+    padding: 6px 12px; margin: 0 0 18px -8px; border-radius: 999px;
+    transition: background .15s ease, color .15s ease;
+  }
+  .back:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+  .eyebrow {
+    display: inline-block; font-size: .78rem; letter-spacing: .02em;
+    padding: 4px 10px; border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 999px; color: #dbe4f5; margin-bottom: 14px;
+  }
+  h1 { margin: 0 0 10px; font-size: 1.8rem; line-height: 1.3; letter-spacing: -.01em; }
+  .hero p.lead { margin: 0 0 16px; color: #d8e0f0; font-size: .98rem; max-width: 46em; }
+  .stamp { margin: 0; font-size: .82rem; color: #b9c5dd; }
+  .stamp strong { color: #fff; font-weight: 700; }
+
+  main { padding: 4px 0 8px; }
+
+  /* KPI */
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 14px; }
+  .kpi-label { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .kpi-num { font-size: 1.9rem; font-weight: 800; color: var(--navy); letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .kpi-num small { font-size: .9rem; font-weight: 600; margin-left: 2px; }
+  .kpi-sub { display: block; font-size: .78rem; color: var(--muted); margin-top: 2px; }
+  .kpi--pending .kpi-num { color: #b45309; }
+  .kpi--won .kpi-num { color: var(--green-d); }
+  .kpi--lost .kpi-num { color: #64748b; }
+  @media (min-width: 720px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  /* Sections */
+  .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 32px 0 12px; }
+  .section-head h2 { font-size: 1.15rem; color: var(--navy); margin: 0; }
+  .section-sub { font-size: .82rem; color: var(--muted); margin: 0; }
+
+  /* Upcoming timeline */
+  .timeline {
+    list-style: none; margin: 0; padding: 0; background: var(--card);
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  }
+  .timeline li { display: flex; gap: 12px; padding: 11px 16px; border-top: 1px solid var(--line); font-size: .9rem; }
+  .timeline li:first-child { border-top: 0; background: #f0fbf6; }
+  .tl-date { flex: 0 0 auto; min-width: 106px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .timeline li:first-child .tl-date { color: var(--green-d); }
+  .tl-label { color: var(--text); }
+
+  /* Toolbar */
+  .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--navy);
+    border-radius: 999px; padding: 7px 13px; font: inherit; font-size: .86rem; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .chip:hover { border-color: #b8c3d6; }
+  .chip .cnt { font-size: .74rem; font-weight: 700; color: var(--muted); background: var(--slate-bg); border-radius: 999px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
+  .chip.is-active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .chip.is-active .cnt { background: rgba(255, 255, 255, .22); color: #fff; }
+  .field-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .search { flex: 1 1 220px; display: flex; }
+  .search input, select {
+    font: inherit; font-size: .92rem; padding: 10px 13px; border: 1px solid var(--line);
+    border-radius: 11px; background: var(--card); color: var(--text);
+  }
+  .search input { width: 100%; }
+  select { flex: 0 1 150px; }
+  .result-count { font-size: .82rem; color: var(--muted); margin: 10px 0 12px; }
+
+  /* Entry cards */
+  .list { display: grid; gap: 14px; }
+  .entry {
+    position: relative; background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px 18px 16px 22px; overflow: hidden;
+  }
+  .entry::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--line); }
+  .entry[data-status="pending"]::before { background: #f59e0b; }
+  .entry[data-status="won"]::before { background: var(--green); }
+  .entry[data-status="lost"]::before { background: #94a3b8; }
+  .entry-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .site-tag { font-size: .78rem; font-weight: 700; color: var(--navy-2); background: #eaf0fb; border-radius: 999px; padding: 3px 10px; }
+  .status { font-size: .78rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; }
+  .status--pending { background: #fef3c7; color: #b45309; }
+  .status--won { background: #e7f6ef; color: var(--green-d); }
+  .status--lost { background: #eef1f6; color: #475569; }
+  .entry h3 { margin: 0 0 4px; font-size: 1.08rem; color: var(--navy); line-height: 1.4; }
+  .entry-summary { margin: 0 0 12px; font-size: .9rem; color: var(--muted); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 0 0 12px; padding: 12px 0 0; border-top: 1px dashed var(--line); }
+  .fact { min-width: 0; }
+  .fact--wide { grid-column: 1 / -1; }
+  .fact dt { font-size: .72rem; color: var(--muted); font-weight: 600; margin: 0 0 2px; }
+  .fact dd { margin: 0; font-size: .88rem; color: var(--text); font-weight: 600; }
+  @media (min-width: 640px) {
+    .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .fact--wide { grid-column: span 2; }
+  }
+  .note { margin: 0 0 10px; font-size: .88rem; color: var(--muted); }
+  .entry-foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px;
+    margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line);
+    font-size: .78rem; color: var(--muted);
+  }
+  .entry-foot .check { font-weight: 600; }
+  .entry-foot .due { font-weight: 700; color: #b45309; }
+  .entry-foot a { font-weight: 700; color: var(--navy-2); text-decoration: none; }
+  .entry-foot a:hover { text-decoration: underline; }
+
+  .items { margin: 10px 0 0; border: 1px solid var(--line); border-radius: 10px; background: #fafbfd; }
+  .items summary { cursor: pointer; padding: 9px 12px; font-size: .85rem; font-weight: 700; color: var(--navy-2); }
+  .items ul { list-style: none; margin: 0; padding: 0 12px 8px; }
+  .items li { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: .86rem; }
+  .it-name { font-weight: 600; color: var(--text); }
+  .it-meta { grid-column: 1; font-size: .78rem; color: var(--muted); }
+  .it-ann { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: .78rem; font-weight: 700; color: var(--navy-2); text-align: right; }
+
+  .empty { background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px 18px; text-align: center; color: var(--muted); font-size: .92rem; }
+  .load-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; padding: 14px 16px; border-radius: 12px; margin: 16px 0; font-size: .9rem; }
+
+  /* How-to */
+  details.howto { margin-top: 26px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 16px; }
+  details.howto summary { cursor: pointer; padding: 13px 0; font-size: .88rem; font-weight: 700; color: var(--navy); }
+  details.howto .howto-body { padding: 0 0 14px; font-size: .84rem; color: var(--muted); }
+  details.howto ul { margin: 0; padding-left: 1.2em; }
+  details.howto li { margin-bottom: 4px; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 36px; padding: 22px 0 40px; font-size: .82rem; color: var(--muted); }
+  footer .foot-nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 8px; }
+  footer .foot-nav a { font-weight: 700; text-decoration: none; }
+  footer p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← rejoice.kr 홈</a>
+    <span class="eyebrow">공개 현황판 · 개인정보 없음</span>
+    <h1>🎉 경품·이벤트 발표 현황판</h1>
+    <p class="lead">
+      퀘이사존·쿨엔조이·리뷰노트·국립경국대 등에서 응모한 경품 이벤트의
+      발표 일정과 당첨·미당첨 결과를 한 곳에서 보는 화면입니다.
+    </p>
+    <p class="stamp">업데이트 기준 <strong id="updated-label">불러오는 중…</strong> · 데이터 <code>events/data.json</code></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="load-error" class="load-error" hidden>
+    데이터를 불러오지 못했습니다. 잠시 뒤 새로고침하거나 <a href="./data.json">events/data.json</a>을 확인해 주세요.
+  </div>
+
+  <section aria-label="요약">
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section aria-labelledby="upcoming-title">
+    <div class="section-head">
+      <h2 id="upcoming-title">앞으로의 발표 일정</h2>
+      <p class="section-sub" id="upcoming-sub"></p>
+    </div>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section aria-labelledby="list-title">
+    <div class="section-head">
+      <h2 id="list-title">응모 내역</h2>
+      <p class="section-sub" id="source-note"></p>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" id="chips" role="group" aria-label="상태 필터"></div>
+      <div class="field-row">
+        <label class="search">
+          <span class="sr-only">검색</span>
+          <input id="q" type="search" placeholder="이벤트·경품·사이트 검색" autocomplete="off" />
+        </label>
+        <select id="site" aria-label="사이트 필터"></select>
+      </div>
+    </div>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+
+    <div class="list" id="list"></div>
+    <p class="empty" id="empty" hidden>조건에 맞는 항목이 없습니다.</p>
+  </section>
+
+  <details class="howto">
+    <summary>이 화면은 어떻게 업데이트하나요?</summary>
+    <div class="howto-body">
+      <ul>
+        <li>모든 내용은 <code>events/data.json</code> 한 파일에 있습니다. 새 응모를 추가하려면 <code>entries</code>에 항목을 넣고, 결과가 나오면 <code>status</code>를 <code>pending</code>·<code>won</code>·<code>lost</code> 중 하나로 바꾸면 됩니다.</li>
+        <li>조회수·일정·금액은 사이트에서 확인한 사실만 적고, 확인한 날짜를 함께 남깁니다.</li>
+        <li>공개 저장소이므로 이름·전화번호·이메일·계정 아이디·주소·포인트 잔액 같은 개인정보는 넣지 않습니다.</li>
+      </ul>
+    </div>
+  </details>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="다른 대시보드">
+      <a href="../">← rejoice.kr 홈</a>
+      <a href="../shorts/">🎬 징아픽 쇼츠 트래커 →</a>
+    </nav>
+    <p>경품·이벤트 발표 현황판 · rejoice.kr/events/</p>
+    <p>각 사이트 공지와 2026-12-22~23 확인 기록을 정리한 참고용 화면이며, 실제 발표 결과는 해당 사이트 공지가 기준입니다.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var STATUS_CHIPS = [
+    { key: 'all', label: '전체' },
+    { key: 'pending', label: '발표 대기' },
+    { key: 'won', label: '당첨' },
+    { key: 'lost', label: '미당첨·미선정' }
+  ];
+
+  var state = { status: 'all', site: 'all', query: '' };
+  var DATA = null;
+
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined) return;
+        if (k === 'class') el.className = v;
+        else if (k === 'text') el.textContent = v;
+        else el.setAttribute(k, v);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c === null || c === undefined) continue;
+      el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+    return el;
+  }
+
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+
+  function byId(id) { return document.getElementById(id); }
+
+  function fmtWeekday(isoDate) {
+    try {
+      return new Date(isoDate + 'T00:00:00+09:00').toLocaleDateString('ko-KR', {
+        weekday: 'short', timeZone: 'Asia/Seoul'
+      });
+    } catch (e) { return ''; }
+  }
+
+  function fmtMd(isoDate) {
+    if (!isoDate) return '';
+    var p = isoDate.split('-');
+    return p.length === 3 ? p[1] + '/' + p[2] : isoDate;
+  }
+
+  function sumCounts(entries) {
+    var c = { all: 0, pending: 0, won: 0, lost: 0, groups: { all: 0, pending: 0, won: 0, lost: 0 } };
+    entries.forEach(function (e) {
+      var n = Number(e.count) || 1;
+      c.all += n; c.groups.all += 1;
+      if (c[e.status] !== undefined) { c[e.status] += n; c.groups[e.status] += 1; }
+    });
+    return c;
+  }
+
+  function renderKpis(counts) {
+    var box = byId('kpis');
+    clear(box);
+    var cards = [
+      { cls: '', label: '전체 응모', num: counts.all, unit: '건', sub: counts.groups.all + '개 묶음' },
+      { cls: 'kpi--pending', label: '발표 대기', num: counts.pending, unit: '건', sub: counts.groups.pending + '개 묶음' },
+      { cls: 'kpi--won', label: '당첨', num: counts.won, unit: '건', sub: counts.groups.won + '개 묶음' },
+      { cls: 'kpi--lost', label: '미당첨·미선정', num: counts.lost, unit: '건', sub: counts.groups.lost + '개 묶음' }
+    ];
+    cards.forEach(function (c) {
+      var num = h('strong', { class: 'kpi-num' }, String(c.num), h('small', { text: c.unit }));
+      box.append(
+        h('div', { class: 'kpi ' + c.cls },
+          h('span', { class: 'kpi-label', text: c.label }),
+          num,
+          h('span', { class: 'kpi-sub', text: c.sub })
+        )
+      );
+    });
+  }
+
+  function renderUpcoming(list) {
+    var ol = byId('timeline');
+    clear(ol);
+    (list || []).forEach(function (it) {
+      var dateText = fmtMd(it.date) + ' (' + fmtWeekday(it.date) + ')' + (it.time ? ' ' + it.time : '');
+      ol.append(
+        h('li', null,
+          h('span', { class: 'tl-date', text: dateText }),
+          h('span', { class: 'tl-label', text: it.label })
+        )
+      );
+    });
+    var sub = byId('upcoming-sub');
+    if (list && list.length) {
+      var first = list[0];
+      sub.textContent = '가장 빠른 일정 · ' + fmtMd(first.date) + ' (' + fmtWeekday(first.date) + ')' + (first.time ? ' ' + first.time : '');
+    } else {
+      sub.textContent = '';
+    }
+  }
+
+  function renderChips(counts) {
+    var box = byId('chips');
+    clear(box);
+    STATUS_CHIPS.forEach(function (c) {
+      var btn = h('button', {
+        type: 'button',
+        class: 'chip' + (state.status === c.key ? ' is-active' : ''),
+        'data-status': c.key,
+        'aria-pressed': state.status === c.key ? 'true' : 'false'
+      }, c.label, h('span', { class: 'cnt', text: String(counts[c.key]) }));
+      btn.addEventListener('click', function () {
+        state.status = c.key;
+        renderChips(counts);
+        renderList();
+      });
+      box.append(btn);
+    });
+  }
+
+  function renderSiteSelect(entries) {
+    var sel = byId('site');
+    clear(sel);
+    var sites = [];
+    entries.forEach(function (e) { if (sites.indexOf(e.site) === -1) sites.push(e.site); });
+    sel.append(h('option', { value: 'all', text: '전체 사이트' }));
+    sites.forEach(function (s) { sel.append(h('option', { value: s, text: s })); });
+    sel.value = state.site;
+  }
+
+  function matches(e) {
+    if (state.status !== 'all' && e.status !== state.status) return false;
+    if (state.site !== 'all' && e.site !== state.site) return false;
+    if (state.query) {
+      var parts = [e.site, e.title, e.summary, e.prize, e.note, e.status_label, e.announce];
+      (e.items || []).forEach(function (it) { parts.push(it.name, it.type, it.prize, it.announce); });
+      var hay = parts.filter(Boolean).join(' ').toLowerCase();
+      if (hay.indexOf(state.query) === -1) return false;
+    }
+    return true;
+  }
+
+  function fact(label, value, wide) {
+    if (!value) return null;
+    return h('div', { class: 'fact' + (wide ? ' fact--wide' : '') },
+      h('dt', { text: label }),
+      h('dd', { text: value })
+    );
+  }
+
+  function buildEntry(e) {
+    var facts = h('dl', { class: 'facts' });
+    [
+      fact('응모일', e.applied),
+      fact('마감', e.deadline),
+      fact('발표', e.announce),
+      fact('결과 확인', e.result_checked),
+      fact('경품', e.prize, true)
+    ].forEach(function (n) { if (n) facts.append(n); });
+
+    var card = h('article', { class: 'entry', 'data-status': e.status, 'data-id': e.id });
+    card.append(
+      h('div', { class: 'entry-top' },
+        h('span', { class: 'site-tag', text: e.site }),
+        h('span', { class: 'status status--' + e.status, text: e.status_label })
+      ),
+      h('h3', { text: e.title }),
+      h('p', { class: 'entry-summary', text: e.summary || '' }),
+      facts
+    );
+    if (e.note) card.append(h('p', { class: 'note', text: e.note }));
+
+    if (e.items && e.items.length) {
+      var details = h('details', { class: 'items' });
+      details.append(h('summary', { text: '세부 ' + e.items.length + '건 보기' }));
+      var ul = h('ul');
+      e.items.forEach(function (it) {
+        var metaParts = [];
+        if (it.type) metaParts.push(it.type);
+        if (it.prize) metaParts.push(it.prize);
+        ul.append(
+          h('li', null,
+            h('span', { class: 'it-name', text: it.name }),
+            h('span', { class: 'it-ann', text: it.announce || '' }),
+            h('span', { class: 'it-meta', text: metaParts.join(' · ') })
+          )
+        );
+      });
+      details.append(ul);
+      card.append(details);
+    }
+
+    var footLeft = h('span', { class: 'check' }, '최근 확인 ' + (e.result_checked || '—'));
+    if (e.next_check) {
+      footLeft.append(' · ', h('span', { class: 'due', text: '⏰ 다음 확인 ' + e.next_check }));
+    }
+    var foot = h('p', { class: 'entry-foot' }, footLeft);
+    if (e.link) {
+      foot.append(h('a', { href: e.link, target: '_blank', rel: 'noopener noreferrer' }, '이벤트 페이지 ↗'));
+    }
+    card.append(foot);
+    return card;
+  }
+
+  function renderList() {
+    if (!DATA) return;
+    var list = byId('list');
+    clear(list);
+    var visible = DATA.entries.filter(matches);
+    visible.forEach(function (e) { list.append(buildEntry(e)); });
+    byId('empty').hidden = visible.length !== 0;
+
+    var totalCount = DATA.entries.reduce(function (s, e) { return s + (Number(e.count) || 1); }, 0);
+    var shownCount = visible.reduce(function (s, e) { return s + (Number(e.count) || 1); }, 0);
+    byId('result-count').textContent =
+      visible.length === 0
+        ? '표시할 항목이 없습니다.'
+        : '묶음 ' + visible.length + '개 · 개별 응모 ' + shownCount + '건 표시 (전체 ' + totalCount + '건)';
+  }
+
+  function load() {
+    return fetch('./data.json', { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        DATA = data;
+        byId('updated-label').textContent = data.updated_label || '';
+        byId('source-note').textContent = data.source_note || '';
+        byId('source-note').title = data.source_note || '';
+        var counts = sumCounts(data.entries || []);
+        renderKpis(counts);
+        renderUpcoming(data.upcoming || []);
+        renderChips(counts);
+        renderSiteSelect(data.entries || []);
+        renderList();
+      })
+      .catch(function (err) {
+        byId('load-error').hidden = false;
+        byId('updated-label').textContent = '불러오기 실패';
+        // eslint-disable-next-line no-console
+        console.error(err);
+      });
+  }
+
+  byId('q').addEventListener('input', function (ev) {
+    state.query = ev.target.value.trim().toLowerCase();
+    renderList();
+  });
+  byId('site').addEventListener('change', function (ev) {
+    state.site = ev.target.value;
+    renderList();
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
