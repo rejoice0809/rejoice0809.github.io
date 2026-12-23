@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>rejoice.kr · 대시보드 모음</title>
-<meta name="description" content="rejoice.kr 공개 대시보드 모음. 2026 연말정산 계산기, 경품·이벤트 발표 현황판, 징아픽 쇼츠 트래커를 한 곳에서 열어 봅니다." />
+<meta name="description" content="rejoice.kr 공개 대시보드 모음. 2026 연말정산 계산기, 경품·이벤트 발표 현황판, 징아픽 쇼츠 트래커, 프로젝트 현황판을 한 곳에서 열어 봅니다." />
 <link rel="canonical" href="https://rejoice.kr/" />
 <meta name="robots" content="index,follow" />
 <meta name="theme-color" content="#1B2A4A" />
@@ -12,7 +12,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5082181949198274" crossorigin="anonymous"></script>
 <meta property="og:type" content="website" />
 <meta property="og:title" content="rejoice.kr · 대시보드 모음" />
-<meta property="og:description" content="2026 연말정산 계산기, 경품·이벤트 발표 현황판, 징아픽 쇼츠 트래커를 한 곳에서." />
+<meta property="og:description" content="2026 연말정산 계산기, 경품·이벤트 발표 현황판, 징아픽 쇼츠 트래커, 프로젝트 현황판을 한 곳에서." />
 <meta property="og:url" content="https://rejoice.kr/" />
 <meta property="og:locale" content="ko_KR" />
 <style>
@@ -66,7 +66,7 @@
 
   /* Dashboard cards */
   .dash-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
-  @media (min-width: 760px) { .dash-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 760px) { .dash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .dash-card {
     position: relative;
     display: flex; gap: 14px;
@@ -177,6 +177,18 @@
         </div>
       </article>
 
+      <article class="dash-card">
+        <span class="dash-icon" aria-hidden="true">🎮</span>
+        <div class="dash-body">
+          <span class="dash-kicker">프로젝트 · 4개 테스트 중</span>
+          <h3 class="dash-title"><a href="./projects/">프로젝트 현황판</a></h3>
+          <p class="dash-desc">Lucky Lotto Spot · FridgeBoard · 듀얼 파이브 · 구름 연날리기 — 4개 테스트 중.</p>
+          <span class="dash-foot">
+            <span class="dash-link">rejoice.kr/projects/ →</span>
+          </span>
+        </div>
+      </article>
+
     </div>
   </section>
 
@@ -213,6 +225,7 @@
       <a href="./tax-2026/">🧮 2026 연말정산 →</a>
       <a href="./events/">🎉 경품·이벤트 발표 현황판 →</a>
       <a href="./shorts/">🎬 징아픽 쇼츠 트래커 →</a>
+      <a href="./projects/">🎮 프로젝트 현황판 →</a>
     </nav>
     <p>rejoice.kr · 공개 대시보드 모음</p>
     <p>이름·연락처 같은 개인정보는 담지 않으며, 각 화면은 참고용 정보로만 제공합니다.</p>

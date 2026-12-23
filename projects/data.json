@@ -1,0 +1,109 @@
+{
+  "title": "프로젝트 현황판",
+  "description": "진행 중인 프로젝트 4개의 개발·테스트 상태를 한눈에 보는 공개 현황판입니다.",
+  "updated_at": "2026-12-23",
+  "updated_label": "2026-12-23 기준",
+  "stages": ["기획", "개발", "테스트", "출시"],
+  "categories": [
+    { "key": "webapp", "label": "웹/앱" },
+    { "key": "roblox", "label": "로블록스" }
+  ],
+  "projects": [
+    {
+      "id": "lucky-lotto-spot",
+      "name": "Lucky Lotto Spot",
+      "category": "webapp",
+      "category_label": "웹/앱",
+      "kind": "로또 추천·확인 서비스",
+      "status": "testing",
+      "status_label": "테스트 중",
+      "stage_step": 3,
+      "summary": "로또 번호를 추천하고 당첨 여부를 확인하는 서비스입니다. 개발을 마치고 테스트 중이며, 아래 버튼으로 바로 열어 볼 수 있습니다.",
+      "url": "https://lotto.rejoice.kr/",
+      "url_label": "서비스 열기",
+      "place_id": "",
+      "repo_hint": "lotto-recommender",
+      "thumbnail": "",
+      "icon": "🍀",
+      "notes": "운영 주소 연결됨 · 테스트 중",
+      "updated_at": "2026-12-23",
+      "checklist": [
+        { "label": "개발 완료", "done": true },
+        { "label": "공개 주소 연결 (lotto.rejoice.kr)", "done": true },
+        { "label": "테스트 진행 중", "done": false }
+      ]
+    },
+    {
+      "id": "fridgeboard",
+      "name": "FridgeBoard",
+      "category": "webapp",
+      "category_label": "웹/앱",
+      "kind": "가족 일정 공유 보드",
+      "status": "testing",
+      "status_label": "테스트 중",
+      "stage_step": 3,
+      "summary": "가족 일정을 함께 보는 공유 보드입니다. 개발을 마치고 테스트 중이며, 공개 현황판에는 가족 정보를 담지 않아 링크는 준비 중입니다.",
+      "url": "",
+      "url_label": "테스트 링크 준비 중",
+      "place_id": "",
+      "repo_hint": "",
+      "thumbnail": "",
+      "icon": "🧊",
+      "notes": "공개 저장소 · 가족 정보·비공개 주소는 게시하지 않음",
+      "updated_at": "2026-12-23",
+      "checklist": [
+        { "label": "개발 완료", "done": true },
+        { "label": "테스트 진행 중", "done": false },
+        { "label": "공개 링크 등록 대기", "done": false }
+      ]
+    },
+    {
+      "id": "dual-five",
+      "name": "듀얼 파이브",
+      "category": "roblox",
+      "category_label": "로블록스",
+      "kind": "로블록스 게임",
+      "status": "testing",
+      "status_label": "테스트 중",
+      "stage_step": 3,
+      "summary": "로블록스 게임입니다. 개발을 마치고 테스트 중이며, 게임 링크가 준비되면 이 카드의 버튼과 썸네일이 열립니다.",
+      "url": "",
+      "url_label": "링크 등록 예정",
+      "place_id": "",
+      "repo_hint": "",
+      "thumbnail": "",
+      "icon": "🎮",
+      "notes": "게임 링크·placeId 등록 대기",
+      "updated_at": "2026-12-23",
+      "checklist": [
+        { "label": "개발 완료", "done": true },
+        { "label": "테스트 진행 중", "done": false },
+        { "label": "Roblox placeId 등록 대기", "done": false }
+      ]
+    },
+    {
+      "id": "cloud-kite-flying",
+      "name": "구름 연날리기",
+      "category": "roblox",
+      "category_label": "로블록스",
+      "kind": "로블록스 게임",
+      "status": "testing",
+      "status_label": "테스트 중",
+      "stage_step": 3,
+      "summary": "로블록스 게임입니다. 개발을 마치고 테스트 중이며, 게임 링크가 준비되면 이 카드의 버튼과 썸네일이 열립니다.",
+      "url": "",
+      "url_label": "링크 등록 예정",
+      "place_id": "",
+      "repo_hint": "",
+      "thumbnail": "",
+      "icon": "🪁",
+      "notes": "게임 링크·placeId 등록 대기",
+      "updated_at": "2026-12-23",
+      "checklist": [
+        { "label": "개발 완료", "done": true },
+        { "label": "테스트 진행 중", "done": false },
+        { "label": "Roblox placeId 등록 대기", "done": false }
+      ]
+    }
+  ]
+}
