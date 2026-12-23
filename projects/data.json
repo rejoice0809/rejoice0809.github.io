@@ -1,109 +1,261 @@
 {
   "title": "프로젝트 현황판",
-  "description": "진행 중인 프로젝트 4개의 개발·테스트 상태를 한눈에 보는 공개 현황판입니다.",
+  "description": "진행 중인 프로젝트 4개의 기능·기술 스택·최근 업데이트·스크린샷을 정리한 공개 현황판입니다. 2026-12-23 기준.",
   "updated_at": "2026-12-23",
   "updated_label": "2026-12-23 기준",
-  "stages": ["기획", "개발", "테스트", "출시"],
   "categories": [
-    { "key": "webapp", "label": "웹/앱" },
+    { "key": "webapp", "label": "웹·앱" },
     { "key": "roblox", "label": "로블록스" }
+  ],
+  "phases": [
+    { "key": "active", "label": "운영·내부 테스트" },
+    { "key": "prelaunch", "label": "공개 전" }
   ],
   "projects": [
     {
-      "id": "lucky-lotto-spot",
+      "id": "lotto",
       "name": "Lucky Lotto Spot",
+      "subtitle": "로또 웹·앱",
       "category": "webapp",
-      "category_label": "웹/앱",
-      "kind": "로또 추천·확인 서비스",
-      "status": "testing",
-      "status_label": "테스트 중",
-      "stage_step": 3,
-      "summary": "로또 번호를 추천하고 당첨 여부를 확인하는 서비스입니다. 개발을 마치고 테스트 중이며, 아래 버튼으로 바로 열어 볼 수 있습니다.",
+      "category_label": "웹·앱",
+      "phase": "active",
+      "phase_label": "운영·내부 테스트",
+      "status_tone": "live",
+      "status_label": "Play 내부 테스트 중 · 웹 운영 중",
+      "kind": "웹 + Android 앱",
+      "summary": "한국 로또 번호를 15가지 방식으로 만들어 주고, 저장한 번호의 당첨 여부와 회차 통계를 보여 주는 웹·앱 서비스.",
+      "icon": "assets/lotto-icon.jpg",
+      "accent": "#6c5ce7",
       "url": "https://lotto.rejoice.kr/",
       "url_label": "서비스 열기",
       "place_id": "",
-      "repo_hint": "lotto-recommender",
-      "thumbnail": "",
-      "icon": "🍀",
-      "notes": "운영 주소 연결됨 · 테스트 중",
-      "updated_at": "2026-12-23",
-      "checklist": [
-        { "label": "개발 완료", "done": true },
-        { "label": "공개 주소 연결 (lotto.rejoice.kr)", "done": true },
-        { "label": "테스트 진행 중", "done": false }
-      ]
+      "facts": [
+        { "label": "웹 주소", "value": "lotto.rejoice.kr", "href": "https://lotto.rejoice.kr/" },
+        { "label": "Android 패키지", "value": "kr.rejoice.lotto" },
+        { "label": "앱 버전", "value": "1.7 (versionCode 10)" }
+      ],
+      "features": [
+        "번호 생성 알고리즘 15가지: 랜덤, Hot/Cold, 균형, 수동 고정, 홀짝, AI 예측, 구간 분포, 미출 번호, 합계 범위, AC값, 간격, 황금비율, 트렌드, 제외 번호",
+        "번호 저장과 기기 간 동기화 (로그인하면 무제한 저장)",
+        "토요일 추첨 뒤 저장 번호 자동 당첨 확인, 1~5등 표시",
+        "회차별 당첨 번호, 번호 출현 빈도 등 통계 탭",
+        "Google 로그인(앱은 네이티브), 앱 안 계정 삭제",
+        "관리자 패널(대시보드·회차·사용자), 당첨 번호 자동 업데이트",
+        "광고(앱 AdMob, 웹 AdSense)와 후원 기능",
+        "PWA 설치, 모바일 스와이프 탭 전환, 번호 공유"
+      ],
+      "stack": [
+        "React 19",
+        "Vite 7",
+        "Firebase (Auth · Firestore · Hosting · Functions · Analytics)",
+        "Capacitor 8 (Android)",
+        "AdMob · AdSense",
+        "PWA",
+        "GitHub Actions + Python 자동 업데이트"
+      ],
+      "recent": [
+        "2026-12-23 웹 후원·앱 “커피” 후원 추가, Android 1.7",
+        "2026-12-23 관리자 패널을 대시보드/회차/사용자로 재구성",
+        "2026-12-23 Android에서 네이티브 Google 로그인, 상태바·배너 위치 수정",
+        "2026-12-22 앱 안 계정 삭제, 빠진 회차 채우기, Android 프로젝트 추가"
+      ],
+      "roadmap": [
+        "Play 내부 테스트 → 비공개 테스트 → 프로덕션 출시",
+        "앱 스토어용 새 스크린샷 교체 (지금 스크린샷은 2026년 2월 화면)"
+      ],
+      "gallery": [
+        { "src": "assets/lotto-generate.jpg", "alt": "Lucky Lotto Spot 번호 생성 화면", "caption": "번호 생성", "w": 300, "h": 533 },
+        { "src": "assets/lotto-numbers.jpg", "alt": "Lucky Lotto Spot 내 번호 화면", "caption": "내 번호", "w": 300, "h": 533 },
+        { "src": "assets/lotto-stats.jpg", "alt": "Lucky Lotto Spot 번호 통계 화면", "caption": "번호 통계", "w": 300, "h": 533 }
+      ],
+      "gallery_note": "스크린샷은 2026년 2월에 찍은 웹 화면입니다.",
+      "updated_at": "2026-12-23"
     },
     {
       "id": "fridgeboard",
       "name": "FridgeBoard",
+      "subtitle": "가족 일정·집안일 보드",
       "category": "webapp",
-      "category_label": "웹/앱",
-      "kind": "가족 일정 공유 보드",
-      "status": "testing",
-      "status_label": "테스트 중",
-      "stage_step": 3,
-      "summary": "가족 일정을 함께 보는 공유 보드입니다. 개발을 마치고 테스트 중이며, 공개 현황판에는 가족 정보를 담지 않아 링크는 준비 중입니다.",
+      "category_label": "웹·앱",
+      "phase": "active",
+      "phase_label": "운영·내부 테스트",
+      "status_tone": "testing",
+      "status_label": "Play 내부 테스트 중",
+      "kind": "Android 앱 (Flutter)",
+      "summary": "가족이 함께 쓰는 캘린더, 집안일 점수, 보상을 한곳에 모으고, 남는 태블릿을 벽걸이 가족 보드로 바꿔 주는 앱.",
+      "icon": "assets/fridgeboard-icon.jpg",
+      "accent": "#e2683c",
       "url": "",
-      "url_label": "테스트 링크 준비 중",
+      "url_label": "스토어 공개 전",
       "place_id": "",
-      "repo_hint": "",
-      "thumbnail": "",
-      "icon": "🧊",
-      "notes": "공개 저장소 · 가족 정보·비공개 주소는 게시하지 않음",
-      "updated_at": "2026-12-23",
-      "checklist": [
-        { "label": "개발 완료", "done": true },
-        { "label": "테스트 진행 중", "done": false },
-        { "label": "공개 링크 등록 대기", "done": false }
-      ]
+      "facts": [
+        { "label": "Android 패키지", "value": "kr.rejoice.fridgeboard" },
+        { "label": "앱 버전", "value": "1.0.0 (빌드 8)" },
+        { "label": "스토어 이름", "value": "FridgeBoard: Family Organizer / FridgeBoard: 가족 일정·집안일 보드" }
+      ],
+      "features": [
+        "가족 공용 캘린더: 일·주·월 보기, 사람별 색, 반복 일정, 일정 알림",
+        "집안일: 점수, 마감 시간, 반복 요일, 아이가 직접 체크",
+        "보상: 점수로 보상 요청, 부모 승인 뒤 차감",
+        "아이 전용 화면: 동물 캐릭터와 개인 PIN, 광고 없음",
+        "가족 보드 모드: 시계, 오늘·내일 일정, 아이별 집안일을 벽걸이 화면으로",
+        "초대 코드로 다른 부모 참여, 아이는 계정 불필요, 예시 데이터",
+        "프리미엄 구독(광고 제거, 가족 6명 → 10명), 부모용 “커피” 후원",
+        "한국어·영어 지원, 앱 안 계정 삭제"
+      ],
+      "stack": [
+        "Flutter (Dart)",
+        "Firebase Auth · Firestore (Spark 요금제, 보안 규칙만 사용)",
+        "Riverpod",
+        "go_router",
+        "Google Mobile Ads (AdMob)",
+        "RevenueCat (구독)",
+        "로컬 알림 · wakelock"
+      ],
+      "recent": [
+        "2026-12-23 부모용 “Buy us a coffee” 후원 추가",
+        "2026-12-23 한국어 번역과 앱 안 언어 선택",
+        "2026-12-23 Play 앱 서명 인증서 등록, Google 로그인 오류 대응",
+        "2026-12-22 Play 출시 준비: 서명, 스토어 그래픽, 문서"
+      ],
+      "roadmap": [
+        "Play로 설치한 앱에서 Google 로그인 확인",
+        "개인정보처리방침·계정 삭제 페이지를 공개 주소에 올리기 (지금은 초안)",
+        "비공개 테스트(테스터 12명, 14일) → 프로덕션 신청 → 미국(en-US) 출시",
+        "RevenueCat 구독 상품 등록 (지금은 구독 불가 안내만 표시)",
+        "한국어 스토어 스크린샷 추가 (아직 영어만)"
+      ],
+      "gallery": [
+        { "src": "assets/fridgeboard-store.jpg", "alt": "FridgeBoard 스토어 그래픽", "caption": "스토어 그래픽", "w": 760, "h": 371 },
+        { "src": "assets/fridgeboard-board.jpg", "alt": "FridgeBoard 가족 보드 모드 (10인치 태블릿)", "caption": "가족 보드 모드 (10인치 태블릿)", "w": 760, "h": 428 },
+        { "src": "assets/fridgeboard-today.jpg", "alt": "FridgeBoard Today 화면", "caption": "Today", "w": 300, "h": 533 },
+        { "src": "assets/fridgeboard-calendar.jpg", "alt": "FridgeBoard 캘린더 월 보기", "caption": "캘린더 (월)", "w": 300, "h": 533 },
+        { "src": "assets/fridgeboard-chores.jpg", "alt": "FridgeBoard 집안일 화면", "caption": "집안일", "w": 300, "h": 533 },
+        { "src": "assets/fridgeboard-kid.jpg", "alt": "FridgeBoard 아이 화면", "caption": "아이 화면", "w": 300, "h": 533 }
+      ],
+      "gallery_note": "스토어 스크린샷의 가족 이름은 지어낸 예시입니다.",
+      "updated_at": "2026-12-23"
     },
     {
-      "id": "dual-five",
+      "id": "duelfive",
       "name": "듀얼 파이브",
+      "subtitle": "Duel Five",
       "category": "roblox",
       "category_label": "로블록스",
-      "kind": "로블록스 게임",
-      "status": "testing",
-      "status_label": "테스트 중",
-      "stage_step": 3,
-      "summary": "로블록스 게임입니다. 개발을 마치고 테스트 중이며, 게임 링크가 준비되면 이 카드의 버튼과 썸네일이 열립니다.",
+      "phase": "prelaunch",
+      "phase_label": "공개 전",
+      "status_tone": "dev",
+      "status_label": "개발 중 · 공개 전",
+      "kind": "Roblox 게임",
+      "summary": "1대1부터 3대3까지 짧은 라운드로 총싸움을 하고, 5라운드를 먼저 이기는 팀이 이기는 한국풍 결투장 대결 슈팅 게임.",
+      "icon": "assets/duelfive-icon.jpg",
+      "accent": "#c0392b",
       "url": "",
-      "url_label": "링크 등록 예정",
+      "url_label": "공개 전",
       "place_id": "",
-      "repo_hint": "",
-      "thumbnail": "",
-      "icon": "🎮",
-      "notes": "게임 링크·placeId 등록 대기",
-      "updated_at": "2026-12-23",
-      "checklist": [
-        { "label": "개발 완료", "done": true },
-        { "label": "테스트 진행 중", "done": false },
-        { "label": "Roblox placeId 등록 대기", "done": false }
-      ]
+      "facts": [
+        { "label": "장르", "value": "라운드제 PvP 슈팅 · 휴대폰·PC" },
+        { "label": "공개 주소", "value": "공개 전" }
+      ],
+      "features": [
+        "모드: 1대1, 2대2, 3대3, 하루마다 바뀌는 아케이드(같은 무기전, 낮은 중력 저격전)",
+        "무기 세트 4칸: 총 10종, 근접무기 4종, 장비 6종",
+        "결투장 5곳: 기와 마당, 야시장 골목, 유리 온실, 연못 누각, 노을 옥상",
+        "대결 찾기(맵 선택 매칭), 로비 결투대, 맵 투표, 혼자 하는 연습방",
+        "결투 코인으로 무기 해금, 레벨, 무기 숙련도 스킨, 도색 33종",
+        "일일 상점·일일 과제·연승·복귀 선물",
+        "서버 판정과 치트 방지(지연 보상, 연사·속도 검사)",
+        "랭크전과 서버 간 매칭은 만들어 두고 꺼 둠",
+        "수익화는 꾸미기만: 게임패스 3개, 보석 상품 2개, 뽑기 없음"
+      ],
+      "stack": [
+        "Roblox Studio",
+        "Luau (서비스·컨트롤러 모듈)",
+        "DataStore · MemoryStore",
+        "Blender (무기 모델·1인칭 동작)",
+        "Python 도구 (애니메이션 변환, 아이콘)",
+        "Roblox Studio MCP + Claude Code"
+      ],
+      "recent": [
+        "2026-12-23 휴대폰 화면 남은 문제 수정: 13개 화면 모두 4점 이상",
+        "2026-12-22 무기 1인칭 동작 게시(총·근접·장비 20종)",
+        "2026-12-22 봇 플레이 테스트, 총구 화염 효과",
+        "2026-12-21 UI 스타일 3안 비교 후 화면 진단"
+      ],
+      "roadmap": [
+        "두 사람 이상 실제 경기에서 HUD·결과 화면·8명 성능 확인 (지금은 표본 데이터로만 확인)",
+        "친구들과 실제 서버 비공개 테스트 → 공개 (제작 16단계)",
+        "사람이 늘면 서버 간 매칭·랭크전 켜기",
+        "첫 버전 이후: 랭크전 시즌 보상, 주간 도전 과제"
+      ],
+      "gallery": [
+        { "src": "assets/duelfive-thumb.jpg", "alt": "듀얼 파이브 썸네일", "caption": "썸네일", "w": 760, "h": 428 },
+        { "src": "assets/duelfive-arena-kiwa.jpg", "alt": "듀얼 파이브 결투장 기와 마당", "caption": "결투장: 기와 마당", "w": 760, "h": 407 },
+        { "src": "assets/duelfive-arena-nightmarket.jpg", "alt": "듀얼 파이브 결투장 야시장 골목", "caption": "결투장: 야시장 골목", "w": 760, "h": 407 },
+        { "src": "assets/duelfive-battle.jpg", "alt": "듀얼 파이브 전투 화면 (연습방)", "caption": "전투 화면 (연습방)", "w": 760, "h": 299 },
+        { "src": "assets/duelfive-shop.jpg", "alt": "듀얼 파이브 상점 화면", "caption": "상점", "w": 760, "h": 299 }
+      ],
+      "gallery_note": "",
+      "updated_at": "2026-12-23"
     },
     {
-      "id": "cloud-kite-flying",
+      "id": "kite",
       "name": "구름 연날리기",
+      "subtitle": "",
       "category": "roblox",
       "category_label": "로블록스",
-      "kind": "로블록스 게임",
-      "status": "testing",
-      "status_label": "테스트 중",
-      "stage_step": 3,
-      "summary": "로블록스 게임입니다. 개발을 마치고 테스트 중이며, 게임 링크가 준비되면 이 카드의 버튼과 썸네일이 열립니다.",
-      "url": "",
-      "url_label": "링크 등록 예정",
-      "place_id": "",
-      "repo_hint": "",
-      "thumbnail": "",
-      "icon": "🪁",
-      "notes": "게임 링크·placeId 등록 대기",
-      "updated_at": "2026-12-23",
-      "checklist": [
-        { "label": "개발 완료", "done": true },
-        { "label": "테스트 진행 중", "done": false },
-        { "label": "Roblox placeId 등록 대기", "done": false }
-      ]
+      "phase": "prelaunch",
+      "phase_label": "공개 전",
+      "status_tone": "dev",
+      "status_label": "개발 중 · 공개 전",
+      "kind": "Roblox 게임",
+      "summary": "연을 하늘 높이 띄워 정령을 낚아채고, 잡은 정령이 하늘 정원에서 구름 코인을 벌어 주는 수집·방치형 게임.",
+      "icon": "assets/kite-icon.jpg",
+      "accent": "#3a8ee6",
+      "url": "https://www.roblox.com/games/81278822128176/",
+      "url_label": "Roblox 페이지 (공개 전)",
+      "place_id": "81278822128176",
+      "facts": [
+        { "label": "게임 주소", "value": "roblox.com/games/81278822128176", "href": "https://www.roblox.com/games/81278822128176/" },
+        { "label": "PlaceId", "value": "81278822128176" },
+        { "label": "장르", "value": "수집·방치형" }
+      ],
+      "features": [
+        "누르고 있으면 연이 올라가는 한 가지 조작, 정령에 닿으면 감아올리기",
+        "정령 20종, 등급 5단계(흔함~신비), 몸부림과 긴장 게이지",
+        "하늘층 4개: 구름층, 무지개층, 오로라층, 별빛층",
+        "연 5종, 연줄 21레벨, 바람 힘 훈련대",
+        "정원에 둔 정령이 코인을 벌고 꺼 둬도 쌓이는 오프라인 수입",
+        "도감, 가방, 순위판, 첫 접속 안내",
+        "서버당 8명, 각자 자기 정원 섬 (경쟁·뺏기 없음)",
+        "게임패스 3개(코인 2배, 바람 힘 2배, VIP), 코인 꾸러미 2개, 무작위 상자 없음"
+      ],
+      "stack": [
+        "Roblox Studio",
+        "Luau (서비스 12개 + 컨트롤러)",
+        "DataStore (세션 잠금)",
+        "Roblox Studio MCP + Claude Code"
+      ],
+      "recent": [
+        "2026-12-23 13단계: 하늘 테마 UI로 가방·정원·상점·결과 카드·훈련 화면 교체 (전후 비교)",
+        "2026-12-19 아이콘, 썸네일 3장"
+      ],
+      "roadmap": [
+        "13단계 마무리: 원본 아트(정령 20종, 연 5종, 섬) 교체 확인",
+        "테스트 체크리스트 통과, 친구 3명 이상 30분씩 테스트",
+        "14단계: 콘텐츠 설문 제출 후 공개",
+        "공개 뒤: 환생, 기간 한정 하늘, 함께 날리기 보너스"
+      ],
+      "gallery": [
+        { "src": "assets/kite-thumb-title.jpg", "alt": "구름 연날리기 썸네일: 타이틀", "caption": "썸네일: 타이틀", "w": 760, "h": 428 },
+        { "src": "assets/kite-thumb-garden.jpg", "alt": "구름 연날리기 썸네일: 정원", "caption": "썸네일: 정원", "w": 760, "h": 428 },
+        { "src": "assets/kite-thumb-starlight.jpg", "alt": "구름 연날리기 썸네일: 별빛층", "caption": "썸네일: 별빛층", "w": 760, "h": 428 },
+        { "src": "assets/kite-garden-ui.jpg", "alt": "구름 연날리기 정원 화면 (13단계 후)", "caption": "정원 화면 (13단계 후)", "w": 760, "h": 407 },
+        { "src": "assets/kite-shop-ui.jpg", "alt": "구름 연날리기 상점 화면 (13단계 후)", "caption": "상점 화면 (13단계 후)", "w": 760, "h": 407 }
+      ],
+      "gallery_note": "",
+      "project_note": "정식 공개 전이라 Roblox 게임 페이지가 아직 열리지 않을 수 있습니다.",
+      "updated_at": "2026-12-23"
     }
   ]
 }

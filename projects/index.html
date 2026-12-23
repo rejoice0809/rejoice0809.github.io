@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>🎮 프로젝트 현황판 | rejoice.kr</title>
-<meta name="description" content="진행 중인 프로젝트 4개(Lucky Lotto Spot, FridgeBoard, 듀얼 파이브, 구름 연날리기)의 개발·테스트 상태를 한눈에 보는 공개 현황판입니다. 2026-12-23 기준." />
+<meta name="description" content="진행 중인 프로젝트 4개(Lucky Lotto Spot, FridgeBoard, 듀얼 파이브, 구름 연날리기)의 주요 기능·기술 스택·최근 업데이트·스크린샷을 한눈에 보는 공개 현황판입니다. 2026-12-23 기준." />
 <link rel="canonical" href="https://rejoice.kr/projects/" />
 <meta name="robots" content="index,follow" />
 <meta name="theme-color" content="#1B2A4A" />
@@ -12,7 +12,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5082181949198274" crossorigin="anonymous"></script>
 <meta property="og:type" content="website" />
 <meta property="og:title" content="🎮 프로젝트 현황판 | rejoice.kr" />
-<meta property="og:description" content="진행 중인 프로젝트 4개의 개발·테스트 상태를 한 곳에서." />
+<meta property="og:description" content="진행 중인 프로젝트 4개의 기능·기술 스택·최근 업데이트·스크린샷을 한 곳에서." />
 <meta property="og:url" content="https://rejoice.kr/projects/" />
 <meta property="og:locale" content="ko_KR" />
 <style>
@@ -31,7 +31,8 @@
     --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0;
     font: 16px/1.65 var(--font);
@@ -40,6 +41,7 @@
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
+  body.lb-open { overflow: hidden; }
   a { color: var(--navy-2); }
   a:hover { color: var(--green-d); }
   :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
@@ -85,7 +87,7 @@
   .kpi-num { font-size: 1.9rem; font-weight: 800; color: var(--navy); letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
   .kpi-num small { font-size: .9rem; font-weight: 600; margin-left: 2px; }
   .kpi-sub { display: block; font-size: .78rem; color: var(--muted); margin-top: 2px; }
-  .kpi--testing .kpi-num { color: #b45309; }
+  .kpi--active .kpi-num { color: #b45309; }
   .kpi--webapp .kpi-num { color: var(--navy-2); }
   .kpi--roblox .kpi-num { color: var(--green-d); }
   @media (min-width: 720px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -95,8 +97,9 @@
   .section-head h2 { font-size: 1.15rem; color: var(--navy); margin: 0; }
   .section-sub { font-size: .82rem; color: var(--muted); margin: 0; }
 
-  /* Filter chips */
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  /* Filter chips + expand-all */
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
     appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--navy);
     border-radius: 999px; padding: 7px 13px; font: inherit; font-size: .86rem; font-weight: 600;
@@ -106,57 +109,58 @@
   .chip .cnt { font-size: .74rem; font-weight: 700; color: var(--muted); background: var(--slate-bg); border-radius: 999px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
   .chip.is-active { background: var(--navy); border-color: var(--navy); color: #fff; }
   .chip.is-active .cnt { background: rgba(255, 255, 255, .22); color: #fff; }
+  .expand-all {
+    appearance: none; border: 1px solid var(--line); background: transparent; color: var(--navy-2);
+    border-radius: 999px; padding: 7px 13px; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer;
+  }
+  .expand-all:hover { border-color: #b8c3d6; background: var(--card); }
   .result-count { font-size: .82rem; color: var(--muted); margin: 0 0 12px; }
 
   /* Project cards */
-  .projects { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  .projects { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
   @media (min-width: 760px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .project {
     position: relative; background: var(--card); border: 1px solid var(--line);
     border-radius: var(--radius); padding: 18px 18px 16px 22px; overflow: hidden;
     display: flex; flex-direction: column;
+    scroll-margin-top: 16px;
   }
-  .project::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #f59e0b; }
-  .project[data-status="released"]::before { background: var(--green); }
+  .project::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent, #f59e0b); }
+  @media (min-width: 760px) {
+    .project.is-open { grid-column: 1 / -1; }
+  }
   .project-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
   .cat-tag { font-size: .78rem; font-weight: 700; color: var(--navy-2); background: #eaf0fb; border-radius: 999px; padding: 3px 10px; }
   .cat-tag--roblox { color: var(--green-d); background: #e7f6ef; }
   .status { font-size: .78rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; }
+  .status--live { background: #e7f6ef; color: var(--green-d); }
   .status--testing { background: #fef3c7; color: #b45309; }
-  .status--released { background: #e7f6ef; color: var(--green-d); }
-  .status--planning { background: #eef1f6; color: #475569; }
+  .status--dev { background: #eaf0fb; color: var(--navy-2); }
+
   .project-main { display: flex; gap: 14px; align-items: flex-start; }
   .thumb {
-    flex: 0 0 auto; width: 68px; height: 68px; border-radius: 12px;
-    background: #e7f6ef; display: flex; align-items: center; justify-content: center;
-    font-size: 1.8rem; overflow: hidden;
+    flex: 0 0 auto; width: 72px; height: 72px; border-radius: 16px;
+    background: #eef1f6; display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; overflow: hidden; border: 1px solid var(--line);
   }
-  .project[data-category="roblox"] .thumb { background: #eaf0fb; }
   .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .project-heading { min-width: 0; }
   .project h3 { margin: 0 0 2px; font-size: 1.12rem; color: var(--navy); line-height: 1.35; }
+  .project h3 .sub { font-size: .82rem; font-weight: 600; color: var(--muted); margin-left: 4px; }
   .project-kind { margin: 0 0 6px; font-size: .8rem; font-weight: 600; color: var(--navy-2); }
   .project-summary { margin: 0; font-size: .9rem; color: var(--muted); }
 
-  /* Stage tracker */
-  .stage-label { display: block; font-size: .72rem; font-weight: 600; color: var(--muted); margin: 12px 0 5px; }
-  .stage { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; }
-  .stage li { font-size: .76rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; background: #f1f5f9; color: #94a3b8; }
-  .stage li.is-done { background: #e7f6ef; color: var(--green-d); }
-  .stage li.is-current { background: #d97706; color: #fff; box-shadow: 0 0 0 3px #fef3c7; }
+  /* Facts */
+  .facts { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 12px 0 0; padding: 10px 12px; background: #f8f9fb; border: 1px solid #edf0f5; border-radius: 10px; }
+  @media (min-width: 520px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; } }
+  .fact { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; min-width: 0; }
+  .fact dt { font-size: .74rem; font-weight: 600; color: var(--muted); flex: 0 0 auto; }
+  .fact dd { margin: 0; font-size: .82rem; font-weight: 600; color: var(--text); min-width: 0; }
+  .fact dd a { color: var(--navy-2); }
+  .fact--wide { grid-column: 1 / -1; }
 
-  /* Checklist */
-  .checklist { list-style: none; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 3px; font-size: .82rem; color: var(--muted); }
-  .checklist li { display: flex; gap: 6px; align-items: baseline; }
-  .checklist .mark { flex: 0 0 auto; font-weight: 700; color: var(--green-d); }
-  .checklist li:not(.is-done) .mark { color: #94a3b8; }
-
-  .project-note { margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
-  .project-foot {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px;
-    margin-top: auto; padding-top: 14px;
-  }
-  .project-foot .meta { font-size: .78rem; color: var(--muted); }
+  /* Actions */
+  .project-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
   a.cta-mini {
     display: inline-block; font-size: .86rem; font-weight: 700; text-decoration: none;
     color: #fff; background: var(--green); border-radius: 9px; padding: 8px 13px;
@@ -167,6 +171,82 @@
     display: inline-block; font-size: .84rem; font-weight: 700;
     color: var(--muted); background: var(--slate-bg); border-radius: 9px; padding: 8px 13px;
   }
+  .toggle {
+    appearance: none; cursor: pointer; font: inherit; font-size: .86rem; font-weight: 700;
+    color: var(--navy); background: #fff; border: 1px solid #c4cede; border-radius: 9px; padding: 8px 12px;
+    display: inline-flex; align-items: center; gap: 6px; margin-left: auto;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .toggle:hover { border-color: var(--navy-2); background: #f8fafc; }
+  .toggle .chev { display: inline-block; transition: transform .18s ease; font-size: .8em; }
+  .toggle[aria-expanded="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+  /* Detail panel */
+  .detail { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line); }
+  .detail-grid { display: grid; grid-template-columns: 1fr; gap: 4px 24px; }
+  @media (min-width: 760px) { .detail-grid { grid-template-columns: 1.05fr 1fr; } }
+  .detail h4 {
+    margin: 14px 0 6px; font-size: .82rem; font-weight: 800; color: var(--navy);
+    letter-spacing: .01em; display: flex; align-items: center; gap: 6px;
+  }
+  .detail h4:first-child { margin-top: 0; }
+  .detail ul { margin: 0; padding-left: 1.15em; font-size: .86rem; color: var(--text); }
+  .detail li { margin: 3px 0; }
+  .detail li::marker { color: #9aa6ba; }
+  .tech-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tech-chips span {
+    font-size: .78rem; font-weight: 600; color: var(--navy-2); background: #eef3fb;
+    border: 1px solid #dbe5f5; border-radius: 999px; padding: 3px 9px;
+  }
+  .recent li { padding-left: 2px; }
+  .roadmap li { color: var(--muted); }
+  .detail-note { margin: 8px 0 0; font-size: .78rem; color: var(--muted); }
+
+  /* Gallery */
+  .gallery-head { margin-top: 18px; }
+  .gallery-head .count { font-size: .74rem; font-weight: 700; color: var(--muted); background: var(--slate-bg); border-radius: 999px; padding: 1px 8px; }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 700px) { .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .shot {
+    appearance: none; border: 0; background: none; padding: 0; margin: 0; font: inherit; text-align: left;
+    cursor: zoom-in; display: flex; flex-direction: column; gap: 4px; min-width: 0;
+    border-radius: 10px;
+  }
+  .shot.is-wide { grid-column: span 2; }
+  .shot img {
+    display: block; width: 100%; height: auto; border-radius: 10px;
+    border: 1px solid var(--line); background: #eef1f6;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .shot:hover img { border-color: #b8c3d6; box-shadow: 0 6px 16px rgba(27, 42, 74, .14); transform: translateY(-1px); }
+  .shot-cap { font-size: .76rem; font-weight: 600; color: var(--muted); line-height: 1.4; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+    background: rgba(10, 16, 30, .93); padding: 18px 14px; color: #fff;
+  }
+  .lb-figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 100%; }
+  .lb-figure img {
+    display: block; max-width: min(94vw, 1100px); max-height: 76vh; width: auto; height: auto;
+    border-radius: 12px; box-shadow: 0 12px 40px rgba(0, 0, 0, .5); background: #111827;
+  }
+  .lb-cap { font-size: .9rem; font-weight: 700; text-align: center; color: #f1f5fb; }
+  .lb-cap small { display: block; font-weight: 600; font-size: .76rem; color: #a9b6cd; margin-top: 2px; }
+  .lb-count { margin: 0; font-size: .8rem; color: #a9b6cd; font-variant-numeric: tabular-nums; }
+  .lb-btn {
+    appearance: none; border: 1px solid rgba(255, 255, 255, .28); background: rgba(24, 34, 56, .72);
+    color: #fff; width: 42px; height: 42px; border-radius: 999px; font-size: 1.3rem; line-height: 1;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  }
+  .lb-btn:hover { background: rgba(46, 62, 96, .9); }
+  .lb-btn:focus-visible { outline-color: #93c5fd; }
+  .lb-close { position: absolute; top: 12px; right: 12px; }
+  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; font-size: 1.7rem; }
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
 
   .empty { background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px 18px; text-align: center; color: var(--muted); font-size: .92rem; }
   .load-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; padding: 14px 16px; border-radius: 12px; margin: 16px 0; font-size: .9rem; }
@@ -192,8 +272,8 @@
     <span class="eyebrow">공개 현황판 · 개인정보 없음</span>
     <h1>🎮 프로젝트 현황판</h1>
     <p class="lead">
-      진행 중인 웹/앱 서비스와 로블록스 게임의 개발·테스트 상태를 한 곳에서 보는 화면입니다.
-      모든 프로젝트가 개발을 마치고 테스트 중입니다.
+      진행 중인 웹·앱 서비스와 로블록스 게임 4개의 주요 기능, 기술 스택, 최근 업데이트, 스크린샷을 한 곳에서 보는 화면입니다.
+      웹 운영·내부 테스트 중인 프로젝트 2개와 공개를 준비 중인 프로젝트 2개를 정리했습니다.
     </p>
     <p class="stamp">업데이트 기준 <strong id="updated-label">불러오는 중…</strong> · 데이터 <code>projects/data.json</code></p>
   </div>
@@ -214,7 +294,10 @@
       <p class="section-sub" id="source-note"></p>
     </div>
 
-    <div class="chips" id="chips" role="group" aria-label="분류 필터"></div>
+    <div class="controls">
+      <div class="chips" id="chips" role="group" aria-label="분류 필터"></div>
+      <button type="button" class="expand-all" id="expand-all" aria-pressed="false">모두 펼치기</button>
+    </div>
     <p class="result-count" id="result-count" aria-live="polite"></p>
 
     <div class="projects" id="list"></div>
@@ -225,8 +308,8 @@
     <summary>이 화면은 어떻게 업데이트하나요?</summary>
     <div class="howto-body">
       <ul>
-        <li>모든 내용은 <code>projects/data.json</code> 한 파일에 있습니다. 단계가 바뀌면 해당 프로젝트의 <code>status</code>·<code>status_label</code>·<code>stage_step</code>만 고치면 됩니다.</li>
-        <li>게임 링크가 생기면 <code>url</code> 또는 <code>place_id</code>를 넣으면 카드의 버튼이 열립니다. <code>thumbnail</code>에 이미지 주소를 넣으면 게임 썸네일이 표시됩니다.</li>
+        <li>모든 내용은 <code>projects/data.json</code> 한 파일에 있습니다. 프로젝트마다 상태(<code>status_label</code>·<code>phase</code>), 주요 기능(<code>features</code>), 기술 스택(<code>stack</code>), 최근 업데이트(<code>recent</code>), 앞으로의 계획(<code>roadmap</code>), 스크린샷(<code>gallery</code>)을 담았습니다.</li>
+        <li>아이콘과 스크린샷 파일은 <code>projects/assets/</code> 폴더에 있습니다. 카드의 <strong>상세·스크린샷 보기</strong>를 누르면 전체 내용이 펼쳐지고, 스크린샷을 누르면 크게 볼 수 있습니다.</li>
         <li>공개 저장소이므로 이름·전화번호·이메일·계정 아이디·가족 일정·비공개 주소 같은 개인정보는 넣지 않습니다.</li>
       </ul>
     </div>
@@ -242,9 +325,20 @@
       <a href="../shorts/">🎬 징아픽 쇼츠 트래커 →</a>
     </nav>
     <p>프로젝트 현황판 · rejoice.kr/projects/</p>
-    <p>제공된 프로젝트 이름과 상태만 정리한 참고용 화면이며, 개인정보는 담지 않습니다.</p>
+    <p>프로젝트 소개와 스크린샷을 정리한 공개 화면이며, 개인정보는 담지 않습니다.</p>
   </div>
 </footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="스크린샷 크게 보기" hidden>
+  <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="크게 보기 닫기">✕</button>
+  <button type="button" class="lb-btn lb-nav lb-prev" id="lb-prev" aria-label="이전 스크린샷">‹</button>
+  <figure class="lb-figure">
+    <img id="lb-img" alt="" />
+    <figcaption class="lb-cap" id="lb-cap"></figcaption>
+  </figure>
+  <p class="lb-count" id="lb-count" aria-live="polite"></p>
+  <button type="button" class="lb-btn lb-nav lb-next" id="lb-next" aria-label="다음 스크린샷">›</button>
+</div>
 
 <script>
 (function () {
@@ -252,6 +346,8 @@
 
   var state = { category: 'all' };
   var DATA = null;
+  var openIds = {};
+  var lb = { items: [], idx: 0, lastFocus: null };
 
   function h(tag, attrs) {
     var el = document.createElement(tag);
@@ -277,21 +373,28 @@
 
   function projects() { return (DATA && DATA.projects) || []; }
   function categories() { return (DATA && DATA.categories) || []; }
-  function stages() { return (DATA && DATA.stages) || ['기획', '개발', '테스트', '출시']; }
 
   function countBy(key, value) {
     return projects().filter(function (p) { return p[key] === value; }).length;
+  }
+
+  function namesOf(predicate) {
+    return projects().filter(predicate).map(function (p) { return p.name; }).join(' · ');
   }
 
   function renderKpis() {
     var all = projects();
     var box = byId('kpis');
     clear(box);
+    var web = countBy('category', 'webapp');
+    var roblox = countBy('category', 'roblox');
+    var active = countBy('phase', 'active');
+    var prelaunch = countBy('phase', 'prelaunch');
     var cards = [
-      { cls: '', label: '전체 프로젝트', num: all.length, sub: '웹/앱 ' + countBy('category', 'webapp') + ' · 로블록스 ' + countBy('category', 'roblox') },
-      { cls: 'kpi--testing', label: '테스트 중', num: countBy('status', 'testing'), sub: '개발 완료' },
-      { cls: 'kpi--webapp', label: '웹/앱', num: countBy('category', 'webapp'), sub: '서비스 · 보드' },
-      { cls: 'kpi--roblox', label: '로블록스', num: countBy('category', 'roblox'), sub: '게임' }
+      { cls: '', label: '전체 프로젝트', num: all.length, sub: '웹·앱 ' + web + ' · 로블록스 ' + roblox },
+      { cls: 'kpi--webapp', label: '웹·앱', num: web, sub: namesOf(function (p) { return p.category === 'webapp'; }) },
+      { cls: 'kpi--roblox', label: '로블록스', num: roblox, sub: namesOf(function (p) { return p.category === 'roblox'; }) },
+      { cls: 'kpi--active', label: '운영·내부 테스트', num: active, sub: '공개 전 ' + prelaunch + '개' }
     ];
     cards.forEach(function (c) {
       box.append(
@@ -327,127 +430,196 @@
     });
   }
 
-  function buildStage(project) {
-    var list = stages();
-    var step = Number(project.stage_step) || 0;
-    var wrap = h('div', null,
-      h('span', { class: 'stage-label', text: '단계 · ' + (list[step - 1] || '') + ' (' + step + '/' + list.length + ')' })
-    );
-    var ol = h('ol', {
-      class: 'stage',
-      'aria-label': '진행 단계: ' + list.join(' → ') + ' (현재: ' + (list[step - 1] || '') + ')'
-    });
-    list.forEach(function (name, idx) {
-      var n = idx + 1;
-      var cls = n < step ? 'is-done' : (n === step ? 'is-current' : '');
-      ol.append(h('li', { class: cls, 'aria-current': n === step ? 'step' : null, text: name }));
-    });
-    wrap.append(ol);
-    return wrap;
-  }
-
-  function buildChecklist(items) {
-    if (!items || !items.length) return null;
-    var ul = h('ul', { class: 'checklist' });
-    items.forEach(function (it) {
-      var label = typeof it === 'string' ? it : it.label;
-      var done = typeof it === 'string' ? false : !!it.done;
-      ul.append(
-        h('li', { class: done ? 'is-done' : '' },
-          h('span', { class: 'mark', 'aria-hidden': 'true', text: done ? '✓' : '○' }),
-          h('span', { text: label })
+  function buildFacts(facts) {
+    if (!facts || !facts.length) return null;
+    var dl = h('dl', { class: 'facts' });
+    facts.forEach(function (f) {
+      var value = f.href
+        ? h('a', { href: f.href, target: '_blank', rel: 'noopener noreferrer', text: f.value })
+        : document.createTextNode(f.value);
+      var wide = String(f.value).length > 26;
+      dl.append(
+        h('div', { class: 'fact' + (wide ? ' fact--wide' : '') },
+          h('dt', { text: f.label }),
+          h('dd', null, value)
         )
       );
     });
-    return ul;
+    return dl;
   }
 
-  function resolveUrl(p) {
-    if (p.url) return p.url;
-    if (p.place_id) return 'https://www.roblox.com/games/' + encodeURIComponent(p.place_id);
-    return '';
+  function buildList(title, items, cls) {
+    if (!items || !items.length) return null;
+    var ul = h('ul', { class: cls || null });
+    items.forEach(function (it) { ul.append(h('li', { text: it })); });
+    return h('div', null, h('h4', { text: title }), ul);
   }
 
-  function applyThumb(p, thumbEl) {
-    if (p.thumbnail) {
-      var img = h('img', { src: p.thumbnail, alt: p.name + ' 썸네일', loading: 'lazy' });
-      img.addEventListener('error', function () {
-        clear(thumbEl);
-        thumbEl.append(document.createTextNode(p.icon || '🎮'));
+  function galleryItems(p) {
+    return (p.gallery || []).map(function (g) {
+      return { src: g.src, alt: g.alt || (p.name + ' ' + (g.caption || '') + ' 스크린샷'), caption: g.caption || '', project: p.name };
+    });
+  }
+
+  function buildGallery(p) {
+    var items = p.gallery || [];
+    if (!items.length) return null;
+    var frag = document.createDocumentFragment();
+    var head = h('h4', { class: 'gallery-head' }, '스크린샷', h('span', { class: 'count', text: items.length + '장' }));
+    frag.append(head);
+
+    var grid = h('div', { class: 'gallery' });
+    items.forEach(function (g, i) {
+      var wide = g.w && g.h && (g.w / g.h) > 1.25;
+      var img = h('img', {
+        src: g.src,
+        alt: g.alt || (p.name + ' ' + (g.caption || '') + ' 스크린샷'),
+        width: g.w || null,
+        height: g.h || null,
+        loading: 'lazy',
+        decoding: 'async'
       });
-      clear(thumbEl);
-      thumbEl.append(img);
-      return;
+      var btn = h('button', {
+        type: 'button',
+        class: 'shot' + (wide ? ' is-wide' : ''),
+        'data-project': p.id,
+        'data-index': String(i),
+        'aria-label': (g.caption || p.name) + ' 스크린샷 크게 보기'
+      }, img, g.caption ? h('span', { class: 'shot-cap', text: g.caption }) : null);
+      btn.addEventListener('click', function () {
+        openLightbox(galleryItems(p), i, btn);
+      });
+      grid.append(btn);
+    });
+    frag.append(grid);
+
+    if (p.gallery_note) frag.append(h('p', { class: 'detail-note', text: p.gallery_note }));
+    if (p.project_note) frag.append(h('p', { class: 'detail-note', text: p.project_note }));
+    return frag;
+  }
+
+  function buildDetail(p) {
+    var detail = h('div', { class: 'detail', id: 'detail-' + p.id, hidden: true });
+
+    var left = h('div', { class: 'detail-col' });
+    var featuresBlock = buildList('주요 기능', p.features, 'features');
+    if (featuresBlock) left.append(featuresBlock);
+
+    var right = h('div', { class: 'detail-col' });
+    if (p.stack && p.stack.length) {
+      var chips = h('div', { class: 'tech-chips' });
+      p.stack.forEach(function (s) { chips.append(h('span', { text: s })); });
+      right.append(h('div', null, h('h4', { text: '기술 스택' }), chips));
     }
-    if (p.place_id) {
-      fetch('https://thumbnails.roblox.com/v1/places/gameicons?placeIds=' +
-        encodeURIComponent(p.place_id) + '&returnPolicy=PlaceHolder&size=512x512&format=Png&isCircular=false')
-        .then(function (res) { return res.ok ? res.json() : null; })
-        .then(function (json) {
-          var item = json && json.data && json.data[0];
-          if (!item || !item.imageUrl) return;
-          var img = h('img', { src: item.imageUrl, alt: p.name + ' 썸네일', loading: 'lazy' });
-          img.addEventListener('error', function () {
-            clear(thumbEl);
-            thumbEl.append(document.createTextNode(p.icon || '🎮'));
-          });
-          clear(thumbEl);
-          thumbEl.append(img);
-        })
-        .catch(function () { /* Roblox API가 CORS를 막으면 기본 아이콘 유지 */ });
-    }
+    var recentBlock = buildList('최근 업데이트', p.recent, 'recent');
+    if (recentBlock) right.append(recentBlock);
+    var roadmapBlock = buildList('앞으로의 계획', p.roadmap, 'roadmap');
+    if (roadmapBlock) right.append(roadmapBlock);
+
+    detail.append(h('div', { class: 'detail-grid' }, left, right));
+    var galleryBlock = buildGallery(p);
+    if (galleryBlock) detail.append(galleryBlock);
+    return detail;
   }
 
   function buildCard(p) {
-    var url = resolveUrl(p);
-    var thumb = h('div', { class: 'thumb', 'aria-hidden': 'true', text: p.icon || (p.category === 'roblox' ? '🎮' : '🗂️') });
-    applyThumb(p, thumb);
-
-    var catCls = 'cat-tag' + (p.category === 'roblox' ? ' cat-tag--roblox' : '');
-    var statusCls = 'status status--' + (p.status || 'testing');
-
+    var url = p.url || '';
     var card = h('article', {
       class: 'project',
+      id: p.id,
       'data-id': p.id || '',
       'data-category': p.category || '',
-      'data-status': p.status || ''
+      'data-phase': p.phase || '',
+      'data-tone': p.status_tone || ''
     });
+    if (p.accent) card.style.setProperty('--accent', p.accent);
 
     card.append(
       h('div', { class: 'project-top' },
-        h('span', { class: catCls, text: p.category_label || p.category || '' }),
-        h('span', { class: statusCls, text: p.status_label || p.status || '' })
+        h('span', { class: 'cat-tag' + (p.category === 'roblox' ? ' cat-tag--roblox' : ''), text: p.category_label || p.category || '' }),
+        h('span', { class: 'status status--' + (p.status_tone || 'testing'), text: p.status_label || '' })
       )
     );
 
-    card.append(
-      h('div', { class: 'project-main' },
-        thumb,
-        h('div', { class: 'project-heading' },
-          h('h3', { text: p.name || '' }),
-          p.kind ? h('p', { class: 'project-kind', text: p.kind }) : null,
-          p.summary ? h('p', { class: 'project-summary', text: p.summary }) : null
-        )
-      )
-    );
+    var thumb = h('div', { class: 'thumb', 'aria-hidden': 'true' });
+    if (p.icon) {
+      var iconImg = h('img', { src: p.icon, alt: '', width: '72', height: '72', loading: 'lazy', decoding: 'async' });
+      iconImg.addEventListener('error', function () {
+        clear(thumb);
+        thumb.append(document.createTextNode(p.category === 'roblox' ? '🎮' : '📱'));
+      });
+      thumb.append(iconImg);
+    } else {
+      thumb.append(document.createTextNode(p.category === 'roblox' ? '🎮' : '📱'));
+    }
 
-    card.append(buildStage(p));
-    var checklist = buildChecklist(p.checklist);
-    if (checklist) card.append(checklist);
-    if (p.notes) card.append(h('p', { class: 'project-note', text: p.notes }));
+    var heading = h('div', { class: 'project-heading' });
+    heading.append(h('h3', null, p.name || '', p.subtitle ? h('span', { class: 'sub', text: '(' + p.subtitle + ')' }) : null));
+    if (p.kind) heading.append(h('p', { class: 'project-kind', text: p.kind }));
+    if (p.summary) heading.append(h('p', { class: 'project-summary', text: p.summary }));
+
+    card.append(h('div', { class: 'project-main' }, thumb, heading));
+
+    var facts = buildFacts(p.facts);
+    if (facts) card.append(facts);
+
+    var detail = buildDetail(p);
+    var shotCount = (p.gallery || []).length;
+    var toggleLabel = '주요 기능 · 스택 · 스크린샷' + (shotCount ? ' ' + shotCount + '장' : '') + ' 보기';
+    var toggle = h('button', {
+      type: 'button',
+      class: 'toggle',
+      'aria-expanded': 'false',
+      'aria-controls': detail.id
+    }, h('span', { class: 'toggle-label', text: toggleLabel }), h('span', { class: 'chev', 'aria-hidden': 'true', text: '▾' }));
+    toggle.addEventListener('click', function () { setOpen(card, detail, toggle, !openIds[p.id]); });
 
     var action = url
       ? h('a', { class: 'cta-mini', href: url, target: '_blank', rel: 'noopener noreferrer', text: (p.url_label || '서비스 열기') + ' →' })
-      : h('span', { class: 'cta-disabled', text: p.url_label || '링크 등록 예정' });
+      : h('span', { class: 'cta-disabled', text: p.url_label || '링크 준비 중' });
 
-    card.append(
-      h('div', { class: 'project-foot' },
-        h('span', { class: 'meta', text: '업데이트 ' + (p.updated_at || DATA.updated_at || '') }),
-        action
-      )
-    );
+    card.append(h('div', { class: 'project-actions' }, action, toggle));
+    card.append(detail);
 
+    if (openIds[p.id]) setOpen(card, detail, toggle, true, true);
     return card;
+  }
+
+  function setOpen(card, detail, toggle, open, silent) {
+    var id = card.getAttribute('data-id');
+    openIds[id] = !!open;
+    detail.hidden = !open;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.querySelector('.toggle-label').textContent = open
+      ? '상세 접기'
+      : '주요 기능 · 스택 · 스크린샷 ' + countShotsIn(card) + '장 보기';
+    var openClass = 'is-open';
+    if (open) card.classList.add(openClass); else card.classList.remove(openClass);
+    if (!silent) syncExpandAll();
+  }
+
+  function countShotsIn(card) {
+    return card.querySelectorAll('.gallery .shot').length;
+  }
+
+  function syncExpandAll() {
+    var btn = byId('expand-all');
+    if (!btn) return;
+    var visible = Array.prototype.slice.call(document.querySelectorAll('.project'));
+    var allOpen = visible.length > 0 && visible.every(function (c) { return c.classList.contains('is-open'); });
+    btn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+    btn.textContent = allOpen ? '모두 접기' : '모두 펼치기';
+  }
+
+  function toggleAll() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.project'));
+    var allOpen = cards.length > 0 && cards.every(function (c) { return c.classList.contains('is-open'); });
+    cards.forEach(function (c) {
+      var d = c.querySelector('.detail');
+      var t = c.querySelector('.toggle');
+      if (d && t) setOpen(c, d, t, !allOpen, true);
+    });
+    syncExpandAll();
   }
 
   function renderList() {
@@ -462,6 +634,86 @@
     byId('result-count').textContent = visible.length === 0
       ? '표시할 프로젝트가 없습니다.'
       : '프로젝트 ' + visible.length + '개 표시 (전체 ' + projects().length + '개)';
+    syncExpandAll();
+  }
+
+  /* Lightbox */
+  function openLightbox(items, idx, trigger) {
+    lb.items = items || [];
+    lb.idx = idx || 0;
+    lb.lastFocus = trigger || document.activeElement;
+    showLightbox();
+    byId('lightbox').hidden = false;
+    document.body.classList.add('lb-open');
+    byId('lb-close').focus();
+  }
+
+  function showLightbox() {
+    var it = lb.items[lb.idx];
+    if (!it) return;
+    var img = byId('lb-img');
+    img.src = it.src;
+    img.alt = it.alt || '';
+    var cap = byId('lb-cap');
+    clear(cap);
+    cap.append(document.createTextNode(it.caption || it.project || '스크린샷'));
+    if (it.project) cap.append(h('small', { text: it.project }));
+    byId('lb-count').textContent = (lb.idx + 1) + ' / ' + lb.items.length;
+    var multi = lb.items.length > 1;
+    byId('lb-prev').hidden = !multi;
+    byId('lb-next').hidden = !multi;
+  }
+
+  function stepLightbox(delta) {
+    if (!lb.items.length) return;
+    lb.idx = (lb.idx + delta + lb.items.length) % lb.items.length;
+    showLightbox();
+  }
+
+  function closeLightbox() {
+    var box = byId('lightbox');
+    if (box.hidden) return;
+    box.hidden = true;
+    document.body.classList.remove('lb-open');
+    byId('lb-img').removeAttribute('src');
+    if (lb.lastFocus && typeof lb.lastFocus.focus === 'function') lb.lastFocus.focus();
+  }
+
+  function initLightbox() {
+    byId('lb-close').addEventListener('click', closeLightbox);
+    byId('lb-prev').addEventListener('click', function () { stepLightbox(-1); });
+    byId('lb-next').addEventListener('click', function () { stepLightbox(1); });
+    byId('lightbox').addEventListener('click', function (e) {
+      if (e.target === byId('lightbox')) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (byId('lightbox').hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
+      else if (e.key === 'Tab') {
+        var focusables = [byId('lb-close'), byId('lb-prev'), byId('lb-next')].filter(function (b) { return !b.hidden; });
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  function openFromHash() {
+    var hash = (location.hash || '').replace(/^#/, '');
+    if (!hash) return;
+    var card = document.getElementById(hash);
+    if (card && card.classList.contains('project')) {
+      var d = card.querySelector('.detail');
+      var t = card.querySelector('.toggle');
+      if (d && t && d.hidden) {
+        setOpen(card, d, t, true);
+      }
+      try { card.scrollIntoView({ block: 'start' }); } catch (err) { /* noop */ }
+    }
   }
 
   function load() {
@@ -477,6 +729,8 @@
         renderKpis();
         renderChips();
         renderList();
+        byId('expand-all').addEventListener('click', toggleAll);
+        openFromHash();
       })
       .catch(function (err) {
         byId('load-error').hidden = false;
@@ -486,6 +740,7 @@
       });
   }
 
+  initLightbox();
   load();
 })();
 </script>
