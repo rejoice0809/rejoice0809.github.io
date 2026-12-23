@@ -104,12 +104,16 @@
   a.cta-mini:hover { background: var(--green-d); color: #fff; }
 
   /* Secondary services */
-  .svc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .svc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 520px) { .svc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .svc-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .svc-list li { display: flex; }
   .svc-list a {
-    display: flex; flex-direction: column; gap: 1px;
+    display: flex; flex-direction: column; justify-content: center; gap: 1px;
+    width: 100%;
     text-decoration: none; color: var(--text);
     background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    padding: 10px 14px; min-width: 170px; flex: 1 1 190px;
+    padding: 10px 14px;
     transition: border-color .15s ease, box-shadow .15s ease;
   }
   .svc-list a:hover { border-color: #b8c3d6; box-shadow: 0 4px 12px rgba(27,42,74,.06); color: var(--text); }
@@ -217,6 +221,12 @@
         <a href="https://aion2-dashboard.rejoice.kr/">
           <span class="svc-name">🗡️ 아이온2 캐릭 관리</span>
           <span class="svc-host">aion2-dashboard.rejoice.kr</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://loan.rejoice.kr/">
+          <span class="svc-name">🏦 전세대출·보금자리론 자격 체크</span>
+          <span class="svc-host">loan.rejoice.kr</span>
         </a>
       </li>
     </ul>
