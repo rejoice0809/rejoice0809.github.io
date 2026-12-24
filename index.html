@@ -107,6 +107,7 @@
   .svc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
   @media (min-width: 560px) { .svc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .svc-list li { display: flex; }
+  .svc-list li.svc-wide { grid-column: 1 / -1; }
   .svc-list a {
     display: flex; flex-direction: column; justify-content: center; gap: 1px;
     width: 100%;
@@ -117,6 +118,7 @@
   }
   .svc-list a:hover { border-color: #b8c3d6; box-shadow: 0 4px 12px rgba(27,42,74,.06); color: var(--text); }
   .svc-name { font-size: .9rem; font-weight: 700; color: var(--navy); }
+  .svc-desc { font-size: .82rem; color: var(--muted); }
   .svc-host { font-size: .76rem; color: var(--muted); }
 
   footer {
@@ -226,6 +228,13 @@
         <a href="https://loan.rejoice.kr/">
           <span class="svc-name">🏦 전세대출·보금자리론 자격 체크</span>
           <span class="svc-host">loan.rejoice.kr</span>
+        </a>
+      </li>
+      <li class="svc-wide">
+        <a href="https://bokji.rejoice.kr/">
+          <span class="svc-name">📅 복지달력 2027</span>
+          <span class="svc-desc">2027년에 바뀌거나 새로 생기는 복지사업 43개를 시작하는 날짜로 정리 — 중위소득 계산기·출생일별 지원금 포함</span>
+          <span class="svc-host">bokji.rejoice.kr</span>
         </a>
       </li>
     </ul>
