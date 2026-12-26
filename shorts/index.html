@@ -359,7 +359,7 @@
         cls: 'kpi--ratio', label: '스타일 평균 차이',
         num: ratio ? '×' + fmt(Math.round(ratio)) : '—', unit: ratio ? '배' : '',
         sub: (real && fps)
-          ? '실사 ' + fmt(Math.round(real.avg)) + '회 vs 60fps ' + fmt1(fps.avg) + '회 (베스티 제외)'
+          ? '실사 ' + fmt(Math.round(real.avg)) + '회 vs 60fps ' + fmt1(fps.avg) + '회'
           : ''
       }
     ];
@@ -427,7 +427,7 @@
     box.append(
       h('p', { class: 'cmp-note', text: (cfg.exclude_note || '') + ' ' + (cfg.history_note || '') })
     );
-    byId('compare-sub').textContent = DATA.views_observed_label + ' YouTube Studio 기준';
+    byId('compare-sub').textContent = DATA.views_observed_label + ' 공개 채널 조회수 기준';
   }
 
   function renderChips() {

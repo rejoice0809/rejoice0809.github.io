@@ -1,25 +1,16 @@
 {
   "title": "경품·이벤트 발표 현황판",
-  "updated_at": "2026-12-23T01:40:00+09:00",
-  "updated_label": "2026-12-23 01:40 기준",
-  "source_note": "퀘이사존·쿨엔조이·리뷰노트·국립경국대 이벤트 공지와 2026-12-22~23 기록을 정리했습니다. 발표일은 각 사이트 공지에 따라 달라질 수 있으며, 실제 사이트 화면과 다를 수 있습니다.",
+  "updated_at": "2026-12-26T13:45:00+09:00",
+  "updated_label": "2026-12-26 13:45 기준",
+  "source_note": "퀘이사존·쿨엔조이·리뷰노트·국립경국대 이벤트 공지와 2026-12-23~26 확인 기록을 정리했습니다. 발표일은 각 사이트 공지에 따라 달라질 수 있으며, 실제 사이트 화면과 다를 수 있습니다.",
   "upcoming": [
-    {
-      "date": "2026-12-23",
-      "time": "14:00",
-      "label": "쿨엔조이 · 마이크로닉스 WIZMAX 만화 댓글 발표 확인 (12/23 이후 공지)"
-    },
-    {
-      "date": "2026-12-24",
-      "label": "퀘이사존 · 네이버페이 5건 발표 (12/24 이후)"
-    },
-    {
-      "date": "2026-12-25",
-      "label": "쿨엔조이 · NZXT S5 RGB DELUXE WHITE 발표 (12/25 이후)"
-    },
     {
       "date": "2026-12-28",
       "label": "쿨엔조이 · 공식리뷰·벤치마크 4건 발표 (12/28 이후)"
+    },
+    {
+      "date": "2026-12-29",
+      "label": "퀘이사존 · 삼성 커브드 G3 · 기가바이트 B850M AORUS ELITE ICE · 마이크로닉스 ICEROCK SL-360 · 필립스 27M4N5500PT 발표 (12/29 이후)"
     },
     {
       "date": "2026-12-29",
@@ -27,11 +18,23 @@
     },
     {
       "date": "2026-12-30",
+      "label": "퀘이사존 · Seagate Expansion Desktop 30TB 리뷰 발표 (12/30 이후)"
+    },
+    {
+      "date": "2026-12-30",
       "label": "쿨엔조이 · 마이크로닉스 히트브랜드 응원 댓글 마감 (매일 참여 가능)"
     },
     {
       "date": "2026-12-31",
+      "label": "퀘이사존 · 제이씨현 메인보드 최저가 맞히기 · ASUS PRIME B860M-A-CSM · BIWIN NV7200 · ASUS PRIME H810M-A 발표 (12/31 이후)"
+    },
+    {
+      "date": "2026-12-31",
       "label": "쿨엔조이 · 공식리뷰·벤치마크 2건 발표 (12/31 이후)"
+    },
+    {
+      "date": "2027-01-04",
+      "label": "퀘이사존 · 기가바이트 B860M GAMING X · MONTECH CENTURY II 850 리뷰 발표 (2027-01-04 이후)"
     },
     {
       "date": "2027-01-04",
@@ -40,71 +43,88 @@
   ],
   "entries": [
     {
-      "id": "coolenjoy-microcnics-manhwa",
-      "site": "쿨엔조이",
-      "title": "마이크로닉스 WIZMAX 만화 댓글 이벤트",
-      "summary": "만화 내용에 맞춘 일반 댓글 응모 · 2026-12-11",
-      "status": "pending",
-      "status_label": "발표 대기",
-      "count": 1,
-      "applied": "2026-12-11",
-      "deadline": null,
-      "announce": "2026-12-23 이후",
-      "announce_date": "2026-12-23",
-      "next_check": "2026-12-23 14:00",
-      "result_checked": "2026-12-22",
-      "prize": "메카 ZK2 RGB 기계식 키보드(적축) 1명 · UV-M100 살균 모니터 스탠드 2명",
-      "note": "발표일이 '12/23 이후'로 안내돼 12/23 14:00에 당첨 확인이 예약돼 있습니다. 아직 발표 전이면 하루 이틀 뒤 다시 확인합니다.",
-      "link": "https://coolenjoy.net/bbs/daybook/6741019",
-      "items": []
-    },
-    {
-      "id": "quasarzone-1222-npay",
+      "id": "quasarzone-1225-events",
       "site": "퀘이사존",
-      "title": "네이버페이 이벤트 5건",
-      "summary": "리뷰 댓글 · 리포트 · OX 퀴즈 5건 응모",
+      "title": "퀘이사존 12/25 이벤트 11건",
+      "summary": "제품 찾기·최저가 맞히기·리뷰 댓글 등 11건 응모 (2026-12-25)",
       "status": "pending",
       "status_label": "발표 대기",
-      "count": 5,
-      "applied": "2026-12-22",
-      "deadline": "2026-12-22 23:59",
-      "announce": "2026-12-24 이후",
-      "announce_date": "2026-12-24",
+      "count": 11,
+      "applied": "2026-12-25",
+      "deadline": "2026-12-27 ~ 2026-12-30",
+      "announce": "2026-12-29 ~ 2027-01-04 이후 (이벤트별 상이)",
+      "announce_date": "2026-12-29",
       "next_check": null,
-      "result_checked": "2026-12-22",
-      "prize": "네이버페이 5,000~10,000원",
-      "note": "응모 직후 '당첨확인' 목록에서 5건 모두 진행중으로 확인했습니다. 결과는 퀘이사존 당첨확인 목록과 문자·쪽지 안내로 알 수 있습니다.",
+      "result_checked": "2026-12-26",
+      "prize": "네이버페이 5,000~10,000원 · GIGABYTE 굿즈 · 커브드 스피커 · 케이블 (일부 착불)",
+      "note": "2026-12-26 오전 '당첨확인'에서 11건 모두 진행중으로 확인했습니다. 같은 날 응모한 TRYX PANORAMA 3D SE 360은 미당첨으로 종료돼 따로 표시했습니다. 마이크로닉스 ICEROCK SL-360과 필립스 27M4N5500PT는 당첨 시 배송비 착불입니다.",
       "link": "https://quasarzone.com/bbs/qe_event",
       "items": [
         {
-          "name": "크로스오버 A27QR924 게이밍 모니터",
+          "name": "삼성 커브드 G3 LS32HG350 32인치 모니터",
+          "type": "제품 찾기",
+          "prize": "네이버페이 10,000원 · 5명",
+          "announce": "12/29 이후"
+        },
+        {
+          "name": "기가바이트 B850M AORUS ELITE WIFI6E ICE 피씨디렉트",
+          "type": "제품 찾기",
+          "prize": "네이버페이 5,000원 · 5명",
+          "announce": "12/29 이후"
+        },
+        {
+          "name": "마이크로닉스 ICEROCK SL-360 폴드 IPS LCD 수랭 쿨러",
+          "type": "리포트 댓글",
+          "prize": "ROUND STUDIO BT-1000 커브드 스피커 · 2명 · 착불",
+          "announce": "12/29 이후"
+        },
+        {
+          "name": "필립스 에브니아 27M4N5500PT 게이밍 모니터",
+          "type": "리뷰 댓글",
+          "prize": "필립스 3-IN-1 케이블 · 5명 · 착불",
+          "announce": "12/29 이후"
+        },
+        {
+          "name": "Seagate Expansion Desktop USB-C 30TB",
           "type": "리뷰 댓글",
           "prize": "네이버페이 5,000원 · 3명",
-          "announce": "12/24 이후"
+          "announce": "12/30 이후"
         },
         {
-          "name": "SuperFlower SF-1000F14XG V2 파워",
-          "type": "리포트 댓글",
+          "name": "제이씨현 메인보드 최저가 맞히기",
+          "type": "가격 맞히기",
+          "prize": "GIGABYTE 굿즈 · 10명 · 무료배송",
+          "announce": "12/31 이후"
+        },
+        {
+          "name": "ASUS PRIME B860M-A-CSM 코잇",
+          "type": "제품 찾기",
+          "prize": "네이버페이 10,000원 · 5명",
+          "announce": "12/31 이후"
+        },
+        {
+          "name": "BIWIN NV7200 M.2 NVMe 코잇",
+          "type": "장점 댓글 (비밀)",
+          "prize": "네이버페이 10,000원 · 5명",
+          "announce": "12/31 이후"
+        },
+        {
+          "name": "ASUS PRIME H810M-A 코잇",
+          "type": "퀴즈 (비밀 댓글)",
+          "prize": "네이버페이 10,000원 · 5명",
+          "announce": "12/31 이후"
+        },
+        {
+          "name": "기가바이트 B860M GAMING X 피씨디렉트",
+          "type": "제품 찾기",
+          "prize": "네이버페이 5,000원 · 5명",
+          "announce": "2027-01-04 이후"
+        },
+        {
+          "name": "MONTECH CENTURY II 850 80PLUS골드 풀모듈러 ATX3.1 화이트",
+          "type": "리뷰 댓글",
           "prize": "네이버페이 5,000원 · 3명",
-          "announce": "12/24 이후"
-        },
-        {
-          "name": "ASUS RTX 5070 OC D7 12GB T1 Edition 코잇",
-          "type": "비밀 댓글",
-          "prize": "네이버페이 10,000원 · 5명",
-          "announce": "12/24 이후"
-        },
-        {
-          "name": "Biwin Black Opal NV7400 M.2 NVMe 코잇",
-          "type": "OX 퀴즈 댓글",
-          "prize": "네이버페이 10,000원 · 5명",
-          "announce": "12/24 이후"
-        },
-        {
-          "name": "ASUS ROG STRIX B860-G GAMING WIFI 코잇",
-          "type": "비밀 댓글",
-          "prize": "네이버페이 10,000원 · 5명",
-          "announce": "12/24 이후"
+          "announce": "2027-01-04 이후"
         }
       ]
     },
@@ -123,7 +143,7 @@
       "next_check": null,
       "result_checked": "2026-12-22",
       "prize": "모바일 문화상품권 5,000원 · 각 2명",
-      "note": "항목마다 발표일이 다릅니다. 가장 빠른 NZXT S5가 12/25 이후이고, 나머지는 12/28~2027-01-04 이후입니다. 당첨 시 쪽지로 안내됩니다.",
+      "note": "항목마다 발표일이 다릅니다. 가장 빠른 NZXT S5(12/25 이후)는 발표일이 지났지만 2026-12-23 이후 쿨엔조이 로그인 세션이 풀려 있어 아직 발표 확인 전입니다. 나머지는 12/28~2027-01-04 이후 순차 발표이고, 당첨 시 쪽지로 안내됩니다.",
       "link": "https://coolenjoy.net/",
       "items": [
         {
@@ -214,6 +234,94 @@
       "items": []
     },
     {
+      "id": "quasarzone-1225-tryx",
+      "site": "퀘이사존",
+      "title": "TRYX PANORAMA 3D SE 360 제품 찾고 네이버페이 받자!",
+      "summary": "제품 찾기(정답) · 2026-12-25 마감 이벤트 응모",
+      "status": "lost",
+      "status_label": "미당첨",
+      "count": 1,
+      "applied": "2026-12-25",
+      "deadline": "2026-12-25 23:59",
+      "announce": "2026-12-29 이후 예정 → 2026-12-26 미당첨 처리",
+      "announce_date": "2026-12-26",
+      "next_check": null,
+      "result_checked": "2026-12-26",
+      "prize": "네이버페이 5,000원 · 5명 (문자 발송)",
+      "note": "2026-12-26 오전 '당첨확인'에서 미당첨으로 표시된 것을 확인했습니다. 응모 내역 62건 기준 당첨 1 · 미당첨 50 · 진행중 11건입니다.",
+      "link": "https://quasarzone.com/bbs/qe_event/views/13199350",
+      "items": []
+    },
+    {
+      "id": "quasarzone-1222-npay",
+      "site": "퀘이사존",
+      "title": "네이버페이 이벤트 5건",
+      "summary": "리뷰 댓글 · 리포트 · OX 퀴즈 5건 응모",
+      "status": "lost",
+      "status_label": "미당첨",
+      "count": 5,
+      "applied": "2026-12-22",
+      "deadline": "2026-12-22 23:59",
+      "announce": "2026-12-24 이후 예정 → 2026-12-24 미당첨 처리",
+      "announce_date": "2026-12-24",
+      "next_check": null,
+      "result_checked": "2026-12-24",
+      "prize": "네이버페이 5,000~10,000원",
+      "note": "2026-12-24 오전 '당첨확인'에서 5건 모두 미당첨으로 표시된 것을 확인했습니다.",
+      "link": "https://quasarzone.com/bbs/qe_event",
+      "items": [
+        {
+          "name": "크로스오버 A27QR924 게이밍 모니터",
+          "type": "리뷰 댓글",
+          "prize": "네이버페이 5,000원 · 3명",
+          "announce": "미당첨"
+        },
+        {
+          "name": "SuperFlower SF-1000F14XG V2 파워",
+          "type": "리포트 댓글",
+          "prize": "네이버페이 5,000원 · 3명",
+          "announce": "미당첨"
+        },
+        {
+          "name": "ASUS RTX 5070 OC D7 12GB T1 Edition 코잇",
+          "type": "비밀 댓글",
+          "prize": "네이버페이 10,000원 · 5명",
+          "announce": "미당첨"
+        },
+        {
+          "name": "Biwin Black Opal NV7400 M.2 NVMe 코잇",
+          "type": "OX 퀴즈 댓글",
+          "prize": "네이버페이 10,000원 · 5명",
+          "announce": "미당첨"
+        },
+        {
+          "name": "ASUS ROG STRIX B860-G GAMING WIFI 코잇",
+          "type": "비밀 댓글",
+          "prize": "네이버페이 10,000원 · 5명",
+          "announce": "미당첨"
+        }
+      ]
+    },
+    {
+      "id": "coolenjoy-microcnics-manhwa",
+      "site": "쿨엔조이",
+      "title": "마이크로닉스 WIZMAX 만화 댓글 이벤트",
+      "summary": "만화 내용에 맞춘 일반 댓글 응모 · 2026-12-11",
+      "status": "lost",
+      "status_label": "미당첨",
+      "count": 1,
+      "applied": "2026-12-11",
+      "deadline": null,
+      "announce": "2026-12-23 발표 확인",
+      "announce_date": "2026-12-23",
+      "next_check": null,
+      "result_checked": "2026-12-23",
+      "prize": "메카 ZK2 RGB 기계식 키보드(적축) 1명 · UV-M100 살균 모니터 스탠드 2명",
+      "note": "2026-12-23 14:05 원문 게시물 하단 당첨자 명단을 확인한 결과 미당첨입니다. 메카 ZK2 키보드는 아토쿤, UV-M100 스탠드는 유건희·로토가 당첨됐고 별도 발표 공지는 없었습니다.",
+      "link": "https://coolenjoy.net/bbs/daybook/6741019",
+      "items": []
+    },
+    {
       "id": "quasarzone-sudokoo",
       "site": "퀘이사존",
       "title": "SUDOKOO MACH120 쿨링팬 리뷰 이벤트",
@@ -226,9 +334,9 @@
       "announce": "2026-12-03 당첨 안내 확인",
       "announce_date": "2026-12-03",
       "next_check": null,
-      "result_checked": "2026-12-22",
+      "result_checked": "2026-12-26",
       "prize": "네이버페이 5,000원 · 10명",
-      "note": "경품은 문자로 발송 안내가 오는 방식입니다. 2026-12-22 아침 '당첨확인'에서도 당첨 상태가 유지되고 있습니다.",
+      "note": "경품은 문자로 발송 안내가 오는 방식입니다. 2026-12-26 '당첨확인'에서도 당첨 상태가 유지되고 있습니다.",
       "link": "https://quasarzone.com/bbs/qe_event",
       "items": []
     },
