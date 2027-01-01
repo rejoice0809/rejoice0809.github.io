@@ -247,7 +247,7 @@
     <span class="eyebrow">공개 대시보드 · 개인정보 없음</span>
     <h1>📱 알뜰폰 요금제 비교</h1>
     <p class="lead">
-      아정당 공개 엑셀에 정리된 알뜰폰 요금제를 데이터 구간·할인 기간·통신망·속도로 골라
+      아정당 공개 엑셀에 정리된 알뜰폰 요금제를 데이터 구간·할인 기간·통신망·속도·데이터/통화 무제한으로 골라
       할인 월 요금과 할인 후 가격을 나란히 비교하는 화면입니다.
     </p>
     <p class="stamp">업데이트 기준 <strong id="updated-label">불러오는 중…</strong> · 데이터 <code>mvno/data.json</code></p>
@@ -295,6 +295,14 @@
       <div class="filter-group">
         <span class="filter-label">속도</span>
         <div class="chips" id="chips-speed" role="group" aria-label="속도 필터"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">데이터 무제한</span>
+        <div class="chips" id="chips-data-unlim" role="group" aria-label="데이터 무제한 필터"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">통화 무제한</span>
+        <div class="chips" id="chips-voice-unlim" role="group" aria-label="통화 무제한 필터"></div>
       </div>
       <div class="field-row">
         <label class="search">
@@ -352,8 +360,8 @@
   'use strict';
 
   var PAGE_SIZE = 40;
-  var DIMS = ['category', 'duration', 'network', 'speed'];
-  var state = { category: 'all', duration: 'all', network: 'all', speed: 'all', query: '', sort: 'price_asc', limit: PAGE_SIZE };
+  var DIMS = ['category', 'duration', 'network', 'speed', 'dataUnlim', 'voiceUnlim'];
+  var state = { category: 'all', duration: 'all', network: 'all', speed: 'all', dataUnlim: 'all', voiceUnlim: 'all', query: '', sort: 'price_asc', limit: PAGE_SIZE };
   var DATA = null;
 
   function h(tag, attrs) {
@@ -399,8 +407,27 @@
     return p._hay.indexOf(q) !== -1;
   }
 
+  function isDataUnlimited(p) {
+    var s = p.data || '';
+    return s.indexOf('Mbps') !== -1 || s.indexOf('Kbps') !== -1 || s.indexOf('무제한') !== -1;
+  }
+
+  function matchesChip(p, dim, key) {
+    if (key === 'all') return true;
+    if (dim === 'dataUnlim') {
+      if (key === 'unlimited') return isDataUnlimited(p);
+      if (key === 'metered') return !isDataUnlimited(p);
+      return (p.data || '').indexOf(key) !== -1;
+    }
+    if (dim === 'voiceUnlim') {
+      var unlimited = (p.voice_sms || '').indexOf('무제한') !== -1;
+      return key === 'unlimited' ? unlimited : !unlimited;
+    }
+    return p[dim] === key;
+  }
+
   function matchesDim(p, dim) {
-    return state[dim] === 'all' || p[dim] === state[dim];
+    return matchesChip(p, dim, state[dim]);
   }
 
   function matches(p, skipDim) {
@@ -494,7 +521,18 @@
     { dim: 'category', box: 'chips-category' },
     { dim: 'duration', box: 'chips-duration' },
     { dim: 'network', box: 'chips-network' },
-    { dim: 'speed', box: 'chips-speed' }
+    { dim: 'speed', box: 'chips-speed' },
+    { dim: 'dataUnlim', box: 'chips-data-unlim', items: [
+      { key: 'unlimited', label: '무제한' },
+      { key: '1Mbps', label: '1Mbps' },
+      { key: '3Mbps', label: '3Mbps' },
+      { key: '5Mbps', label: '5Mbps' },
+      { key: 'metered', label: '정량만' }
+    ] },
+    { dim: 'voiceUnlim', box: 'chips-voice-unlim', items: [
+      { key: 'unlimited', label: '무제한' },
+      { key: 'limited', label: '제한' }
+    ] }
   ];
 
   function valuesFor(dim) {
@@ -516,12 +554,12 @@
       var box = byId(g.box);
       clear(box);
       var vals = valuesFor(g.dim);
-      var items = [{ key: 'all', label: '전체' }].concat(vals.map(function (v) { return { key: v, label: v }; }));
+      var items = [{ key: 'all', label: '전체' }].concat(g.items || vals.map(function (v) { return { key: v, label: v }; }));
       items.forEach(function (it) {
         var n = 0;
         (DATA.plans || []).forEach(function (p) {
           if (!matches(p, g.dim)) return;
-          if (it.key === 'all' || p[g.dim] === it.key) n += 1;
+          if (matchesChip(p, g.dim, it.key)) n += 1;
         });
         var active = state[g.dim] === it.key;
         var btn = h('button', {
