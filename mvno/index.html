@@ -313,6 +313,14 @@
         <span class="filter-label">통화 무제한</span>
         <div class="chips" id="chips-voice-unlim" role="group" aria-label="통화 무제한 필터"></div>
       </div>
+      <div class="filter-group">
+        <span class="filter-label">일반유심</span>
+        <div class="chips" id="chips-usim" role="group" aria-label="일반유심 필터"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">eSIM</span>
+        <div class="chips" id="chips-esim" role="group" aria-label="eSIM 필터"></div>
+      </div>
       <div class="field-row">
         <label class="search">
           <span class="sr-only">검색</span>
@@ -370,8 +378,8 @@
   'use strict';
 
   var PAGE_SIZE = 40;
-  var DIMS = ['category', 'duration', 'network', 'speed', 'dataUnlim', 'voiceUnlim'];
-  var state = { category: 'all', duration: 'all', network: 'all', speed: 'all', dataUnlim: 'all', voiceUnlim: 'all', query: '', sort: 'price_asc', limit: PAGE_SIZE };
+  var DIMS = ['category', 'duration', 'network', 'speed', 'dataUnlim', 'voiceUnlim', 'usim', 'esim'];
+  var state = { category: 'all', duration: 'all', network: 'all', speed: 'all', dataUnlim: 'all', voiceUnlim: 'all', usim: 'all', esim: 'all', query: '', sort: 'price_asc', limit: PAGE_SIZE };
   var DATA = null;
 
   // 통신사별 공식 홈페이지 (2027-01-01 실제 접속 확인)
@@ -454,8 +462,30 @@
     return s.indexOf('Mbps') !== -1 || s.indexOf('Kbps') !== -1 || s.indexOf('무제한') !== -1;
   }
 
+  function usimValue(p, name) {
+    var lines = (p.usim || '').split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      var idx = lines[i].indexOf(':');
+      if (idx > 0 && lines[i].slice(0, idx).trim() === name) return lines[i].slice(idx + 1).trim();
+    }
+    return null;
+  }
+  function hasUsimValue(v) { return !!v && v !== '-'; }
+
   function matchesChip(p, dim, key) {
     if (key === 'all') return true;
+    if (dim === 'usim') {
+      var uv = usimValue(p, '일반유심');
+      if (key === 'free') return hasUsimValue(uv) && uv.indexOf('무료') !== -1;
+      if (key === 'paid') return hasUsimValue(uv) && uv.indexOf('무료') === -1;
+      return !hasUsimValue(uv);
+    }
+    if (dim === 'esim') {
+      var ev = usimValue(p, 'eSIM');
+      if (key === 'avail') return hasUsimValue(ev);
+      if (key === 'free') return hasUsimValue(ev) && ev.indexOf('무료') !== -1;
+      return !hasUsimValue(ev);
+    }
     if (dim === 'dataUnlim') {
       if (key === 'unlimited') return isDataUnlimited(p);
       if (key === 'metered') return !isDataUnlimited(p);
@@ -574,6 +604,16 @@
     { dim: 'voiceUnlim', box: 'chips-voice-unlim', items: [
       { key: 'unlimited', label: '무제한' },
       { key: 'limited', label: '제한' }
+    ] },
+    { dim: 'usim', box: 'chips-usim', items: [
+      { key: 'free', label: '무료' },
+      { key: 'paid', label: '유료' },
+      { key: 'none', label: '미지원' }
+    ] },
+    { dim: 'esim', box: 'chips-esim', items: [
+      { key: 'avail', label: '가능' },
+      { key: 'free', label: '무료' },
+      { key: 'none', label: '미지원' }
     ] }
   ];
 
