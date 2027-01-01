@@ -178,6 +178,192 @@ def norm_gen(v):
     return "5G" if "5G" in v else "LTE"
 
 
+# ----------------------------------------------------------------------------- 데이터 쉐어링/테더링
+# 원천마다 표현이 달라서 "원천이 말한 의미 그대로"를 짧은 표시 문자열로 옮긴다.
+# sharing_status: 가능 / 문의 / 불가 / 미표기 (화면의 '데이터쉐어링' 필터용)
+SHARE_KW_RX = r"(?:데이터\s*쉐어링|데이터\s*함께\s*쓰기|함께\s*쓰기|쉐어링|테더링|핫스팟|데이터\s*공유)"
+SHARE_KW_ANY_RX = re.compile(SHARE_KW_RX)
+
+
+def _share_kw_label(kw):
+    k = re.sub(r"\s+", "", kw or "")
+    if "함께" in k:
+        return "함께쓰기"
+    if "테더링" in k:
+        return "테더링"
+    if "핫스팟" in k:
+        return "핫스팟"
+    if "공유" in k:
+        return "데이터 공유"
+    return "쉐어링"
+
+
+def _gb_unit_text(val, unit):
+    try:
+        v = float(val)
+    except (TypeError, ValueError):
+        return ""
+    u = (unit or "").upper()
+    if u == "MB" and v >= 1024:
+        return fmt_num(round(v / 1024.0, 2)) + "GB"
+    return fmt_num(v) + u
+
+
+def extract_sharing_text(*texts):
+    """요금제명·혜택 문구에 적힌 쉐어링/테더링/핫스팟/함께쓰기 정보를 뽑는다.
+    반환: (표시 문자열, sharing_status) 또는 None."""
+    text = " · ".join(str(t or "") for t in texts if t)
+    text = re.sub(r"\s+", " ", text)
+    if not text or not SHARE_KW_ANY_RX.search(text):
+        return None
+    # 1) 키워드 뒤 용량: '테더링 15GB', '데이터 쉐어링 최대 30GB'
+    m = re.search("(" + SHARE_KW_RX + r")\s*(?:[:：]|은|는|이|가|도)?\s*(?:최대\s*)?(\d+(?:\.\d+)?)\s*(GB|MB)", text, re.I)
+    if m:
+        return "%s %s" % (_share_kw_label(m.group(1)), _gb_unit_text(m.group(2), m.group(3))), "가능"
+    # 2) 용량 뒤 키워드: '15GB까지 테더링'
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(GB|MB)\s*(?:까지)?\s*(?:이용\s*)?(?:가능한\s*)?(" + SHARE_KW_RX + r")", text, re.I)
+    if m:
+        return "%s %s" % (_share_kw_label(m.group(3)), _gb_unit_text(m.group(1), m.group(2))), "가능"
+    # 3) 가능 문구: '데이터 쉐어링 1회선 무료로 사용 가능', '테더링 무료'
+    m = re.search(r"(" + SHARE_KW_RX + r")\s*(\d+\s*회선)?\s*(무료|지원|가능|제공)", text)
+    if m:
+        label = _share_kw_label(m.group(1))
+        word = m.group(3)
+        if m.group(2):
+            return "%s %s %s" % (label, re.sub(r"\s+", "", m.group(2)), word), "가능"
+        return "%s %s" % (label, word), "가능"
+    # 4) 불가 문구: '테더링 불가', '쉐어링 미지원'
+    if re.search(SHARE_KW_RX + r"\s*(?:은|는|이|가|도)?\s*(?:불가|미지원|미제공|제한)", text):
+        return "불가", "불가"
+    return None
+
+
+def combine_sharing_status(*states):
+    if "가능" in states:
+        return "가능"
+    if "문의" in states:
+        return "문의"
+    if "불가" in states:
+        return "불가"
+    return "미표기"
+
+
+def combine_sharing_text(t_lab, s_lab, t_name="핫스팟", s_name="쉐어링"):
+    """핫스팟(테더링)과 쉐어링 두 값을 짧은 한 줄로 합친다."""
+    t_lab = (t_lab or "").strip()
+    s_lab = (s_lab or "").strip()
+    if t_lab and s_lab:
+        if t_lab == s_lab:
+            return "%s·%s %s" % (t_name, s_name, t_lab)
+        return "%s %s · %s %s" % (t_name, t_lab, s_name, s_lab)
+    if t_lab:
+        return "%s %s" % (t_name, t_lab)
+    if s_lab:
+        return "%s %s" % (s_name, s_lab)
+    return "미표기"
+
+
+def moyo_sharing_label(status, gb, daily):
+    """모요 feature 의 tetheringStatus / sharingDataSupportStatus 원천 값을 화면 문구로.
+    (모요 요금제 상세 '지원 서비스' 탭에서 확인한 표기 그대로)"""
+    st = (status or "").upper()
+    if st == "IN_OFFER":
+        return "데이터 제공량 내"
+    if st == "PROVIDED_MONTHLY":
+        parts = []
+        try:
+            g = float(gb or 0)
+        except (TypeError, ValueError):
+            g = 0.0
+        try:
+            d = float(daily or 0)
+        except (TypeError, ValueError):
+            d = 0.0
+        if g > 0:
+            parts.append("월 %sGB" % fmt_num(g))
+        if d > 0:
+            parts.append("일 %sGB" % fmt_num(d))
+        return " + ".join(parts) if parts else "제공"
+    if st == "CONTACT_OPERATOR":
+        return "통신사 문의"
+    if st == "NOT_PROVIDED":
+        return "미제공"
+    return ""
+
+
+def moyo_sharing_state(status):
+    st = (status or "").upper()
+    if st in ("IN_OFFER", "PROVIDED_MONTHLY"):
+        return "가능"
+    if st == "CONTACT_OPERATOR":
+        return "문의"
+    if st == "NOT_PROVIDED":
+        return "불가"
+    return "미표기"
+
+
+def moyo_sharing(feature):
+    f = feature or {}
+    ts = f.get("tetheringStatus")
+    ss = f.get("sharingDataSupportStatus")
+    t_lab = moyo_sharing_label(ts, f.get("tetheringDataGb"), f.get("tetheringDailyDataGb"))
+    s_lab = moyo_sharing_label(ss, f.get("sharingDataGb"), f.get("sharingDailyDataGb"))
+    t_state = moyo_sharing_state(ts) if t_lab else "미표기"
+    s_state = moyo_sharing_state(ss) if s_lab else "미표기"
+    text = combine_sharing_text(t_lab, s_lab)
+    state = combine_sharing_status(t_state, s_state)
+    info_parts = []
+    if t_lab:
+        info_parts.append("모바일 핫스팟: " + t_lab)
+    if s_lab:
+        info_parts.append("데이터 쉐어링: " + s_lab)
+    info = " · ".join(info_parts)
+    return text, state, info
+
+
+def phoneb_hotspot(p):
+    """폰비 hotspot* 필드 → (표시 문구, 상태). 상세 페이지 표기 기준."""
+    def f(v):
+        if v is None:
+            return None
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return None
+    amt = f(p.get("hotspotAmount"))
+    mon = f(p.get("hotspotMonthlyAmount"))
+    day = f(p.get("hotspotDailyAmount"))
+    if amt is None and mon is None and day is None:
+        return "통신사 문의", "문의"
+    mon_v = mon if mon is not None else (amt or 0.0)
+    day_v = day or 0.0
+    if (amt or 0.0) <= 0 and mon_v <= 0 and day_v <= 0:
+        return "미지원", "불가"
+    parts = []
+    if mon_v > 0:
+        parts.append("월 %sGB" % fmt_num(mon_v))
+    if day_v > 0:
+        parts.append("일 %sGB" % fmt_num(day_v))
+    return (" + ".join(parts) if parts else "가능"), "가능"
+
+
+def phoneb_sharing(p):
+    h_lab, h_state = phoneb_hotspot(p)
+    ds = p.get("dataSharing")
+    if ds == 1:
+        s_lab, s_state = "지원", "가능"
+    elif ds == 0:
+        s_lab, s_state = "미지원", "불가"
+    else:
+        s_lab, s_state = "", "미표기"
+    text = combine_sharing_text(h_lab, s_lab)
+    state = combine_sharing_status(h_state, s_state)
+    info_parts = ["모바일 핫스팟: " + h_lab]
+    if s_lab:
+        info_parts.append("데이터 쉐어링: " + s_lab)
+    return text, state, " · ".join(info_parts)
+
+
 def make_plan(**kw):
     """통합 스키마 필드를 빠짐없이 채운다(누락 시 None/빈 값)."""
     base = {
@@ -187,6 +373,7 @@ def make_plan(**kw):
         "promo_price": None, "promo_months": 0, "is_lifetime": False, "after_price": None,
         "total_12m": None, "total_24m": None, "is_payback_price": False,
         "benefit_price": None, "benefit_text": "", "usim_info": "", "esim_info": "",
+        "data_sharing": "미표기", "sharing_status": "미표기", "tethering_info": "",
         "detail_url": "",
     }
     base.update(kw)
@@ -337,6 +524,14 @@ def map_moyo(item):
     elif is_payback:
         benefit_text = trim_text(("페이백 반영 체감가 있음 · " + benefit_text).strip(" ·"))
 
+    # ---- 데이터 쉐어링/테더링 (모요 목록 API의 feature 필드)
+    data_sharing, sharing_status, tethering_info = moyo_sharing(mp.get("feature"))
+    if sharing_status == "미표기":
+        ext = extract_sharing_text(mp.get("name"), benefit_text)
+        if ext:
+            data_sharing, sharing_status = ext
+            tethering_info = "요금제 문구에서 추출: " + ext[0]
+
     return make_plan(
         id="moyo-%s" % mp.get("id"), source="moyo", source_name="모요",
         carrier=carrier, network=norm_network(mno), gen=gen, plan_name=(mp.get("name") or "").strip(),
@@ -345,6 +540,7 @@ def map_moyo(item):
         promo_price=promo, promo_months=promo_months, is_lifetime=is_lifetime, after_price=after,
         total_12m=total_12m, total_24m=total_24m, is_payback_price=is_payback,
         benefit_price=benefit_price, benefit_text=benefit_text, usim_info="", esim_info="",
+        data_sharing=data_sharing, sharing_status=sharing_status, tethering_info=tethering_info,
         detail_url="https://www.moyoplan.com/plans/%s" % mp.get("id"),
     )
 
@@ -478,6 +674,9 @@ def map_phoneb(p):
         usim_parts.append("NFC " + nfc_v)
     esim_info = ("eSIM " + esim_v) if esim_v else ""
 
+    # ---- 데이터 쉐어링/테더링 (폰비 목록 API의 hotspot* · dataSharing 필드)
+    data_sharing, sharing_status, tethering_info = phoneb_sharing(p)
+
     return make_plan(
         id="phoneb-%s" % p.get("planId"), source="phoneb", source_name="폰비",
         carrier=(p.get("carrier") or "").strip(), network=norm_network(p.get("parentCarrier")),
@@ -488,6 +687,7 @@ def map_phoneb(p):
         total_12m=total_12m, total_24m=total_24m, is_payback_price=is_payback,
         benefit_price=benefit_price, benefit_text=benefit_text,
         usim_info=" · ".join(usim_parts), esim_info=esim_info,
+        data_sharing=data_sharing, sharing_status=sharing_status, tethering_info=tethering_info,
         detail_url="https://www.phoneb.co.kr/detail/%s" % p.get("planId"),
     )
 
@@ -632,6 +832,15 @@ def map_smtong(x):
         seen.insert(0, "실제 체감가: %s" % second)
     benefit_text = trim_text(" · ".join(seen[:9]))
 
+    # ---- 데이터 쉐어링/테더링: 세모통 목록 API·상세 페이지에 해당 항목이 없어 문구에서만 추출
+    plan_label = (x.get("planNameSmt") or x.get("planName") or "").strip()
+    ext = extract_sharing_text(plan_label, benefit_text)
+    if ext:
+        data_sharing, sharing_status = ext
+        tethering_info = "요금제 문구에서 추출: " + ext[0]
+    else:
+        data_sharing, sharing_status, tethering_info = "미표기", "미표기", ""
+
     return make_plan(
         id="smtong-%s" % x.get("id"), source="smtong", source_name="세모통",
         carrier=(x.get("hostNm") or "").strip(), network=norm_network(x.get("mno")),
@@ -642,6 +851,7 @@ def map_smtong(x):
         promo_price=promo, promo_months=promo_months, is_lifetime=is_lifetime, after_price=after,
         total_12m=total_12m, total_24m=total_24m, is_payback_price=is_payback,
         benefit_price=benefit_price, benefit_text=benefit_text, usim_info="", esim_info="",
+        data_sharing=data_sharing, sharing_status=sharing_status, tethering_info=tethering_info,
         detail_url="https://www.smtong.co.kr/pbm/plan/planDetail/mvno?planid=%s" % x.get("id"),
     )
 
@@ -747,6 +957,14 @@ def map_ajd(p, data):
     usim_info, esim_info = parse_ajd_usim(p.get("usim"))
     benefit_text = trim_text(p.get("notes") or "", limit=500)
 
+    # ---- 데이터 쉐어링/테더링: 아정당 엑셀에는 전용 컬럼이 없고 '특이사항' 문구에서만 추출
+    ext = extract_sharing_text(p.get("name"), p.get("notes"))
+    if ext:
+        data_sharing, sharing_status = ext
+        tethering_info = "특이사항 문구에서 추출: " + ext[0]
+    else:
+        data_sharing, sharing_status, tethering_info = "미표기", "미표기", ""
+
     return make_plan(
         id="ajd-%s" % p.get("id"), source="ajd", source_name="아정당",
         carrier=(p.get("carrier") or "").strip(), network=norm_network(p.get("network")),
@@ -756,6 +974,7 @@ def map_ajd(p, data):
         promo_price=promo, promo_months=promo_months, is_lifetime=is_lifetime, after_price=after,
         total_12m=total_12m, total_24m=total_24m, is_payback_price=False,
         benefit_price=None, benefit_text=benefit_text, usim_info=usim_info, esim_info=esim_info,
+        data_sharing=data_sharing, sharing_status=sharing_status, tethering_info=tethering_info,
         detail_url=(data.get("source_url") or "https://mvno.rejoice.kr/"),
     )
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>📡 알뜰폰 실시간 통합 비교 | rejoice.kr</title>
-<meta name="description" content="모요·폰비·세모통·아정당 공개 요금제를 매일 자동으로 모아 데이터 구간·할인 기간·통신망·속도·무제한·가격으로 비교하는 알뜰폰 통합 대시보드입니다." />
+<meta name="description" content="모요·폰비·세모통·아정당 공개 요금제를 매일 자동으로 모아 데이터 구간·할인 기간·통신망·속도·무제한·가격·데이터쉐어링(테더링)으로 비교하는 알뜰폰 통합 대시보드입니다." />
 <link rel="canonical" href="https://rejoice.kr/mvno-live/" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -204,6 +204,18 @@
   .spec dt { flex: 0 0 auto; font-size: .72rem; font-weight: 700; color: var(--muted); min-width: 44px; }
   .spec dd { margin: 0; font-weight: 600; color: var(--text); }
   .spec--wide { grid-column: 1 / -1; }
+  .spec--share {
+    grid-column: 1 / -1; align-items: baseline; margin-top: 2px;
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 9px; padding: 5px 9px;
+  }
+  .spec--share dt { min-width: 76px; }
+  .spec--share dd { font-weight: 800; }
+  .spec--share.is-yes { background: #effaf4; border-color: #b7e4cc; }
+  .spec--share.is-yes dd { color: var(--green-d); }
+  .spec--share.is-ask dd { color: #a16207; }
+  .spec--share.is-no dd { color: #b91c1c; }
+  .spec--share.is-none { background: #f8fafc; border-style: dashed; }
+  .spec--share.is-none dd { color: #8a94a6; font-weight: 600; }
   .price-row {
     display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 14px;
     background: #f8fafc; border: 1px solid var(--line); border-radius: 11px;
@@ -284,7 +296,8 @@
     <h1>📡 알뜰폰 실시간 통합 비교</h1>
     <p class="lead">
       모요·폰비·세모통·아정당 등 공개된 알뜰폰 요금제를 매일 자동으로 모아, 데이터 구간·할인 기간·통신망·속도·무제한·가격으로
-      한 화면에서 비교합니다. 페이백이나 현금성 혜택을 반영한 ‘체감가’ 요금제는 <strong>페이백 체감가 포함</strong> 배지로 구분하고,
+      한 화면에서 비교합니다. 각 카드에는 사이트가 밝힌 <strong>쉐어링/테더링</strong>(핫스팟·데이터 쉐어링) 가능 용량을 함께 표시하고,
+      페이백이나 현금성 혜택을 반영한 ‘체감가’ 요금제는 <strong>페이백 체감가 포함</strong> 배지로 구분하며,
       카드의 할인가는 실제 청구 기준 가격을 보여 줍니다.
     </p>
     <p class="stamp">업데이트 기준 <strong id="updated-label">불러오는 중…</strong> · 데이터 <code>mvno-live/data.json</code></p>
@@ -334,6 +347,10 @@
       <div class="filter-group">
         <span class="filter-label">데이터 무제한</span>
         <div class="chips" id="chips-data-unlim" role="group" aria-label="데이터 무제한 필터"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">데이터쉐어링 (핫스팟·데이터 쉐어링)</span>
+        <div class="chips" id="chips-sharing" role="group" aria-label="데이터쉐어링 필터"></div>
       </div>
       <div class="filter-group">
         <span class="filter-label">통화 무제한</span>
@@ -394,6 +411,7 @@
         <li><strong>알뜰폰허브(KAIT)</strong>는 해외 IP 접속 차단(Web Page Blocked)으로 자동 스크립트에서 수집할 수 없어 집계에서 제외하며, 상태 바에 ‘제외’로 표시합니다.</li>
         <li><strong>아정당</strong>은 기존 월별 대시보드(<code>https://mvno.rejoice.kr/data.json</code>)의 최신 값을 그대로 가져와 합산합니다.</li>
         <li>‘초특가’ 구간은 할인가 2,600원 이하(아정당 엑셀의 초특가 기준과 동일) 요금제이고, 나머지 구간은 월 제공량(기본+매일×30) 기준입니다.</li>
+        <li><strong>쉐어링/테더링</strong> 줄은 각 사이트가 공개 목록에서 알려 준 값만 원래 의미 그대로 옮깁니다. <strong>모요</strong>는 목록 API의 핫스팟(모바일 핫스팟) 상태·용량과 데이터 쉐어링 상태(데이터 제공량 내 / 월 ○GB / 통신사 문의 / 미제공), <strong>폰비</strong>는 모바일 핫스팟 용량(월 ○GB + 일 ○GB)과 데이터 쉐어링 지원 여부(지원 / 미지원), <strong>아정당</strong>은 요금제 ‘특이사항’ 문구에 적힌 경우(예: 쉐어링 1회선 무료)만 뽑습니다. <strong>세모통</strong>은 목록 API에도 상세 페이지에도 해당 항목이 없어 ‘미표기’로 둡니다. 상세 페이지에만 있는 값은 목록 수집에서 가져오지 않습니다.</li>
         <li>유심·eSIM 필터의 ‘미표기’는 모요·세모통처럼 해당 정보를 목록에서 제공하지 않는 출처의 요금제입니다. 유심 정보는 폰비·아정당에서만 표시됩니다.</li>
         <li><strong>네이버포인트</strong> 필터는 요금제 이름·혜택 문구에 네이버페이·네이버포인트·Npay 같은 표기가 있는 요금제만 모아 보여 주고, 해당 카드에는 <code>Npay/네이버</code> 배지가 붙습니다.</li>
         <li>12·24개월 총액은 할인가×할인 기간 + 할인 후 가격×나머지 기간으로 계산하며, 평생 요금제는 할인가가 계속 유지되는 것으로 봅니다. 통신사가 표시한 12개월 총액이 있는 출처(모요·폰비)는 그 값을 우선합니다.</li>
@@ -423,10 +441,10 @@
   'use strict';
 
   var PAGE_SIZE = 40;
-  var DIMS = ['source', 'bucket', 'duration', 'network', 'gen', 'dataUnlim', 'voiceUnlim', 'usim', 'esim', 'naver'];
+  var DIMS = ['source', 'bucket', 'duration', 'network', 'gen', 'dataUnlim', 'sharing', 'voiceUnlim', 'usim', 'esim', 'naver'];
   var state = {
     source: 'all', bucket: 'all', duration: 'all', network: 'all', gen: 'all',
-    dataUnlim: 'all', voiceUnlim: 'all', usim: 'all', esim: 'all', naver: 'all',
+    dataUnlim: 'all', sharing: 'all', voiceUnlim: 'all', usim: 'all', esim: 'all', naver: 'all',
     query: '', sort: 'promo_asc', excludePayback: false, limit: PAGE_SIZE
   };
 
@@ -495,6 +513,7 @@
     if (dim === 'voiceUnlim') {
       return key === 'unlimited' ? !!p.voice_unlimited : !p.voice_unlimited;
     }
+    if (dim === 'sharing') return (p.sharing_status || '미표기') === key;
     if (dim === 'usim') return p._usimClass === key;
     if (dim === 'esim') return p._esimClass === key;
     if (dim === 'naver') return key === 'yes' ? !!p._naver : !p._naver;
@@ -620,6 +639,12 @@
       { key: '5Mbps', label: '5Mbps' },
       { key: 'metered', label: '정량만' }
     ] },
+    { dim: 'sharing', box: 'chips-sharing', items: [
+      { key: '가능', label: '가능 (용량·가능 표기)' },
+      { key: '문의', label: '통신사 문의' },
+      { key: '불가', label: '불가' },
+      { key: '미표기', label: '미표기' }
+    ] },
     { dim: 'voiceUnlim', box: 'chips-voice-unlim', items: [
       { key: 'unlimited', label: '무제한' },
       { key: 'limited', label: '제한' }
@@ -702,10 +727,15 @@
     );
 
     var usimLine = [p.usim_info, p.esim_info].filter(function (s) { return !!s; }).join(' · ');
+    var shareStatus = p.sharing_status || '미표기';
+    var shareCls = shareStatus === '가능' ? 'is-yes' : shareStatus === '문의' ? 'is-ask' : shareStatus === '불가' ? 'is-no' : 'is-none';
+    var shareText = p.data_sharing || '미표기';
     var specs = h('dl', { class: 'specs' },
       h('div', { class: 'spec' }, h('dt', { text: '데이터' }), h('dd', { text: p.data_text || '—' })),
       h('div', { class: 'spec' }, h('dt', { text: '통화' }), h('dd', { text: p.voice || '—' })),
       h('div', { class: 'spec' }, h('dt', { text: '문자' }), h('dd', { text: p.sms || '—' })),
+      h('div', { class: 'spec spec--wide spec--share ' + shareCls, title: p.tethering_info || shareText },
+        h('dt', { text: '쉐어링/테더링' }), h('dd', { text: shareText })),
       usimLine ? h('div', { class: 'spec spec--wide' }, h('dt', { text: '유심' }), h('dd', { text: usimLine })) : null
     );
 
@@ -816,6 +846,7 @@
       if (s) parts.push(s.name);
     }
     if (state.naver !== 'all') parts.push('네이버포인트 ' + (state.naver === 'yes' ? '있음' : '없음'));
+    if (state.sharing !== 'all') parts.push('데이터쉐어링 ' + state.sharing);
     if (state.excludePayback) parts.push('페이백 체감가 제외');
     byId('result-count').textContent = isEmpty
       ? '표시할 요금제가 없습니다.'
@@ -851,7 +882,8 @@
           p._naver = hasNaverPoint(p);
           p._hay = [
             p.carrier, p.plan_name, p.benefit_text, p.source_name, p.data_text, p.voice, p.sms,
-            p.data_bucket, p.duration, p.network, p.gen, p.data_unlimited, p.usim_info, p.esim_info
+            p.data_bucket, p.duration, p.network, p.gen, p.data_unlimited, p.usim_info, p.esim_info,
+            p.data_sharing, p.tethering_info
           ].filter(Boolean).join(' ').toLowerCase();
         });
         byId('updated-label').textContent = data.updated_label || data.date || '';
