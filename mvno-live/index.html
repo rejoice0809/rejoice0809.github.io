@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>📡 알뜰폰 실시간 통합 비교 | rejoice.kr</title>
+<meta name="description" content="모요·폰비·세모통·아정당 공개 요금제를 매일 자동으로 모아 데이터 구간·할인 기간·통신망·속도·무제한·가격으로 비교하는 알뜰폰 통합 대시보드입니다." />
+<link rel="canonical" href="https://rejoice.kr/mvno-live/" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#1B2A4A" />
+<meta name="google-adsense-account" content="ca-pub-5082181949198274" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5082181949198274" crossorigin="anonymous"></script>
+<meta property="og:type" content="website" />
+<meta property="og:title" content="📡 알뜰폰 실시간 통합 비교 | rejoice.kr" />
+<meta property="og:description" content="모요·폰비·세모통·아정당 공개 요금제를 매일 자동 취합해 한눈에 비교." />
+<meta property="og:url" content="https://rejoice.kr/mvno-live/" />
+<meta property="og:locale" content="ko_KR" />
+<style>
+  :root {
+    --navy: #1b2a4a;
+    --navy-2: #2c3e66;
+    --green: #0e9f6e;
+    --green-d: #046c4e;
+    --text: #1a1f2b;
+    --muted: #545d6e;
+    --line: #dde2ea;
+    --bg: #f4f6f9;
+    --card: #fff;
+    --slate-bg: #eef1f6;
+    --radius: 14px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 16px/1.65 var(--font);
+    color: var(--text);
+    background: var(--bg);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  a { color: var(--navy-2); }
+  a:hover { color: var(--green-d); }
+  :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .85em; background: #eef2f7; border-radius: 5px; padding: 1px 5px;
+  }
+
+  /* Hero */
+  header.hero {
+    background: linear-gradient(160deg, #16223c 0%, var(--navy) 55%, var(--navy-2) 100%);
+    color: #fff;
+    padding: 26px 0 34px;
+  }
+  .back {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: #dbe4f5; text-decoration: none; font-size: .86rem; font-weight: 600;
+    padding: 6px 12px; margin: 0 0 18px -8px; border-radius: 999px;
+    transition: background .15s ease, color .15s ease;
+  }
+  .back:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+  .eyebrow {
+    display: inline-block; font-size: .78rem; letter-spacing: .02em;
+    padding: 4px 10px; border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 999px; color: #dbe4f5; margin-bottom: 14px;
+  }
+  h1 { margin: 0 0 10px; font-size: 1.8rem; line-height: 1.3; letter-spacing: -.01em; }
+  .hero p.lead { margin: 0 0 16px; color: #d8e0f0; font-size: .98rem; max-width: 52em; }
+  .stamp { margin: 0; font-size: .82rem; color: #b9c5dd; }
+  .stamp strong { color: #fff; font-weight: 700; }
+  .stamp a { color: #dbe4f5; }
+
+  main { padding: 18px 0 8px; }
+
+  /* Source status bar */
+  .source-status { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0 0 18px; }
+  @media (min-width: 620px) { .source-status { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .source-status { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .src-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 11px 13px 10px; display: flex; flex-direction: column; gap: 3px; min-width: 0;
+  }
+  .src-card.is-ok { border-top: 3px solid var(--green); }
+  .src-card.is-blocked { border-top: 3px solid #dc2626; background: #fff8f8; }
+  .src-card.is-error { border-top: 3px solid #d97706; background: #fffaf2; }
+  .src-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .src-name { font-size: .9rem; font-weight: 800; color: var(--navy); }
+  .src-state { font-size: .68rem; font-weight: 800; border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+  .src-state.is-ok { background: #d7f1e5; color: var(--green-d); }
+  .src-state.is-blocked { background: #fee2e2; color: #b91c1c; }
+  .src-state.is-error { background: #fef3c7; color: #a16207; }
+  .src-count { font-size: 1.15rem; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.25; }
+  .src-count small { font-size: .75rem; font-weight: 600; color: var(--muted); margin-left: 2px; }
+  .src-note { margin: 0; font-size: .72rem; line-height: 1.45; color: var(--muted); }
+  .src-card a { margin-top: auto; padding-top: 4px; font-size: .74rem; font-weight: 700; text-decoration: none; }
+  .src-card a:hover { text-decoration: underline; }
+
+  /* KPI */
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 8px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 16px 13px; min-width: 0; }
+  .kpi-label { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .kpi-num { display: block; font-size: 1.75rem; font-weight: 800; color: var(--navy); letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .kpi-num small { font-size: .9rem; font-weight: 600; margin-left: 2px; }
+  .kpi-sub { display: block; font-size: .76rem; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi--green .kpi-num { color: var(--green-d); }
+  .kpi--date .kpi-num { font-size: 1.5rem; }
+  .kpi--wide { grid-column: 1 / -1; }
+  @media (min-width: 640px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kpi--wide { grid-column: auto; } }
+  @media (min-width: 980px) { .kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+  /* Sections */
+  .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 28px 0 10px; }
+  .section-head h2 { font-size: 1.15rem; color: var(--navy); margin: 0; }
+  .section-sub { font-size: .82rem; color: var(--muted); margin: 0; }
+
+  /* Toolbar */
+  .toolbar {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 16px 12px; margin-bottom: 6px;
+  }
+  .filter-group { padding: 8px 0 10px; border-top: 1px solid var(--line); }
+  .filter-group:first-child { border-top: 0; padding-top: 0; }
+  .filter-label { display: block; font-size: .76rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; letter-spacing: .01em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--navy);
+    border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .85rem; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; line-height: 1.3;
+  }
+  .chip:hover { border-color: #b8c3d6; }
+  .chip .cnt { font-size: .72rem; font-weight: 700; color: var(--muted); background: var(--slate-bg); border-radius: 999px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
+  .chip.is-active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .chip.is-active .cnt { background: rgba(255, 255, 255, .22); color: #fff; }
+  .chip[disabled] { opacity: .45; cursor: default; }
+  .field-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-top: 10px; border-top: 1px solid var(--line); }
+  .search { flex: 1 1 220px; display: flex; }
+  .search input, select {
+    font: inherit; font-size: .92rem; padding: 10px 13px; border: 1px solid var(--line);
+    border-radius: 11px; background: var(--card); color: var(--text);
+  }
+  .search input { width: 100%; }
+  select { flex: 0 1 190px; }
+  .toggle {
+    display: inline-flex; align-items: center; gap: 7px; font-size: .84rem; font-weight: 700;
+    color: var(--navy); background: var(--card); border: 1px solid var(--line);
+    border-radius: 11px; padding: 9px 12px; cursor: pointer; user-select: none;
+  }
+  .toggle input { width: 16px; height: 16px; accent-color: var(--green-d); margin: 0; }
+  .btn-reset {
+    appearance: none; font: inherit; font-size: .84rem; font-weight: 700; cursor: pointer;
+    color: var(--navy); background: var(--card); border: 1px solid #b8c3d6;
+    border-radius: 11px; padding: 9px 14px;
+  }
+  .btn-reset:hover { border-color: var(--navy-2); }
+  .result-count { font-size: .82rem; color: var(--muted); margin: 12px 0 12px; }
+
+  /* Plan cards */
+  .list { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+  .plan {
+    position: relative; background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 15px 16px 13px 20px; overflow: hidden;
+  }
+  .plan::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #cbd5e1; }
+  .plan[data-source="moyo"]::before { background: #3b82f6; }
+  .plan[data-source="phoneb"]::before { background: var(--green); }
+  .plan[data-source="smtong"]::before { background: #7c3aed; }
+  .plan[data-source="ajd"]::before { background: #d97706; }
+  .plan-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 7px; }
+  .carrier { font-size: .86rem; font-weight: 800; color: var(--navy); margin-right: 2px; }
+  .badge { font-size: .72rem; font-weight: 700; border-radius: 999px; padding: 2px 8px; line-height: 1.45; white-space: nowrap; }
+  .badge--src-moyo { background: #e0edff; color: #1d4ed8; }
+  .badge--src-phoneb { background: #d7f1e5; color: var(--green-d); }
+  .badge--src-smtong { background: #ede9fe; color: #5b21b6; }
+  .badge--src-ajd { background: #fff1e0; color: #b45309; }
+  .badge--payback { background: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; }
+  .badge--cat { background: #fff3df; color: #b45309; }
+  .badge--cat.is-hot { background: #ffe4d6; color: #c2410c; }
+  .badge--net-skt { background: #fde8e8; color: #b91c1c; }
+  .badge--net-kt { background: #fef3c7; color: #a16207; }
+  .badge--net-lgu { background: #fce7f3; color: #be185d; }
+  .badge--net { background: var(--slate-bg); color: #475569; }
+  .badge--speed { background: #ede9fe; color: #5b21b6; }
+  .badge--speed.is-lte { background: var(--slate-bg); color: #475569; }
+  .badge--dur { background: #eaf0fb; color: var(--navy-2); }
+  .badge--dur.is-life { background: var(--green); color: #fff; }
+  .plan-name { margin: 0 0 9px; font-size: 1.02rem; color: var(--navy); line-height: 1.4; font-weight: 700; }
+  .specs { display: grid; grid-template-columns: 1fr; gap: 4px; margin: 0 0 10px; }
+  @media (min-width: 440px) { .specs { grid-template-columns: 1fr 1fr; gap: 4px 14px; } }
+  .spec { display: flex; gap: 8px; align-items: baseline; min-width: 0; font-size: .86rem; }
+  .spec dt { flex: 0 0 auto; font-size: .72rem; font-weight: 700; color: var(--muted); min-width: 44px; }
+  .spec dd { margin: 0; font-weight: 600; color: var(--text); }
+  .spec--wide { grid-column: 1 / -1; }
+  .price-row {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 14px;
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 11px;
+    padding: 9px 12px; margin-bottom: 8px;
+  }
+  .price-main { display: flex; flex-direction: column; min-width: 0; }
+  .price-label { font-size: .72rem; font-weight: 700; color: var(--muted); }
+  .price-value { display: flex; align-items: baseline; gap: 5px; line-height: 1.2; }
+  .price-won { font-size: 1.55rem; font-weight: 800; color: var(--navy); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .price-when { font-size: .74rem; font-weight: 700; color: var(--green-d); }
+  .price-after { text-align: right; min-width: 0; }
+  .price-after .price-label { display: block; }
+  .price-after-val { font-size: .92rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+  .price-after-val.is-life { color: var(--green-d); }
+  .payback-note {
+    margin: 0 0 8px; font-size: .78rem; font-weight: 600; color: #9f1239;
+    background: #fff1f2; border: 1px dashed #fecdd3; border-radius: 9px; padding: 6px 10px;
+  }
+  .totals { margin: 0 0 9px; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .totals strong { color: var(--navy); font-weight: 800; }
+  .plan-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 8px; }
+  a.plan-link {
+    display: inline-flex; align-items: center; gap: 3px; margin-left: auto;
+    font-size: .78rem; font-weight: 700; line-height: 1.45; white-space: nowrap; text-decoration: none;
+    color: var(--navy-2); background: var(--slate-bg); border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 11px;
+  }
+  a.plan-link:hover { color: var(--green-d); background: #eaf0fb; border-color: #b8c3d6; }
+  .more { margin: 0; flex: 1 1 auto; min-width: 0; }
+  .more summary { cursor: pointer; font-size: .8rem; font-weight: 700; color: var(--navy-2); list-style: none; display: flex; align-items: center; gap: 6px; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::before { content: "▸"; font-size: .78rem; color: var(--muted); }
+  .more[open] summary::before { content: "▾"; }
+  .more-body { padding: 8px 0 2px; font-size: .82rem; color: var(--text); }
+  .more-label { font-size: .72rem; font-weight: 700; color: var(--muted); margin: 8px 0 3px; }
+  .more-label:first-child { margin-top: 2px; }
+  .more ul { margin: 0; padding-left: 1.1em; }
+  .more li { margin-bottom: 2px; }
+  .usim-list { list-style: none; padding-left: 0 !important; display: grid; grid-template-columns: 1fr; gap: 2px 12px; margin: 0; }
+  @media (min-width: 440px) { .usim-list { grid-template-columns: 1fr 1fr; } }
+  .usim-list li { display: flex; gap: 5px; margin: 0; }
+  .usim-k { color: var(--muted); font-weight: 600; flex: 0 0 auto; }
+  .usim-v { font-weight: 600; }
+
+  .more-wrap { text-align: center; margin: 16px 0 4px; }
+  .btn-more {
+    appearance: none; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer;
+    color: var(--navy); background: var(--card); border: 1px solid #b8c3d6; border-radius: 999px;
+    padding: 10px 22px; transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .btn-more:hover { border-color: var(--navy-2); box-shadow: 0 4px 12px rgba(27,42,74,.08); }
+  .list-end { font-size: .8rem; color: var(--muted); margin: 14px 0 4px; text-align: center; }
+
+  .disclaimer { margin: 18px 0 0; font-size: .8rem; color: var(--muted); line-height: 1.6; }
+  .empty { background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); padding: 26px 18px; text-align: center; color: var(--muted); font-size: .92rem; }
+  .empty .btn-reset { margin-top: 10px; border-radius: 999px; padding: 6px 14px; }
+  .load-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; padding: 14px 16px; border-radius: 12px; margin: 16px 0; font-size: .9rem; }
+
+  /* How-to */
+  details.howto { margin-top: 22px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 16px; }
+  details.howto summary { cursor: pointer; padding: 13px 0; font-size: .88rem; font-weight: 700; color: var(--navy); }
+  details.howto .howto-body { padding: 0 0 14px; font-size: .84rem; color: var(--muted); }
+  details.howto ul { margin: 0; padding-left: 1.2em; }
+  details.howto li { margin-bottom: 4px; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 36px; padding: 22px 0 40px; font-size: .82rem; color: var(--muted); }
+  footer .foot-nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 8px; }
+  footer .foot-nav a { font-weight: 700; text-decoration: none; }
+  footer p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="../">← rejoice.kr 홈</a>
+    <span class="eyebrow">공개 대시보드 · 개인정보 없음</span>
+    <h1>📡 알뜰폰 실시간 통합 비교</h1>
+    <p class="lead">
+      모요·폰비·세모통·아정당 등 공개된 알뜰폰 요금제를 매일 자동으로 모아, 데이터 구간·할인 기간·통신망·속도·무제한·가격으로
+      한 화면에서 비교합니다. 페이백이나 현금성 혜택을 반영한 ‘체감가’ 요금제는 <strong>페이백 체감가 포함</strong> 배지로 구분하고,
+      카드의 할인가는 실제 청구 기준 가격을 보여 줍니다.
+    </p>
+    <p class="stamp">업데이트 기준 <strong id="updated-label">불러오는 중…</strong> · 데이터 <code>mvno-live/data.json</code></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="load-error" class="load-error" hidden>
+    데이터를 불러오지 못했습니다. 잠시 뒤 새로고침하거나 <a href="./data.json">mvno-live/data.json</a>을 확인해 주세요.
+  </div>
+
+  <section aria-label="사이트별 수집 상태">
+    <div class="source-status" id="source-status"></div>
+  </section>
+
+  <section aria-label="요약">
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section aria-labelledby="list-title">
+    <div class="section-head">
+      <h2 id="list-title">요금제 목록</h2>
+      <p class="section-sub">탭을 눌러 조건을 좁혀 보세요. 칩 안의 숫자는 지금 조건에서 고를 수 있는 개수입니다.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-group">
+        <span class="filter-label">출처 사이트</span>
+        <div class="chips" id="chips-source" role="group" aria-label="출처 사이트 필터"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">데이터 구간 <span style="font-weight:600;color:#8a94a6">(초특가 = 할인가 2,600원 이하)</span></span>
+        <div class="chips" id="chips-bucket" role="group" aria-label="데이터 구간 필터"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">할인 기간</span>
+        <div class="chips" id="chips-duration" role="group" aria-label="할인 기간 필터"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">통신망</span>
+        <div class="chips" id="chips-network" role="group" aria-label="통신망 필터"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">속도</span>
+        <div class="chips" id="chips-gen" role="group" aria-label="속도 필터"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">데이터 무제한</span>
+        <div class="chips" id="chips-data-unlim" role="group" aria-label="데이터 무제한 필터"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">통화 무제한</span>
+        <div class="chips" id="chips-voice-unlim" role="group" aria-label="통화 무제한 필터"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">일반유심 (정보가 있는 출처만 표시)</span>
+        <div class="chips" id="chips-usim" role="group" aria-label="일반유심 필터"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">eSIM (정보가 있는 출처만 표시)</span>
+        <div class="chips" id="chips-esim" role="group" aria-label="eSIM 필터"></div>
+      </div>
+      <div class="field-row">
+        <label class="search">
+          <span class="sr-only">검색</span>
+          <input id="q" type="search" placeholder="요금제명·통신사·혜택 검색" autocomplete="off" />
+        </label>
+        <select id="sort" aria-label="정렬">
+          <option value="promo_asc">할인가 최저</option>
+          <option value="total12_asc">12개월 총액 최저</option>
+          <option value="total24_asc">24개월 총액 최저</option>
+          <option value="after_asc">할인 후 최저</option>
+        </select>
+        <label class="toggle" title="페이백·현금성 혜택을 반영한 체감가 요금제를 목록에서 뺍니다">
+          <input id="exclude-payback" type="checkbox" />
+          <span>페이백 체감가 제외</span>
+        </label>
+        <button type="button" class="btn-reset" id="btn-reset-top">초기화</button>
+      </div>
+    </div>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+
+    <div class="list" id="list"></div>
+    <p class="empty" id="empty" hidden>조건에 맞는 요금제가 없습니다.<br /><button type="button" class="btn-reset" id="btn-reset">필터 초기화</button></p>
+    <div class="more-wrap" id="more-wrap" hidden>
+      <button type="button" class="btn-more" id="btn-more">더 보기</button>
+    </div>
+    <p class="list-end" id="list-end" hidden>모든 요금제를 표시했습니다.</p>
+  </section>
+
+  <p class="disclaimer">
+    ※ 각 사이트가 공개한 요금제 목록을 그대로 모아 정리한 참고용 화면입니다. 할인가·할인 후 가격·혜택·유심비는 가입 시점과 조건에 따라 달라질 수 있으니
+    결제 전에 ‘요금제 바로가기 ↗’로 원본 사이트에서 꼭 확인하세요. ‘페이백 체감가 포함’ 요금제는 카드의 할인가(실제 청구 기준)와 별개로
+    페이백·현금성 혜택을 반영한 체감가가 있다는 뜻입니다.
+  </p>
+
+  <details class="howto">
+    <summary>이 화면은 어떻게 업데이트되나요?</summary>
+    <div class="howto-body">
+      <ul>
+        <li>모든 요금제 데이터는 <code>mvno-live/data.json</code> 한 파일에 있습니다. 저장소 루트에서 <code>python3 mvno-live/collect.py</code>를 실행하면 공개 사이트 4곳(모요·폰비·세모통·아정당)을 순차적으로 다시 읽어 같은 구조로 덮어씁니다(약 45초).</li>
+        <li><strong>모요</strong>는 공개 요금제 목록 API(비로그인)를 페이지별로, <strong>폰비</strong>는 공개 목록 API를, <strong>세모통</strong>은 공개 목록 페이지의 조회 요청을 그대로 이용합니다. 로그인·캡차·차단 우회는 하지 않습니다.</li>
+        <li><strong>알뜰폰허브(KAIT)</strong>는 해외 IP 접속 차단(Web Page Blocked)으로 자동 스크립트에서 수집할 수 없어 집계에서 제외하며, 상태 바에 ‘제외’로 표시합니다.</li>
+        <li><strong>아정당</strong>은 기존 월별 대시보드(<code>https://mvno.rejoice.kr/data.json</code>)의 최신 값을 그대로 가져와 합산합니다.</li>
+        <li>‘초특가’ 구간은 할인가 2,600원 이하(아정당 엑셀의 초특가 기준과 동일) 요금제이고, 나머지 구간은 월 제공량(기본+매일×30) 기준입니다.</li>
+        <li>12·24개월 총액은 할인가×할인 기간 + 할인 후 가격×나머지 기간으로 계산하며, 평생 요금제는 할인가가 계속 유지되는 것으로 봅니다. 통신사가 표시한 12개월 총액이 있는 출처(모요·폰비)는 그 값을 우선합니다.</li>
+        <li>공개 저장소이므로 이름·전화번호·이메일·계좌 같은 개인정보는 담지 않습니다.</li>
+      </ul>
+    </div>
+  </details>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="다른 대시보드">
+      <a href="../">← rejoice.kr 홈</a>
+      <a href="../tax-2026/">🧮 2026 연말정산 →</a>
+      <a href="../events/">🎉 경품·이벤트 발표 현황판 →</a>
+      <a href="../shorts/">🎬 징아픽 쇼츠 트래커 →</a>
+      <a href="../projects/">🎮 프로젝트 현황판 →</a>
+      <a href="../mvno/">📱 아정당 월별 요금제 비교 →</a>
+    </nav>
+    <p>알뜰폰 실시간 통합 비교 · rejoice.kr/mvno-live/</p>
+    <p>모요·폰비·세모통·아정당 공개 목록을 정리한 참고용 화면이며, 실제 요금·프로모션 조건은 각 통신사 안내가 기준입니다.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var PAGE_SIZE = 40;
+  var DIMS = ['source', 'bucket', 'duration', 'network', 'gen', 'dataUnlim', 'voiceUnlim', 'usim', 'esim'];
+  var state = {
+    source: 'all', bucket: 'all', duration: 'all', network: 'all', gen: 'all',
+    dataUnlim: 'all', voiceUnlim: 'all', usim: 'all', esim: 'all',
+    query: '', sort: 'promo_asc', excludePayback: false, limit: PAGE_SIZE
+  };
+  var DATA = null;
+  var PLANS = [];
+
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined) return;
+        if (k === 'class') el.className = v;
+        else if (k === 'text') el.textContent = v;
+        else el.setAttribute(k, v);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c === null || c === undefined) continue;
+      el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+    return el;
+  }
+
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  function byId(id) { return document.getElementById(id); }
+  function fmtWon(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
+  function fmtNum(n) { return Number(n).toLocaleString('ko-KR'); }
+
+  function netClass(net) {
+    if (net === 'SKT') return 'badge--net-skt';
+    if (net === 'KT') return 'badge--net-kt';
+    if (net === 'LG U+') return 'badge--net-lgu';
+    return 'badge--net';
+  }
+
+  function usimClass(s) {
+    s = s || '';
+    if (!s) return 'none';
+    if (s.indexOf('문의') !== -1) return 'ask';
+    if (s.indexOf('원') !== -1) return 'paid';
+    if (s.indexOf('무료') !== -1) return 'free';
+    return 'none';
+  }
+
+  function matchDim(p, dim, key) {
+    if (key === 'all') return true;
+    if (dim === 'source') return p.source === key;
+    if (dim === 'bucket') return p.data_bucket === key;
+    if (dim === 'duration') return p.duration === key;
+    if (dim === 'network') return p.network === key;
+    if (dim === 'gen') return p.gen === key;
+    if (dim === 'dataUnlim') {
+      if (key === 'unlimitedAll') return p.data_unlimited !== '정량만';
+      if (key === 'metered') return p.data_unlimited === '정량만';
+      return p.data_unlimited === key;
+    }
+    if (dim === 'voiceUnlim') {
+      return key === 'unlimited' ? !!p.voice_unlimited : !p.voice_unlimited;
+    }
+    if (dim === 'usim') return p._usimClass === key;
+    if (dim === 'esim') return p._esimClass === key;
+    return true;
+  }
+
+  function matches(p, skipDim) {
+    if (state.excludePayback && p.is_payback_price) return false;
+    if (state.query && p._hay.indexOf(state.query) === -1) return false;
+    for (var i = 0; i < DIMS.length; i++) {
+      var d = DIMS[i];
+      if (d === skipDim) continue;
+      if (!matchDim(p, d, state[d])) return false;
+    }
+    return true;
+  }
+
+  function numOrInf(v) { return v === null || v === undefined ? Infinity : v; }
+
+  function sorted(list) {
+    var arr = list.slice();
+    arr.sort(function (a, b) {
+      var d;
+      if (state.sort === 'promo_asc') {
+        d = numOrInf(a.promo_price) - numOrInf(b.promo_price);
+        if (d) return d;
+        d = numOrInf(a.after_price) - numOrInf(b.after_price);
+        if (d) return d;
+      } else if (state.sort === 'total12_asc') {
+        d = numOrInf(a.total_12m) - numOrInf(b.total_12m);
+        if (d) return d;
+        d = numOrInf(a.promo_price) - numOrInf(b.promo_price);
+        if (d) return d;
+      } else if (state.sort === 'total24_asc') {
+        d = numOrInf(a.total_24m) - numOrInf(b.total_24m);
+        if (d) return d;
+        d = numOrInf(a.promo_price) - numOrInf(b.promo_price);
+        if (d) return d;
+      } else {
+        d = numOrInf(a.after_price) - numOrInf(b.after_price);
+        if (d) return d;
+        d = numOrInf(a.promo_price) - numOrInf(b.promo_price);
+        if (d) return d;
+      }
+      return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+    });
+    return arr;
+  }
+
+  /* ---------- KPI ---------- */
+  function renderKpis() {
+    var box = byId('kpis');
+    clear(box);
+    var sources = DATA.sources || [];
+    var okSources = sources.filter(function (s) { return s.status === 'ok'; });
+    var blocked = sources.filter(function (s) { return s.status !== 'ok'; });
+
+    var minPlan = null;
+    var lifeCount = 0;
+    var carriers = {};
+    PLANS.forEach(function (p) {
+      if (p.promo_price !== null && p.promo_price !== undefined) {
+        if (!minPlan || p.promo_price < minPlan.promo_price) minPlan = p;
+      }
+      if (p.is_lifetime) lifeCount += 1;
+      if (p.carrier) carriers[p.carrier] = 1;
+    });
+
+    var cards = [
+      { cls: 'kpi--date', label: '기준일', num: DATA.date || '—', unit: '', sub: DATA.updated_label || '' },
+      { cls: '', label: '총 요금제', num: fmtNum(PLANS.length), unit: '개', sub: okSources.length + '곳 출처 · 통신사 ' + Object.keys(carriers).length + '곳' },
+      { cls: '', label: '수집 사이트', num: String(okSources.length), unit: '곳', sub: sources.length + '곳 점검' + (blocked.length ? ' · ' + blocked.map(function (s) { return s.name; }).join(', ') + ' 제외' : '') },
+      { cls: 'kpi--green', label: '최저 월 요금', num: minPlan ? fmtWon(minPlan.promo_price) : '—', unit: '', sub: minPlan ? (minPlan.source_name + ' · ' + minPlan.carrier + ' · ' + minPlan.plan_name) : '', wide: true },
+      { cls: 'kpi--green', label: '평생 요금제', num: fmtNum(lifeCount), unit: '개', sub: '전체의 ' + (PLANS.length ? Math.round(lifeCount / PLANS.length * 100) : 0) + '%' }
+    ];
+
+    cards.forEach(function (c) {
+      var numEl;
+      if (c.unit) numEl = h('strong', { class: 'kpi-num' }, c.num, h('small', { text: c.unit }));
+      else numEl = h('strong', { class: 'kpi-num', text: c.num });
+      var sub = h('span', { class: 'kpi-sub', text: c.sub });
+      if (c.sub) sub.title = c.sub;
+      box.append(h('div', { class: 'kpi ' + c.cls + (c.wide ? ' kpi--wide' : '') },
+        h('span', { class: 'kpi-label', text: c.label }), numEl, sub));
+    });
+  }
+
+  /* ---------- Source status ---------- */
+  function renderSources() {
+    var box = byId('source-status');
+    clear(box);
+    (DATA.sources || []).forEach(function (s) {
+      var ok = s.status === 'ok';
+      var stateCls = ok ? 'is-ok' : (s.status === 'blocked' ? 'is-blocked' : 'is-error');
+      var stateText = ok ? '수집 성공' : (s.status === 'blocked' ? '제외 · 차단' : '수집 실패');
+      var countEl = ok
+        ? h('span', { class: 'src-count' }, fmtNum(s.count), h('small', { text: '건' }))
+        : h('span', { class: 'src-count', text: '0건' });
+      var note = h('p', { class: 'src-note', text: s.note || '' });
+      note.title = s.note || '';
+      box.append(h('div', { class: 'src-card ' + stateCls },
+        h('div', { class: 'src-head' },
+          h('span', { class: 'src-name', text: s.name }),
+          h('span', { class: 'src-state ' + stateCls, text: stateText })),
+        countEl,
+        note,
+        h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer', text: '원본 사이트 ↗' })
+      ));
+    });
+  }
+
+  /* ---------- Chips ---------- */
+  var CHIP_GROUPS = [
+    { dim: 'source', box: 'chips-source', dynamic: 'source' },
+    { dim: 'bucket', box: 'chips-bucket', dynamic: 'buckets' },
+    { dim: 'duration', box: 'chips-duration', dynamic: 'durations' },
+    { dim: 'network', box: 'chips-network', dynamic: 'networks' },
+    { dim: 'gen', box: 'chips-gen', dynamic: 'speeds' },
+    { dim: 'dataUnlim', box: 'chips-data-unlim', items: [
+      { key: 'unlimitedAll', label: '무제한 전체' },
+      { key: '1Mbps', label: '1Mbps' },
+      { key: '3Mbps', label: '3Mbps' },
+      { key: '5Mbps', label: '5Mbps' },
+      { key: 'metered', label: '정량만' }
+    ] },
+    { dim: 'voiceUnlim', box: 'chips-voice-unlim', items: [
+      { key: 'unlimited', label: '무제한' },
+      { key: 'limited', label: '제한' }
+    ] },
+    { dim: 'usim', box: 'chips-usim', items: [
+      { key: 'free', label: '무료' },
+      { key: 'paid', label: '유료' },
+      { key: 'ask', label: '통신사 문의' },
+      { key: 'none', label: '정보 없음' }
+    ] },
+    { dim: 'esim', box: 'chips-esim', items: [
+      { key: 'paid', label: '유료' },
+      { key: 'ask', label: '통신사 문의' },
+      { key: 'none', label: '정보 없음' }
+    ] }
+  ];
+
+  function itemsFor(g) {
+    if (g.items) return g.items;
+    if (g.dynamic === 'source') {
+      return (DATA.sources || []).filter(function (s) { return s.status === 'ok'; })
+        .map(function (s) { return { key: s.id, label: s.name }; });
+    }
+    if (g.dynamic === 'buckets') return (DATA.buckets || []).map(function (v) { return { key: v, label: v }; });
+    if (g.dynamic === 'durations') return (DATA.durations || []).map(function (v) { return { key: v, label: v }; });
+    if (g.dynamic === 'networks') return (DATA.networks || []).map(function (v) { return { key: v, label: v }; });
+    if (g.dynamic === 'speeds') return (DATA.speeds || []).map(function (v) { return { key: v, label: v }; });
+    return [];
+  }
+
+  function renderChips() {
+    CHIP_GROUPS.forEach(function (g) {
+      var box = byId(g.box);
+      clear(box);
+      var base = PLANS.filter(function (p) { return matches(p, g.dim); });
+      var items = [{ key: 'all', label: '전체' }].concat(itemsFor(g));
+      items.forEach(function (it) {
+        var n = 0;
+        for (var i = 0; i < base.length; i++) {
+          if (matchDim(base[i], g.dim, it.key)) n += 1;
+        }
+        var active = state[g.dim] === it.key;
+        var btn = h('button', {
+          type: 'button',
+          class: 'chip' + (active ? ' is-active' : ''),
+          'data-dim': g.dim,
+          'data-key': it.key,
+          'aria-pressed': active ? 'true' : 'false'
+        }, it.label, h('span', { class: 'cnt', text: String(n) }));
+        btn.addEventListener('click', function () {
+          state[g.dim] = it.key;
+          state.limit = PAGE_SIZE;
+          renderChips();
+          renderList();
+        });
+        box.append(btn);
+      });
+    });
+  }
+
+  /* ---------- Plan card ---------- */
+  function buildPlan(p) {
+    var durCls = 'badge badge--dur' + (p.is_lifetime ? ' is-life' : '');
+    var catCls = 'badge badge--cat' + (p.data_bucket === '초특가' ? ' is-hot' : '');
+    var speedCls = 'badge badge--speed' + (p.gen === 'LTE' ? ' is-lte' : '');
+
+    var top = h('div', { class: 'plan-top' },
+      h('span', { class: 'badge badge--src-' + p.source, text: p.source_name }),
+      h('span', { class: 'carrier', text: p.carrier }),
+      h('span', { class: catCls, text: p.data_bucket }),
+      h('span', { class: 'badge ' + netClass(p.network), text: p.network }),
+      h('span', { class: speedCls, text: p.gen }),
+      h('span', { class: durCls, text: p.duration }),
+      p.is_payback_price ? h('span', { class: 'badge badge--payback', text: '페이백 체감가 포함', title: '페이백·현금성 혜택을 반영한 체감가가 있는 요금제입니다. 카드의 할인가는 실제 청구 기준입니다.' }) : null
+    );
+
+    var usimLine = [p.usim_info, p.esim_info].filter(function (s) { return !!s; }).join(' · ');
+    var specs = h('dl', { class: 'specs' },
+      h('div', { class: 'spec' }, h('dt', { text: '데이터' }), h('dd', { text: p.data_text || '—' })),
+      h('div', { class: 'spec' }, h('dt', { text: '통화' }), h('dd', { text: p.voice || '—' })),
+      h('div', { class: 'spec' }, h('dt', { text: '문자' }), h('dd', { text: p.sms || '—' })),
+      usimLine ? h('div', { class: 'spec spec--wide' }, h('dt', { text: '유심' }), h('dd', { text: usimLine })) : null
+    );
+
+    var whenText = p.is_lifetime ? '평생' : (p.promo_months > 0 ? p.promo_months + '개월간' : '기간 미표기');
+    var priceMain = h('div', { class: 'price-main' },
+      h('span', { class: 'price-label', text: '할인가 (월 납부 기준)' }),
+      h('span', { class: 'price-value' },
+        h('strong', { class: 'price-won', text: p.promo_price === null ? '—' : fmtWon(p.promo_price) }),
+        h('span', { class: 'price-when', text: whenText })
+      )
+    );
+    var afterText = p.after_price === null ? '—' : (p.is_lifetime ? fmtWon(p.after_price) + ' · 평생 동일' : fmtWon(p.after_price));
+    var afterLabel = p.is_lifetime ? '할인 후 가격' : (p.promo_months > 0 ? p.promo_months + '개월 후 정상가' : '할인 후 가격');
+    var priceAfter = h('div', { class: 'price-after' },
+      h('span', { class: 'price-label', text: afterLabel }),
+      h('span', { class: 'price-after-val' + (p.is_lifetime ? ' is-life' : ''), text: afterText })
+    );
+    var priceRow = h('div', { class: 'price-row' }, priceMain, priceAfter);
+
+    var paybackNote = null;
+    if (p.is_payback_price) {
+      var pbText = (p.benefit_price !== null && p.benefit_price !== undefined)
+        ? '페이백·현금성 혜택 반영 체감가 월 ' + fmtWon(p.benefit_price) + '~ (실제 청구는 위 할인가 기준)'
+        : '페이백·현금성 혜택을 반영한 체감가가 있는 요금제입니다 (실제 청구는 위 할인가 기준 · 아래 혜택 참고)';
+      paybackNote = h('p', { class: 'payback-note', text: pbText });
+    }
+
+    var totals = null;
+    if (p.total_12m !== null || p.total_24m !== null) {
+      var parts = [];
+      if (p.total_12m !== null) parts.push(h('span', null, '12개월 총액 ', h('strong', { text: fmtWon(p.total_12m) })));
+      if (p.total_24m !== null) parts.push(h('span', null, '24개월 총액 ', h('strong', { text: fmtWon(p.total_24m) })));
+      var tEl = h('p', { class: 'totals' });
+      parts.forEach(function (node, i) {
+        if (i > 0) tEl.append(' · ');
+        tEl.append(node);
+      });
+      totals = tEl;
+    }
+
+    var benLine = (p.benefit_text || '').trim();
+    var usimList = [];
+    if (p.usim_info) usimList.push(h('li', null, h('span', { class: 'usim-k', text: '일반유심' }), h('span', { class: 'usim-v', text: p.usim_info.replace(/^일반유심\s*/, '') })));
+    if (p.esim_info) usimList.push(h('li', null, h('span', { class: 'usim-k', text: 'eSIM' }), h('span', { class: 'usim-v', text: p.esim_info.replace(/^eSIM\s*/, '') })));
+
+    var details = null;
+    if (benLine || usimList.length) {
+      details = h('details', { class: 'more' }, h('summary', { text: '혜택·유심 정보 보기' }));
+      var body = h('div', { class: 'more-body' });
+      if (benLine) {
+        body.append(h('div', { class: 'more-label', text: '혜택·특이사항' }));
+        var ul = h('ul');
+        benLine.split(' · ').forEach(function (line) {
+          if (line.trim()) ul.append(h('li', { text: line.trim() }));
+        });
+        body.append(ul);
+      }
+      if (usimList.length) {
+        body.append(h('div', { class: 'more-label', text: '유심·eSIM' }));
+        var ulU = h('ul', { class: 'usim-list' });
+        usimList.forEach(function (li) { ulU.append(li); });
+        body.append(ulU);
+      }
+      details.append(body);
+    }
+
+    var linkEl = h('a', {
+      class: 'plan-link', href: p.detail_url || '#', target: '_blank', rel: 'noopener noreferrer',
+      'aria-label': p.plan_name + ' 요금제 바로가기 (새 창)'
+    }, '요금제 바로가기 ↗');
+
+    return h('article', { class: 'plan', 'data-source': p.source, 'data-duration': p.duration, 'data-id': p.id },
+      top,
+      h('h3', { class: 'plan-name', text: p.plan_name }),
+      specs,
+      priceRow,
+      paybackNote,
+      totals,
+      h('div', { class: 'plan-foot' }, details, linkEl)
+    );
+  }
+
+  function renderList() {
+    if (!DATA) return;
+    var list = byId('list');
+    clear(list);
+    var visible = sorted(PLANS.filter(function (p) { return matches(p, null); }));
+    var shown = visible.slice(0, state.limit);
+    shown.forEach(function (p) { list.append(buildPlan(p)); });
+
+    var isEmpty = visible.length === 0;
+    byId('empty').hidden = !isEmpty;
+
+    var moreWrap = byId('more-wrap');
+    var listEnd = byId('list-end');
+    if (visible.length > shown.length) {
+      moreWrap.hidden = false;
+      listEnd.hidden = true;
+      byId('btn-more').textContent = '더 보기 (' + fmtNum(visible.length - shown.length) + '개 남음)';
+    } else {
+      moreWrap.hidden = true;
+      listEnd.hidden = isEmpty || shown.length === 0;
+    }
+
+    var parts = [];
+    if (state.source !== 'all') {
+      var s = (DATA.sources || []).filter(function (x) { return x.id === state.source; })[0];
+      if (s) parts.push(s.name);
+    }
+    if (state.excludePayback) parts.push('페이백 체감가 제외');
+    byId('result-count').textContent = isEmpty
+      ? '표시할 요금제가 없습니다.'
+      : '조건에 맞는 요금제 ' + fmtNum(visible.length) + '개 · ' + fmtNum(shown.length) + '개 표시 중 (전체 ' + fmtNum(PLANS.length) + '개)'
+        + (parts.length ? ' · ' + parts.join(' · ') : '');
+  }
+
+  function resetFilters() {
+    DIMS.forEach(function (d) { state[d] = 'all'; });
+    state.query = '';
+    state.excludePayback = false;
+    state.sort = 'promo_asc';
+    state.limit = PAGE_SIZE;
+    byId('q').value = '';
+    byId('sort').value = 'promo_asc';
+    byId('exclude-payback').checked = false;
+    renderChips();
+    renderList();
+  }
+
+  function load() {
+    return fetch('./data.json', { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        DATA = data;
+        PLANS = data.plans || [];
+        PLANS.forEach(function (p) {
+          p._usimClass = usimClass(p.usim_info);
+          p._esimClass = usimClass(p.esim_info);
+          p._hay = [
+            p.carrier, p.plan_name, p.benefit_text, p.source_name, p.data_text, p.voice, p.sms,
+            p.data_bucket, p.duration, p.network, p.gen, p.data_unlimited, p.usim_info, p.esim_info
+          ].filter(Boolean).join(' ').toLowerCase();
+        });
+        byId('updated-label').textContent = data.updated_label || data.date || '';
+        renderSources();
+        renderKpis();
+        renderChips();
+        renderList();
+      })
+      .catch(function (err) {
+        byId('load-error').hidden = false;
+        byId('updated-label').textContent = '불러오기 실패';
+        // eslint-disable-next-line no-console
+        console.error(err);
+      });
+  }
+
+  byId('q').addEventListener('input', function (ev) {
+    state.query = ev.target.value.trim().toLowerCase();
+    state.limit = PAGE_SIZE;
+    renderChips();
+    renderList();
+  });
+  byId('sort').addEventListener('change', function (ev) {
+    state.sort = ev.target.value;
+    state.limit = PAGE_SIZE;
+    renderList();
+  });
+  byId('exclude-payback').addEventListener('change', function (ev) {
+    state.excludePayback = !!ev.target.checked;
+    state.limit = PAGE_SIZE;
+    renderChips();
+    renderList();
+  });
+  byId('btn-more').addEventListener('click', function () {
+    state.limit += PAGE_SIZE;
+    renderList();
+  });
+  byId('btn-reset').addEventListener('click', resetFilters);
+  byId('btn-reset-top').addEventListener('click', resetFilters);
+
+  load();
+})();
+</script>
+</body>
+</html>
