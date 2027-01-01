@@ -161,6 +161,15 @@
   .plan[data-duration="평생"]::before { background: var(--green); }
   .plan-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 7px; }
   .carrier { font-size: .82rem; font-weight: 800; color: var(--navy); margin-right: 2px; }
+  a.carrier { text-decoration: none; border-bottom: 1px solid rgba(44, 62, 102, .35); }
+  a.carrier:hover { color: var(--green-d); border-bottom-color: currentColor; }
+  .home-link {
+    margin-left: auto; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px;
+    font-size: .72rem; font-weight: 700; line-height: 1.45; white-space: nowrap; text-decoration: none;
+    color: var(--navy-2); background: var(--slate-bg); border: 1px solid var(--line);
+    border-radius: 999px; padding: 2px 9px;
+  }
+  .home-link:hover { color: var(--green-d); background: #eaf0fb; border-color: #b8c3d6; }
   .badge { font-size: .72rem; font-weight: 700; border-radius: 999px; padding: 2px 8px; line-height: 1.45; white-space: nowrap; }
   .badge--cat { background: #fff3df; color: #b45309; }
   .badge--cat.is-hot { background: #ffe4d6; color: #c2410c; }
@@ -327,13 +336,14 @@
     <p class="list-end" id="list-end" hidden>모든 요금제를 표시했습니다.</p>
   </section>
 
-  <p class="disclaimer">※ 아정당 공개 엑셀 정리 기준이며, 가입 시점의 실제 요금·유심비·프로모션 조건은 각 통신사에서 꼭 확인하세요.</p>
+  <p class="disclaimer">※ 아정당 공개 엑셀 정리 기준이며, 가입 시점의 실제 요금·유심비·프로모션 조건은 각 통신사에서 꼭 확인하세요. 통신사 이름이나 ‘홈페이지 ↗’를 누르면 해당 통신사 공식 홈페이지(새 창)로 이동합니다.</p>
 
   <details class="howto">
     <summary>이 화면은 어떻게 업데이트하나요?</summary>
     <div class="howto-body">
       <ul>
         <li>모든 요금제 데이터는 <code>mvno/data.json</code> 한 파일에 있습니다. 매월 초 새 아정당 엑셀(<code>ajd-mvno-YYYY-MM.xlsx</code>)을 받아 <code>python3 mvno/parse_mvno.py</code>를 실행하면 같은 구조로 덮어씁니다.</li>
+        <li>통신사 공식 홈페이지 주소는 이 파일의 <code>CARRIER_URLS</code>에 정리되어 있어, <code>data.json</code>만 갱신해도 링크가 그대로 유지됩니다. 새 통신사가 생기면 여기에 주소를 추가하세요.</li>
         <li>월 요금·할인 후 가격·특이사항·유심비는 엑셀에 적힌 내용을 그대로 옮긴 참고용 정리입니다.</li>
         <li>공개 저장소이므로 이름·전화번호·이메일·계좌 같은 개인정보는 담지 않습니다.</li>
       </ul>
@@ -363,6 +373,38 @@
   var DIMS = ['category', 'duration', 'network', 'speed', 'dataUnlim', 'voiceUnlim'];
   var state = { category: 'all', duration: 'all', network: 'all', speed: 'all', dataUnlim: 'all', voiceUnlim: 'all', query: '', sort: 'price_asc', limit: PAGE_SIZE };
   var DATA = null;
+
+  // 통신사별 공식 홈페이지 (2027-01-01 실제 접속 확인)
+  var CARRIER_URLS = {
+    '아이즈모바일': 'https://eyes.co.kr/',
+    '티플러스': 'https://www.tplusmobile.com/',
+    '모나': 'https://mobilemona.co.kr/',
+    '에이모바일': 'https://amobile.co.kr/',
+    '더원모바일': 'https://www.theonem.co.kr/',
+    '이지모바일': 'https://www.egmobile.co.kr/',
+    'KG 모바일': 'https://www.kgmobile.co.kr/main',
+    '모빙': 'https://www.mobing.co.kr/',
+    '이야기모바일': 'https://www.eyagi.co.kr/',
+    '인스모바일': 'https://www.insmobile.co.kr/',
+    '프리티': 'https://www.freet.co.kr/',
+    '시월모바일': 'https://www.siwolmobile.com/',
+    '아정당알뜰폰': 'https://www.ajdmobile.co.kr/',
+    '핀다이렉트': 'https://www.pindirectshop.com/',
+    '쉐이크모바일': 'https://shakemobile.co.kr/M2Mobile/view/main.jsp',
+    '찬스모바일': 'https://chancemobile.co.kr/',
+    '슈가모바일': 'https://www.sugarmobile.co.kr/',
+    '스마텔': 'https://www.smartel.kr/',
+    'KTM모바일': 'https://www.ktmmobile.com/',
+    '아시아모바일': 'https://asiamobile.kr/',
+    'LG 헬로모바일': 'https://direct.lghellovision.net/',
+    'U+ 유모바일': 'https://www.uplusumobile.com/',
+    '세븐모바일': 'https://www.sk7mobile.com/',
+    '우리 WON 모바일': 'https://www.wooriwonmobile.com/',
+    '조이텔': 'https://www.joytel.co.kr/',
+    'KT 스카이라이프': 'https://www.skylife.co.kr/',
+    '토스모바일': 'https://tossmobile.co.kr/',
+    'KB 리브모바일': 'https://www.liivm.com/'
+  };
 
   function h(tag, attrs) {
     var el = document.createElement(tag);
@@ -585,12 +627,18 @@
     var catCls = 'badge badge--cat' + (p.category === '초특가' ? ' is-hot' : '');
     var speedCls = 'badge badge--speed' + (p.speed === 'LTE' ? ' is-lte' : '');
 
+    var carrierUrl = CARRIER_URLS[p.carrier] || '';
+    var carrierEl = carrierUrl
+      ? h('a', { class: 'carrier', href: carrierUrl, target: '_blank', rel: 'noopener noreferrer', 'aria-label': p.carrier + ' 공식 홈페이지 (새 창)' }, p.carrier)
+      : h('span', { class: 'carrier', text: p.carrier });
+
     var top = h('div', { class: 'plan-top' },
-      h('span', { class: 'carrier', text: p.carrier }),
+      carrierEl,
       h('span', { class: catCls, text: p.category }),
       h('span', { class: 'badge ' + netClass(p.network), text: p.network }),
       h('span', { class: speedCls, text: p.speed }),
-      h('span', { class: durCls, text: p.duration })
+      h('span', { class: durCls, text: p.duration }),
+      carrierUrl ? h('a', { class: 'home-link', href: carrierUrl, target: '_blank', rel: 'noopener noreferrer', 'aria-label': p.carrier + ' 공식 홈페이지 새 창으로 열기' }, '홈페이지 ↗') : null
     );
 
     var specs = h('dl', { class: 'specs' },
