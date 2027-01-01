@@ -186,6 +186,7 @@
   .badge--src-smtong { background: #ede9fe; color: #5b21b6; }
   .badge--src-ajd { background: #fff1e0; color: #b45309; }
   .badge--payback { background: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; }
+  .badge--naver { background: #e3f8ec; color: #067647; border: 1px solid #b5e4c9; }
   .badge--cat { background: #fff3df; color: #b45309; }
   .badge--cat.is-hot { background: #ffe4d6; color: #c2410c; }
   .badge--net-skt { background: #fde8e8; color: #b91c1c; }
@@ -346,6 +347,10 @@
         <span class="filter-label">eSIM (정보가 있는 출처만 표시)</span>
         <div class="chips" id="chips-esim" role="group" aria-label="eSIM 필터"></div>
       </div>
+      <div class="filter-group">
+        <span class="filter-label">네이버포인트</span>
+        <div class="chips" id="chips-naver" role="group" aria-label="네이버포인트 필터"></div>
+      </div>
       <div class="field-row">
         <label class="search">
           <span class="sr-only">검색</span>
@@ -390,6 +395,7 @@
         <li><strong>아정당</strong>은 기존 월별 대시보드(<code>https://mvno.rejoice.kr/data.json</code>)의 최신 값을 그대로 가져와 합산합니다.</li>
         <li>‘초특가’ 구간은 할인가 2,600원 이하(아정당 엑셀의 초특가 기준과 동일) 요금제이고, 나머지 구간은 월 제공량(기본+매일×30) 기준입니다.</li>
         <li>유심·eSIM 필터의 ‘미표기’는 모요·세모통처럼 해당 정보를 목록에서 제공하지 않는 출처의 요금제입니다. 유심 정보는 폰비·아정당에서만 표시됩니다.</li>
+        <li><strong>네이버포인트</strong> 필터는 요금제 이름·혜택 문구에 네이버페이·네이버포인트·Npay 같은 표기가 있는 요금제만 모아 보여 주고, 해당 카드에는 <code>Npay/네이버</code> 배지가 붙습니다.</li>
         <li>12·24개월 총액은 할인가×할인 기간 + 할인 후 가격×나머지 기간으로 계산하며, 평생 요금제는 할인가가 계속 유지되는 것으로 봅니다. 통신사가 표시한 12개월 총액이 있는 출처(모요·폰비)는 그 값을 우선합니다.</li>
         <li>공개 저장소이므로 이름·전화번호·이메일·계좌 같은 개인정보는 담지 않습니다.</li>
       </ul>
@@ -417,12 +423,20 @@
   'use strict';
 
   var PAGE_SIZE = 40;
-  var DIMS = ['source', 'bucket', 'duration', 'network', 'gen', 'dataUnlim', 'voiceUnlim', 'usim', 'esim'];
+  var DIMS = ['source', 'bucket', 'duration', 'network', 'gen', 'dataUnlim', 'voiceUnlim', 'usim', 'esim', 'naver'];
   var state = {
     source: 'all', bucket: 'all', duration: 'all', network: 'all', gen: 'all',
-    dataUnlim: 'all', voiceUnlim: 'all', usim: 'all', esim: 'all',
+    dataUnlim: 'all', voiceUnlim: 'all', usim: 'all', esim: 'all', naver: 'all',
     query: '', sort: 'promo_asc', excludePayback: false, limit: PAGE_SIZE
   };
+
+  /* 네이버페이·네이버포인트(충전·페이백) 혜택 판정 — 요금제명·혜택·유심 등 모든 문자열 필드 대상 */
+  var NAVER_POINT_RX = /네이버\s*페이|네이버\s*포인트|네이버\s*[\d,.]+\s*포인트|npay|n\s*pay|n페이|네이버페이백/i;
+  function hasNaverPoint(p) {
+    return NAVER_POINT_RX.test([
+      p.plan_name, p.benefit_text, p.usim_info, p.esim_info, p.data_text, p.voice, p.sms
+    ].filter(Boolean).join(' '));
+  }
   var DATA = null;
   var PLANS = [];
 
@@ -483,6 +497,7 @@
     }
     if (dim === 'usim') return p._usimClass === key;
     if (dim === 'esim') return p._esimClass === key;
+    if (dim === 'naver') return key === 'yes' ? !!p._naver : !p._naver;
     return true;
   }
 
@@ -619,6 +634,10 @@
       { key: 'paid', label: '유료' },
       { key: 'ask', label: '통신사 문의' },
       { key: 'none', label: '미표기' }
+    ] },
+    { dim: 'naver', box: 'chips-naver', items: [
+      { key: 'yes', label: '네이버페이·포인트 있음' },
+      { key: 'no', label: '없음' }
     ] }
   ];
 
@@ -678,7 +697,8 @@
       h('span', { class: 'badge ' + netClass(p.network), text: p.network }),
       h('span', { class: speedCls, text: p.gen }),
       h('span', { class: durCls, text: p.duration }),
-      p.is_payback_price ? h('span', { class: 'badge badge--payback', text: '페이백 체감가 포함', title: '페이백·현금성 혜택을 반영한 체감가가 있는 요금제입니다. 카드의 할인가는 실제 청구 기준입니다.' }) : null
+      p.is_payback_price ? h('span', { class: 'badge badge--payback', text: '페이백 체감가 포함', title: '페이백·현금성 혜택을 반영한 체감가가 있는 요금제입니다. 카드의 할인가는 실제 청구 기준입니다.' }) : null,
+      p._naver ? h('span', { class: 'badge badge--naver', text: 'Npay/네이버', title: '네이버페이·네이버포인트 혜택이 있는 요금제입니다.' }) : null
     );
 
     var usimLine = [p.usim_info, p.esim_info].filter(function (s) { return !!s; }).join(' · ');
@@ -795,6 +815,7 @@
       var s = (DATA.sources || []).filter(function (x) { return x.id === state.source; })[0];
       if (s) parts.push(s.name);
     }
+    if (state.naver !== 'all') parts.push('네이버포인트 ' + (state.naver === 'yes' ? '있음' : '없음'));
     if (state.excludePayback) parts.push('페이백 체감가 제외');
     byId('result-count').textContent = isEmpty
       ? '표시할 요금제가 없습니다.'
@@ -827,6 +848,7 @@
         PLANS.forEach(function (p) {
           p._usimClass = usimClass(p.usim_info);
           p._esimClass = usimClass(p.esim_info);
+          p._naver = hasNaverPoint(p);
           p._hay = [
             p.carrier, p.plan_name, p.benefit_text, p.source_name, p.data_text, p.voice, p.sms,
             p.data_bucket, p.duration, p.network, p.gen, p.data_unlimited, p.usim_info, p.esim_info
